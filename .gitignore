@@ -1,0 +1,12 @@
+node_modules/
+# Learner profiles and progress (created on first run)
+/data/
+
+# Secrets (API keys)
+.env
+
+.vercel
+.env*
+
+# Keep the template with empty keys
+!.env.example

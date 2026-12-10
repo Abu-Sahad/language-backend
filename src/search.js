@@ -1,0 +1,104 @@
+// Site-wide search: lessons, library pages, words and ready-made phrases,
+// in English or Bangla. GET /api/search?q=...
+
+import express from "express";
+import { chatTopics } from "./data/chatTopics.js";
+import { conversations } from "./data/conversations.js";
+import { days } from "./data/curriculum.js";
+import { grammar } from "./data/grammar.js";
+import { phraseGroups } from "./data/phrases.js";
+import { stories } from "./data/reading.js";
+import { listening } from "./data/listening.js";
+import { sounds } from "./data/sounds.js";
+import { wordPacks } from "./data/wordPacks.js";
+import { dictionary, verbPast } from "./library.js";
+
+export const search = express.Router();
+
+/** Pages of the site that are worth finding by name. */
+const PAGES = [
+  ["🏠", "Home", "হোম", "/"],
+  ["▶", "Today's session", "আজকের সেশন — এক বোতামে পুরো দিনের পড়া", "/session"],
+  ["📅", "45-day plan", "৪৫ দিনের পাঠ (কোর্স, লেভেল ১–৩)", "/plan"],
+  ["🪜", "Course · level roadmap", "কোর্স — লেভেল রোডম্যাপ, শূন্য থেকে C1", "/levels"],
+  ["🎯", "Level test", "লেভেল টেস্ট — কোথা থেকে শুরু করবেন", "/level-test"],
+  ["🧭", "Placement test", "ছোট প্ল্যান টেস্ট — কোন Day থেকে শুরু", "/placement"],
+  ["🔁", "Review words", "শব্দ রিভিশন", "/review"],
+  ["🎯", "Practice", "অনুশীলন — সব টুল: কথা বলা, রিভিশন, বাক্য সাজাও, শুনে লেখো", "/practice"],
+  ["🆕", "Daily words", "আজকের শব্দ — Day-এর ১০টা নতুন শব্দ", "/daily-words"],
+  ["🎯", "Smart practice", "স্মার্ট grammar অনুশীলন", "/smart-practice"],
+  ["🧩", "Skills map", "দক্ষতার মানচিত্র", "/skills"],
+  ["👩‍🏫", "AI teacher class", "AI শিক্ষকের লাইভ ক্লাস — বাংলায় বুঝিয়ে মুখে অনুশীলন", "/teacher"],
+  ["📞", "AI speaking partner", "AI স্পিকিং পার্টনার — মুখে কথা বলা", "/partner"],
+  ["💬", "Chatbot", "চ্যাটবট", "/chat"],
+  ["🎭", "Role-play", "বাস্তব পরিস্থিতি অনুশীলন (AI)", "/chat"],
+  ["✍️", "Journal", "ইংরেজি ডায়েরি — লেখা", "/journal"],
+  ["📕", "Mistakes notebook", "ভুলের খাতা — আমার ভুল ও সংশোধন", "/mistakes"],
+  ["📚", "Library", "লাইব্রেরি", "/library"],
+  ["🔤", "Basics A–Z", "শুরুর পাঠ — বর্ণমালা, phonics, সংখ্যা, সময়", "/basics"],
+  ["🧠", "Grammar library", "Grammar লাইব্রেরি", "/grammar"],
+  ["📖", "Stories", "ছোট গল্প — পড়া", "/reading"],
+  ["🎧", "Listening", "শুনে বোঝা — listening", "/listening"],
+  ["🎭", "Conversations", "কথোপকথন", "/conversations"],
+  ["🗣️", "Phrasebook", "দরকারি বাক্য", "/phrases"],
+  ["📕", "Dictionary", "শব্দভান্ডার (ডিকশনারি)", "/words"],
+  ["🗂️", "Word packs", "শব্দের প্যাক", "/vocab"],
+  ["🎙️", "Pronunciation", "উচ্চারণ অনুশীলন", "/sounds"],
+  ["🧰", "Starter Kit", "Starter Kit — ১০০ verb", "/starter"],
+  ["💡", "Tips & common mistakes", "শেখার টিপস ও সাধারণ ভুল", "/learn"],
+  ["❓", "Guide · how to use the site", "গাইড — সাইট কীভাবে ব্যবহার করবেন, রোজকার রুটিন", "/guide"],
+  ["📊", "Dashboard", "ড্যাশবোর্ড — আমার অগ্রগতি", "/dashboard"],
+  ["🏆", "Certificate", "সার্টিফিকেট", "/certificate"],
+].map(([icon, title, titleBn, href]) => ({ kind: "page", icon, title, titleBn, href }));
+
+const LESSONS = [
+  ...days.map((d) => ({ kind: "day", icon: "📅", title: `Day ${d.day}: ${d.title}`, titleBn: d.titleBn, href: `/day/${d.day}` })),
+  ...grammar.map((g) => ({ kind: "grammar", icon: "🧠", title: g.title, titleBn: g.titleBn, href: `/grammar/${g.slug}` })),
+  ...stories.map((s) => ({ kind: "story", icon: s.icon ?? "📖", title: s.title, titleBn: s.titleBn, href: `/reading/${s.slug}` })),
+  ...listening.map((x) => ({ kind: "listening", icon: x.icon ?? "🎧", title: x.title, titleBn: `${x.titleBn} (${x.level})`, href: `/listening/${x.id}` })),
+  ...conversations.map((c) => ({ kind: "conversation", icon: c.icon ?? "🎭", title: c.title, titleBn: c.titleBn, href: `/conversations/${c.slug}` })),
+  ...sounds.map((s) => ({ kind: "sound", icon: s.icon ?? "🎙️", title: s.title, titleBn: s.titleBn, href: `/sounds/${s.id}` })),
+  ...wordPacks.map((p) => ({ kind: "pack", icon: p.icon ?? "🗂️", title: p.title, titleBn: `${p.titleBn} (${p.level})`, href: `/vocab/${p.id}` })),
+  ...chatTopics.map((t) => ({ kind: "chat", icon: t.icon ?? "💬", title: `Chat: ${t.title}`, titleBn: t.titleBn, href: `/chat?topic=${t.id}` })),
+  ...PAGES,
+];
+
+const PHRASES = phraseGroups.flatMap((g) => g.phrases.map(([en, bn]) => ({ en, bn, group: g.titleBn, href: `/phrases#pg-${g.id}` })));
+
+const norm = (s) => String(s ?? "").toLowerCase().normalize("NFC").trim();
+
+/** 3 = exact, 2 = starts with, 1 = a word starts with, 0.5 = contains, 0 = no match. */
+function score(text, q) {
+  const t = norm(text);
+  if (!t || !q) return 0;
+  if (t === q) return 3;
+  if (t.startsWith(q)) return 2;
+  if (t.split(/[\s:—()/,.-]+/).some((w) => w.startsWith(q))) return 1;
+  return t.includes(q) ? 0.5 : 0;
+}
+
+function top(list, scoreOf, n) {
+  return list
+    .map((x) => [x, scoreOf(x)])
+    .filter(([, s]) => s > 0)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, n)
+    .map(([x]) => x);
+}
+
+search.get("/search", (req, res) => {
+  const q = norm(req.query.q).slice(0, 60);
+  if (q.length < 1) return res.json({ q, lessons: [], words: [], phrases: [] });
+  const short = q.length < 3; // one or two letters: only matches at the start
+  const ok = (s) => (short && s < 1 ? 0 : s);
+  const lessons = top(LESSONS, (l) => ok(Math.max(score(l.title, q), score(l.titleBn, q))), 8);
+  const words = top(dictionary, (w) => ok(Math.max(score(w.en, q) * 1.2, score(w.bn, q))), 8).map((w) => ({
+    en: w.en,
+    bn: w.bn,
+    tags: w.tags,
+    day: w.day,
+    past: verbPast.get(w.en.toLowerCase()) ?? null,
+  }));
+  const phrases = short ? [] : top(PHRASES, (p) => Math.max(score(p.en, q), score(p.bn, q)), 6);
+  res.json({ q, lessons, words, phrases });
+});

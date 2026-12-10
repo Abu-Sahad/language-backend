@@ -1,0 +1,5 @@
+# Never upload secrets or the local learner database.
+.env
+.env.*
+/data
+node_modules
