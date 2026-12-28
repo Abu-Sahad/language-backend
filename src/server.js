@@ -13,6 +13,7 @@ import {
 } from "./data/curriculum.js";
 import { checkDayLessons, lessonFor } from "./data/dayLessons.js";
 import { checkTenseDrills, tenseDrillFor } from "./data/tenseDrills.js";
+import { pathRouter } from "./path.js";
 import { tensesRouter } from "./tenses.js";
 import { speakingRouter } from "./speaking.js";
 import { levelTestRouter, checkLevelTest } from "./levelTest.js";
@@ -38,6 +39,9 @@ import { remindersRouter, startReminders } from "./reminders.js";
 import { coachRouter } from "./coach.js";
 import { wordDaysRouter } from "./wordDays.js";
 import { checkDayExtras, dayExtrasFor } from "./data/dayExtras.js";
+import { exampleOf } from "./data/examples.js";
+import { chapterOfLesson, chapters } from "./data/chapters.js";
+import { course, listOfWord, wordsOfStep } from "./data/course.js";
 import { sounds } from "./data/sounds.js";
 import { wordPacks } from "./data/wordPacks.js";
 import { chatTopics } from "./data/chatTopics.js";
@@ -66,9 +70,9 @@ const CORS_ORIGIN = (process.env.CORS_ORIGIN ?? "http://localhost:3000")
   .map((s) => s.trim());
 
 const reviewChecklist = [
-  "সপ্তাহের সব শব্দ রিভিশন করেছি",
-  "পিছিয়ে থাকা দিনের কাজ শেষ করেছি (catch-up)",
-  "সাপ্তাহিক টেস্ট দিয়েছি",
+  "আগের পাঠগুলোর সব শব্দ রিভিশন করেছি",
+  "বাদ পড়া পাঠের কাজ শেষ করেছি",
+  "এই পাঠের টেস্ট দিয়েছি",
   "আজকের speaking কাজ করে রেকর্ড করেছি",
 ];
 
@@ -95,34 +99,39 @@ const sentences = lessonDays.flatMap((d) =>
 
 const PRACTICE_KINDS = new Set(["sentence", "dictation", "speech"]);
 const journalBadgeTarget = 5;
+const grammarBadgeTarget = 58;
+const soundBadgeTarget = 14;
+const bn = (n) => n.toLocaleString("bn-BD");
 
 function badgesFor(user, history, journal, chats) {
   const s = user.stats;
-  const done = (day) => user.progress[day]?.status === "done";
   const passed = (testId) => {
     const t = user.tests[testId];
     return !!t && t.best / t.total >= 0.8;
   };
   return [
-    { id: "first-step", icon: "🌱", title: "প্রথম পদক্ষেপ", hint: "Day 1 শেষ করুন", earned: done(1) },
-    { id: "week-one", icon: "🎯", title: "প্রথম সপ্তাহ পার", hint: "Test 1-এ ৮০% পান", earned: passed(1) },
+    { id: "first-step", icon: "🌱", title: "প্রথম পদক্ষেপ", hint: "যেকোনো একটা পাঠ শেষ করুন", earned: s.daysDone > 0 || Object.values(user.done).some((list) => list.length > 0) },
+    { id: "first-chapter", icon: "🎯", title: "প্রথম অধ্যায় শেষ", hint: "একটা অধ্যায়ের টেস্ট পাস করুন", earned: user.done.chapter.length >= 1 },
     { id: "streak-7", icon: "🔥", title: "৭ দিনের streak", hint: "টানা ৭ দিন পড়ুন", earned: s.bestStreak >= 7 },
     { id: "words-100", icon: "📚", title: "১০০ শব্দ", hint: "রিভিশনে ১০০ শব্দ শিখুন", earned: s.wordsLearned >= 100 },
     { id: "perfect", icon: "💯", title: "পারফেক্ট স্কোর", hint: "যেকোনো টেস্টে ২০/২০", earned: history.some((h) => h.score === h.total) },
-    { id: "halfway", icon: "⛰️", title: "অর্ধেক পথ", hint: "Day 22 শেষ করুন", earned: done(22) },
-    { id: "writer", icon: "✍️", title: "লেখক", hint: `${journalBadgeTarget}টা লেখা জমা দিন`, earned: journal.entries >= journalBadgeTarget },
+    { id: "halfway", icon: "⛰️", title: "অর্ধেক পথ", hint: `${bn(chapters.length / 2)}টা অধ্যায়ের টেস্ট পাস করুন`, earned: user.done.chapter.length >= chapters.length / 2 },
+    { id: "writer", icon: "✍️", title: "লেখক", hint: `${bn(journalBadgeTarget)}টা লেখা জমা দিন`, earned: journal.entries >= journalBadgeTarget },
     { id: "chatter", icon: "💬", title: "গল্পবাজ", hint: "চ্যাটবটকে ৫০টা মেসেজ পাঠান", earned: chats.messages >= 50 },
     { id: "reader", icon: "📖", title: "পাঠক", hint: "সব গল্প পড়ে শেষ করুন", earned: user.done.reading.length >= libraryCounts.reading },
-    { id: "grammar", icon: "🧠", title: "Grammar জানি", hint: "সব grammar টপিক শেষ করুন", earned: user.done.grammar.length >= libraryCounts.grammar },
+    { id: "grammar", icon: "🧠", title: "Grammar জানি", hint: `${bn(grammarBadgeTarget)}টা grammar টপিক শেষ করুন`, earned: user.done.grammar.length >= grammarBadgeTarget },
     { id: "hours-50", icon: "⏱️", title: "৫০ ঘণ্টা", hint: "মোট ৫০ ঘণ্টা পড়ুন", earned: s.totalHours >= 50 },
     { id: "streak-30", icon: "🏅", title: "৩০ দিনের streak", hint: "টানা ৩০ দিন পড়ুন", earned: s.bestStreak >= 30 },
     { id: "words-300", icon: "🧠", title: "৩০০ শব্দ", hint: "রিভিশনে ৩০০ শব্দ শিখুন", earned: s.wordsLearned >= 300 },
-    { id: "finisher", icon: "🏆", title: "৪৫ দিনের বিজয়ী", hint: "Final Test-এ ৮০% পান", earned: passed(7) },
-    { id: "clear-voice", icon: "🎙️", title: "পরিষ্কার উচ্চারণ", hint: "সব উচ্চারণের পাঠ শেষ করুন", earned: user.done.sounds.length >= libraryCounts.sounds },
+    { id: "finisher", icon: "🏆", title: "Final Test পার", hint: "পাঠ ৪৫-এর Final Test-এ ৮০% পান", earned: passed(7) },
+    { id: "clear-voice", icon: "🎙️", title: "পরিষ্কার উচ্চারণ", hint: `${bn(soundBadgeTarget)}টা উচ্চারণের পাঠ শেষ করুন`, earned: user.done.sounds.length >= soundBadgeTarget },
     { id: "word-packs", icon: "🗂️", title: "শব্দের রাজা", hint: "১০টা শব্দের প্যাক শেষ করুন", earned: user.done.words.length >= 10 },
-    { id: "level-a2", icon: "🌳", title: "A2 পার", hint: "লেভেল ২ (A2)-এর টেস্ট পাস করুন", earned: user.done.level.includes("2") },
-    { id: "talker-7", icon: "📞", title: "রোজ কথা", hint: "স্পিকিং পার্টনারের সাথে ৭ দিন কল করুন", earned: user.done.talk.length >= 7 },
-    { id: "level-b1", icon: "🚀", title: "B1 পার", hint: "শেষ লেভেলের (B1) টেস্ট পাস করুন", earned: user.done.level.includes("4") },
+    { id: "level-a2", icon: "🌳", title: "A2 পার", hint: "A2 লেভেল-আপ টেস্ট পাস করুন", earned: user.done.level.includes("2") },
+    { id: "talker-7", icon: "📞", title: "রোজ কথা", hint: "স্পিকিং পার্টনারের সাথে ৭টা পাঠ বা অধ্যায় নিয়ে পুরো কল করুন", earned: user.done.talk.length >= 7 },
+    { id: "chapters-10", icon: "📗", title: "দশ অধ্যায়", hint: "১০টা অধ্যায়ের টেস্ট পাস করুন", earned: user.done.chapter.length >= 10 },
+    { id: "chapters-all", icon: "📚", title: "পুরো বই শেষ", hint: "সব অধ্যায়ের টেস্ট পাস করুন", earned: user.done.chapter.length >= chapters.length },
+    { id: "level-b1", icon: "🚀", title: "B1 পার", hint: "B1 লেভেল-আপ টেস্ট পাস করুন", earned: user.done.level.includes("4") },
+    { id: "level-c1", icon: "👑", title: "C1 পার", hint: "শেষ লেভেল C1-এর টেস্ট পাস করুন", earned: user.done.level.includes("6") },
   ];
 }
 
@@ -174,7 +183,7 @@ function resolveMore({ sound, pack, chat: topic } = {}) {
   }
   if (pack) {
     const x = packById.get(pack);
-    out.push({ kind: "words", slug: x.id, icon: x.icon, label: `শব্দের প্যাক: ${x.titleBn}`, labelBn: `${x.words.length}টা নতুন শব্দ`, href: `/vocab/${x.id}`, minutes: 15 });
+    out.push({ kind: "words", slug: x.id, icon: x.icon, label: `শব্দের প্যাক: ${x.titleBn}`, labelBn: `${bn(x.words.length)}টা নতুন শব্দ`, href: `/vocab/${x.id}`, minutes: 15 });
   }
   if (topic) {
     const x = chatById.get(topic);
@@ -185,7 +194,7 @@ function resolveMore({ sound, pack, chat: topic } = {}) {
 
 app.get("/api/days/:day", (req, res) => {
   const day = findDay(req.params.day);
-  if (!day) throw new HttpError(404, "এই দিনটি নেই (day not found)");
+  if (!day) throw new HttpError(404, "এই পাঠটা নেই (lesson not found)");
 
   const verbList = day.verbs
     ? starter.verbs.slice(day.verbs[0] - 1, day.verbs[1])
@@ -198,6 +207,7 @@ app.get("/api/days/:day", (req, res) => {
     ...day,
     phase: phaseOf(day.day),
     week: weekOf(day.day),
+    chapter: chapterOfLesson(day.day),
     lesson: lessonFor(day.day),
     tense: tenseDrillFor(day),
     verbList,
@@ -289,20 +299,23 @@ app.get("/api/users/:id/dashboard", (req, res) => {
   });
 });
 
-// Spaced-repetition review
+// Spaced-repetition review: the words most likely forgotten first, each with its example and the word pack it came from.
+const dueNow = (id) =>
+  rankDue(id, dueWords(id, 500)).map((w) => ({ ...w, example: exampleOf(w), from: w.day ? null : (listOfWord.get(w.en.toLowerCase()) ?? null) }));
+
 app.get("/api/users/:id/review", (req, res) => {
   const id = requireUser(req.params.id);
-  res.json({ due: rankDue(id, dueWords(id, 500)), deck: deckSummary(id), stats: getUser(id).stats, memory: memorySummary(id) });
+  res.json({ due: dueNow(id), deck: deckSummary(id), stats: getUser(id).stats, memory: memorySummary(id) });
 });
 
+/** Puts all the words of a chapter in the revision, e.g. of one the learner skipped. */
 app.post("/api/users/:id/deck", (req, res) => {
   const id = requireUser(req.params.id);
-  const upTo = Number(req.body?.upTo);
-  if (!Number.isInteger(upTo) || upTo < 1 || upTo > 45) {
-    throw new HttpError(400, "upTo must be a day from 1 to 45");
-  }
-  addWordsToDeck(id, wordsForDays(1, upTo));
-  res.json({ due: rankDue(id, dueWords(id, 500)), deck: deckSummary(id), memory: memorySummary(id) });
+  const chapter = course.find((c) => c.n === req.body?.chapter);
+  if (!chapter) throw new HttpError(400, `chapter: 1–${course.length}`);
+  const words = chapter.steps.flatMap((s) => (s.kind === "plan" ? wordsForDays(...s.days) : (wordsOfStep.get(`${s.kind}:${s.slug}`) ?? [])));
+  const added = addWordsToDeck(id, words);
+  res.json({ added, due: dueNow(id), deck: deckSummary(id), memory: memorySummary(id) });
 });
 
 app.post("/api/users/:id/review", (req, res) => {
@@ -331,7 +344,7 @@ app.post("/api/users/:id/practice", (req, res) => {
 app.put("/api/users/:id/days/:day", (req, res) => {
   const userId = requireUser(req.params.id);
   const day = findDay(req.params.day);
-  if (!day) throw new HttpError(404, "এই দিনটি নেই (day not found)");
+  if (!day) throw new HttpError(404, "এই পাঠটা নেই (lesson not found)");
 
   const expected = checklistFor(day).length;
   const { tasks, hours, note } = req.body ?? {};
@@ -388,6 +401,7 @@ app.post("/api/users/:id/tests/:testId", (req, res) => {
 });
 
 app.use("/api", library);
+app.use("/api", pathRouter);
 app.use("/api", chat);
 app.use("/api", partnerRouter);
 app.use("/api", search);

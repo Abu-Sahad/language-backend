@@ -420,7 +420,7 @@ export const SOUND_TAGS = [
   { sound: "sh", label: "S আর SH", lesson: "s-sh", test: /sh|tion|sion/ },
   { sound: "ed", label: "-ed শেষ", lesson: "ed-endings", test: /.{2,}ed$/ },
   { sound: "s-end", label: "-s / -es শেষ", lesson: "s-endings", test: /^(?!(is|was|has|his|this|us|bus|yes|plus|gas|its|thus)$).{2,}[^s']s$/ },
-  { sound: "s-cluster", label: "শুরুর sp/st/sk", lesson: null, test: /^(sp|st|sk|sm|sn|sl|sc)/ },
+  { sound: "s-cluster", label: "শুরুর sp/st/sk", lesson: "clusters", test: /^(sp|st|sk|sm|sn|sl|sc)/ },
   // Long ee/ea, or a short i closing the word (sit, ship, fish), not wife or time.
   { sound: "ee", label: "ছোট ই / লম্বা ঈ", lesson: "i-ee", test: /ee|ea|i[^aeiouy]{1,2}$/ },
 ];

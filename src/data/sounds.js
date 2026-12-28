@@ -1,9 +1,13 @@
 // Pronunciation lessons for the sounds Bangla speakers find hardest.
 // `pairs` are minimal pairs [word, bn, word, bn]: the listening game says
 // one of them and the learner picks which. `drill` is for lessons where the
-// choice is a sound or a syllable rather than a word.
+// choice is a sound or a syllable rather than a word; `askBn` is its question.
 
-export const sounds = [
+import { inCourseOrder } from "./chapters.js";
+import { moreSounds } from "./soundsMore.js";
+import { startSounds } from "./soundsStart.js";
+
+const baseSounds = [
   {
     id: "v-b",
     icon: "🦷",
@@ -110,6 +114,7 @@ export const sounds = [
       "S: দাঁত প্রায় লাগানো, ঠোঁট সাধারণ বা হাসির মতো ছড়ানো, \"স্‌স্‌\"।",
       "SH: ঠোঁট সামনে একটু গোল করুন (চুপ করানোর মতো), জিভ একটু পেছনে, \"শ্‌শ্‌\"।",
       "অনেকে sea আর she, বা sip আর ship একইভাবে বলেন, এতে অর্থই বদলে যায়। তাই দুটো আলাদা করে বলার অভ্যাস করুন।",
+      "usually, television, measure-এর মাঝের ধ্বনিটা SH-এরই মতো, শুধু গলা কাঁপে। \"ঝ\"-এর কাছাকাছি, তবে জিভ তালুতে ঠেকে না।",
     ],
     pairs: [
       ["see", "দেখা", "she", "সে (মেয়ে)"],
@@ -122,6 +127,7 @@ export const sounds = [
     practice: [
       ["She sells shoes at the shop.", "সে দোকানে জুতা বিক্রি করে।"],
       ["Please sit on this seat.", "দয়া করে এই আসনে বসুন।"],
+      ["I usually watch television in the evening.", "আমি সাধারণত সন্ধ্যায় টেলিভিশন দেখি।"],
     ],
   },
   {
@@ -310,6 +316,7 @@ export const sounds = [
       "লম্বা ইংরেজি শব্দে একটা অংশ জোরে, লম্বা আর একটু উঁচু সুরে বলা হয়। ভুল অংশে জোর দিলে মানুষ শব্দটাই চিনতে পারে না।",
       "বাংলায় সাধারণত প্রথম অংশে জোর পড়ে, তাই আমরা ইংরেজিতেও সব শব্দে প্রথমে জোর দিই: \"DE-ve-lop\" ভুল, \"de-VE-lop\" ঠিক।",
       "-tion, -sion, -ic দিয়ে শেষ হলে জোর ঠিক আগের অংশে: in-for-MA-tion, e-co-NO-mic।",
+      "দুই শব্দ জুড়ে একটা জিনিসের নাম হলে জোর সাধারণত প্রথমটায়: BUS stop, FOOTball, BEDroom, TOOTHbrush।",
     ],
     drill: [
       ["photograph", ["১ম অংশে", "২য় অংশে", "৩য় অংশে"], 0],
@@ -322,6 +329,7 @@ export const sounds = [
       ["office", ["১ম অংশে", "২য় অংশে", "৩য় অংশে"], 0],
       ["Japanese", ["১ম অংশে", "২য় অংশে", "৩য় অংশে"], 2],
       ["conversation", ["১ম অংশে", "২য় অংশে", "৩য় অংশে"], 2],
+      ["football", ["১ম অংশে", "২য় অংশে", "৩য় অংশে"], 0],
     ],
     practice: [
       ["The photographer took an important photograph.", "ফটোগ্রাফার একটা গুরুত্বপূর্ণ ছবি তুললেন।"],
@@ -357,3 +365,5 @@ export const sounds = [
     ],
   },
 ];
+
+export const sounds = inCourseOrder("sounds", [...baseSounds, ...moreSounds, ...startSounds], "id");

@@ -24,11 +24,12 @@
 // GET  /level-test/model                               → how many items, how many learned from data
 
 import express from "express";
-import { addLevelTest, allTestResponses, itemParams, levelTests, saveItemParams, testResponseCount, userExists } from "./db.js";
+import { addLevelTest, allTestResponses, itemParams, levelTests, saveItemParams, setStartChapter, testResponseCount, userExists } from "./db.js";
 import { HttpError, requireUser } from "./http.js";
 import { levels } from "./data/levels.js";
 import { placement } from "./data/placement.js";
 import { grammar } from "./data/grammar.js";
+import { firstChapterOf } from "./data/chapters.js";
 
 export const levelTestRouter = express.Router();
 
@@ -61,7 +62,7 @@ function buildBank() {
   placement.forEach((t, k) => add(`pl-${k}`, t.q, t.options, t.answer, PLACEMENT_B[t.section] ?? -1, t.section === "basics" ? 0 : t.section === "phase1" ? 1 : 2, "লেভেল টেস্ট"));
   for (const g of grammar) {
     const lv = GRAMMAR_LEVEL[g.level];
-    if (lv == null || g.day) continue;
+    if (lv == null || g.day || g.area === "writing") continue;
     g.quiz.forEach((t, k) => add(`g-${g.slug}-${k}`, t.q, t.options, t.answer, LEVEL_B[lv] + (k - 1) * 0.1, lv, `Grammar: ${g.title}`));
   }
   return items;
@@ -164,15 +165,20 @@ export function calibrate() {
 
 // ---------- Routes ----------
 
+const bn = (n) => n.toLocaleString("bn-BD");
+/** Where to start at each roadmap level: its first chapter. */
 const LEVEL_ADVICE = [
-  { href: "/basics", label: "শুরুর পাঠ (A–Z, সংখ্যা, রোজকার শব্দ)", textBn: "আগে শুরুর পাঠ (Basics) ২–৩ দিন, তারপর Day 1 থেকে ৪৫ দিনের প্ল্যান।" },
-  { href: "/day/1", label: "Day 1 থেকে শুরু", textBn: "Day 1 থেকে ৪৫ দিনের প্ল্যান শুরু করুন; ভিত্তি মজবুত হলে বাকি সব সহজ হবে।" },
-  { href: "/day/15", label: "Day 15 থেকে শুরু", textBn: "Test 1 আর Test 2 দিয়ে নিশ্চিত হয়ে Day 15 থেকে প্ল্যান চালিয়ে যান।" },
-  { href: "/day/29", label: "Day 29 থেকে শুরু", textBn: "আগের টেস্টগুলো দ্রুত দিয়ে Day 29 থেকে প্ল্যান শেষ করুন, তারপর B1 লেভেল।" },
-  { href: "/levels#level-4", label: "B1 লেভেল", textBn: "৪৫ দিনের প্ল্যানের টেস্টগুলো দিয়ে দুর্বল জায়গা দেখে নিন, তারপর রোডম্যাপের B1 লেভেলে যান।" },
-  { href: "/levels#level-5", label: "B2 লেভেল", textBn: "রোডম্যাপের B2 লেভেল: অতীতের কল্পনা, modal perfect, phrasal verb, দরকষাকষি আর আনুষ্ঠানিক ইংরেজি।" },
-  { href: "/levels#level-6", label: "C1 লেভেল", textBn: "রোডম্যাপের C1 লেভেল: inversion, hedging, আনুষ্ঠানিক লেখা, মিটিং ও বিতর্ক। AI শিক্ষকের লেভেল চেকেও নিজেকে যাচাই করুন।" },
-];
+  `একদম শুরু থেকে: অক্ষর, সংখ্যা, প্রথম কথা আর নিজের পরিচয় (অধ্যায় ১–${bn(firstChapterOf(1) - 1)})।`,
+  "A1 লেভেলের অধ্যায়গুলো থেকে শুরু করুন; ভিত্তি মজবুত হলে বাকি সব সহজ হবে।",
+  "A1-এর লেভেল টেস্ট দিয়ে নিশ্চিত হয়ে A2 লেভেলের প্রথম অধ্যায় থেকে এগোন।",
+  "আগের লেভেল টেস্টগুলো দ্রুত দিয়ে নিন, তারপর এখান থেকে: অভিজ্ঞতা, অফিস, ইন্টারভিউ আর গল্প বলা।",
+  "B1 লেভেল: ইদানীং কী করছেন, অন্যের কথা জানানো, কল্পনা আর জীবন্ত বর্ণনা।",
+  "B2 লেভেল: অতীতের কল্পনা, আফসোস, phrasal verb, বিতর্ক আর IELTS-এর প্রস্তুতি।",
+  "C1 লেভেল: জোর দেওয়া, কম কথায় বলা, সাবধানী ভাষা, একাডেমিক লেখা আর মিটিং চালানো। AI শিক্ষকের লেভেল চেকেও নিজেকে যাচাই করুন।",
+].map((textBn, level) => {
+  const n = firstChapterOf(level);
+  return { href: `/chapter/${n}`, label: `অধ্যায় ${bn(n)} থেকে শুরু`, textBn };
+});
 
 /** Checks the client's answers: known items, no repeats, a valid choice (−1 = "don't know", counted wrong). */
 function readAnswers(raw) {
@@ -246,6 +252,7 @@ levelTestRouter.post("/level-test/save", (req, res) => {
   lastSave.set(userId, Date.now());
   const r = result(responses, est);
   addLevelTest(userId, { theta: r.theta, se: r.se, level: r.level, responses });
+  setStartChapter(userId, firstChapterOf(r.level), { untouched: true });
   // Re-learn item difficulties once enough new answers have come in.
   if (testResponseCount() - calibratedAt >= 25) {
     try {

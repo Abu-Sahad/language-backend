@@ -2,6 +2,7 @@
 // in English or Bangla. GET /api/search?q=...
 
 import express from "express";
+import { chapters } from "./data/chapters.js";
 import { chatTopics } from "./data/chatTopics.js";
 import { conversations } from "./data/conversations.js";
 import { days } from "./data/curriculum.js";
@@ -19,13 +20,13 @@ export const search = express.Router();
 const PAGES = [
   ["🏠", "Home", "হোম", "/"],
   ["▶", "Today's session", "আজকের সেশন — এক বোতামে পুরো দিনের পড়া", "/session"],
-  ["📅", "45-day plan", "৪৫ দিনের পাঠ (কোর্স, লেভেল ১–৩)", "/plan"],
-  ["🪜", "Course · level roadmap", "কোর্স — লেভেল রোডম্যাপ, শূন্য থেকে C1", "/levels"],
+  ["📖", "Course · contents", "কোর্সের সূচিপত্র — সব অধ্যায়, শূন্য থেকে C1", "/levels"],
   ["🎯", "Level test", "লেভেল টেস্ট — কোথা থেকে শুরু করবেন", "/level-test"],
-  ["🧭", "Placement test", "ছোট প্ল্যান টেস্ট — কোন Day থেকে শুরু", "/placement"],
+  ["📗", "Books: Essential Grammar in Use, Vocabulary in Use, Pronunciation in Use", "বই ধরে পড়ুন — কোন Unit এখানে কোন পাঠে, আর এর পরে কোন বই", "/books"],
+  ["🧭", "Placement test", "ছোট টেস্ট — কোন অধ্যায় থেকে শুরু", "/placement"],
   ["🔁", "Review words", "শব্দ রিভিশন", "/review"],
   ["🎯", "Practice", "অনুশীলন — সব টুল: কথা বলা, রিভিশন, বাক্য সাজাও, শুনে লেখো", "/practice"],
-  ["🆕", "Daily words", "আজকের শব্দ — Day-এর ১০টা নতুন শব্দ", "/daily-words"],
+  ["🆕", "Daily words", "আজকের শব্দ — পাঠের নতুন শব্দ, মনে করে বলা পর্যন্ত", "/daily-words"],
   ["🎯", "Smart practice", "স্মার্ট grammar অনুশীলন", "/smart-practice"],
   ["🧩", "Skills map", "দক্ষতার মানচিত্র", "/skills"],
   ["👩‍🏫", "AI teacher class", "AI শিক্ষকের লাইভ ক্লাস — বাংলায় বুঝিয়ে মুখে অনুশীলন", "/teacher"],
@@ -52,13 +53,15 @@ const PAGES = [
 ].map(([icon, title, titleBn, href]) => ({ kind: "page", icon, title, titleBn, href }));
 
 const LESSONS = [
-  ...days.map((d) => ({ kind: "day", icon: "📅", title: `Day ${d.day}: ${d.title}`, titleBn: d.titleBn, href: `/day/${d.day}` })),
+  ...chapters.map((c) => ({ kind: "chapter", icon: c.icon, title: `Chapter ${c.n}: ${c.title}`, titleBn: `অধ্যায় ${c.n.toLocaleString("bn-BD")}: ${c.titleBn}`, href: `/chapter/${c.n}` })),
+  ...days.map((d) => ({ kind: "day", icon: "📘", title: `Lesson ${d.day}: ${d.title}`, titleBn: `পাঠ ${d.day.toLocaleString("bn-BD")}: ${d.titleBn}`, href: `/lesson/${d.day}` })),
   ...grammar.map((g) => ({ kind: "grammar", icon: "🧠", title: g.title, titleBn: g.titleBn, href: `/grammar/${g.slug}` })),
   ...stories.map((s) => ({ kind: "story", icon: s.icon ?? "📖", title: s.title, titleBn: s.titleBn, href: `/reading/${s.slug}` })),
   ...listening.map((x) => ({ kind: "listening", icon: x.icon ?? "🎧", title: x.title, titleBn: `${x.titleBn} (${x.level})`, href: `/listening/${x.id}` })),
   ...conversations.map((c) => ({ kind: "conversation", icon: c.icon ?? "🎭", title: c.title, titleBn: c.titleBn, href: `/conversations/${c.slug}` })),
   ...sounds.map((s) => ({ kind: "sound", icon: s.icon ?? "🎙️", title: s.title, titleBn: s.titleBn, href: `/sounds/${s.id}` })),
   ...wordPacks.map((p) => ({ kind: "pack", icon: p.icon ?? "🗂️", title: p.title, titleBn: `${p.titleBn} (${p.level})`, href: `/vocab/${p.id}` })),
+  ...phraseGroups.map((g) => ({ kind: "phrases", icon: g.icon ?? "🗨️", title: g.title, titleBn: g.titleBn, href: `/phrases#pg-${g.id}` })),
   ...chatTopics.map((t) => ({ kind: "chat", icon: t.icon ?? "💬", title: `Chat: ${t.title}`, titleBn: t.titleBn, href: `/chat?topic=${t.id}` })),
   ...PAGES,
 ];
@@ -86,19 +89,33 @@ function top(list, scoreOf, n) {
     .map(([x]) => x);
 }
 
-search.get("/search", (req, res) => {
-  const q = norm(req.query.q).slice(0, 60);
-  if (q.length < 1) return res.json({ q, lessons: [], words: [], phrases: [] });
+/** An English word without its ending, so "freelance" also finds "Freelancing". */
+const stem = (q) => (/^[a-z ]{6,}$/.test(q) ? q.replace(/(ings?|ers?|ed|es|e|s)$/, "") : q);
+
+function find(q) {
   const short = q.length < 3; // one or two letters: only matches at the start
-  const ok = (s) => (short && s < 1 ? 0 : s);
-  const lessons = top(LESSONS, (l) => ok(Math.max(score(l.title, q), score(l.titleBn, q))), 8);
-  const words = top(dictionary, (w) => ok(Math.max(score(w.en, q) * 1.2, score(w.bn, q))), 8).map((w) => ({
+  const near = stem(q);
+  /** Words with the same beginning count too, but always after the word itself. */
+  const rate = (text) => {
+    const s = score(text, q);
+    if (s) return short && s < 1 ? 0 : s;
+    const n = near === q ? 0 : score(text, near);
+    return n < 1 ? 0 : n * 0.1;
+  };
+  const lessons = top(LESSONS, (l) => Math.max(rate(l.title), rate(l.titleBn)), 8);
+  const words = top(dictionary, (w) => Math.max(rate(w.en) * 1.2, rate(w.bn)), 8).map((w) => ({
     en: w.en,
     bn: w.bn,
     tags: w.tags,
     day: w.day,
     past: verbPast.get(w.en.toLowerCase()) ?? null,
   }));
-  const phrases = short ? [] : top(PHRASES, (p) => Math.max(score(p.en, q), score(p.bn, q)), 6);
-  res.json({ q, lessons, words, phrases });
+  const phrases = short ? [] : top(PHRASES, (p) => Math.max(rate(p.en), rate(p.bn)), 6);
+  return { lessons, words, phrases };
+}
+
+search.get("/search", (req, res) => {
+  const q = norm(req.query.q).slice(0, 60);
+  if (!q) return res.json({ q, lessons: [], words: [], phrases: [] });
+  res.json({ q, ...find(q) });
 });

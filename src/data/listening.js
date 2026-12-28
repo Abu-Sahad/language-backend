@@ -10,6 +10,7 @@
 
 import { byLevel } from "./levelOrder.js";
 import { moreListening } from "./listeningMore.js";
+import { startListening } from "./listeningStart.js";
 
 const baseListening = [
   // ---------- A1 ----------
@@ -360,4 +361,4 @@ const baseListening = [
   },
 ];
 
-export const listening = byLevel([...baseListening, ...moreListening]);
+export const listening = byLevel([...baseListening, ...moreListening, ...startListening]);

@@ -6,6 +6,7 @@
 //    AI failure falls back to the guided brain, so the chat never breaks.
 import express from "express";
 import { acks, chatTopics, praise } from "./data/chatTopics.js";
+import { exampleOf } from "./data/examples.js";
 import { allPhrases } from "./data/phrases.js";
 import { verbs } from "./data/starter.js";
 import { checkWriting } from "./data/writing.js";
@@ -736,7 +737,7 @@ chat.post("/chat/help", async (req, res) => {
   if (!t) throw new HttpError(400, "text required");
   if (ask === "word") {
     const found = lookupWord(t);
-    if (found) return res.json({ en: found.en, bn: found.bn, example: "", source: "dictionary" });
+    if (found) return res.json({ en: found.en, bn: found.bn, example: exampleOf(found) ?? "", source: "dictionary" });
   }
   if (!aiEnabled) throw new HttpError(503, "এর জন্য AI চালু থাকা লাগবে");
   try {

@@ -1,29 +1,26 @@
-// The daily word task: how many words to learn each plan day, and how many
-// are learnt. Built on what the well-known vocabulary courses agree on:
+// The words of the full lessons (1–45): how many to learn with each lesson,
+// and how many are learnt. Built on what the well-known vocabulary courses agree on:
 // - a small, steady daily quota of high-frequency words (10 a day; 15 or 20
 //   for those who want more, from the topic packs, A1 first);
 // - meet each word with its sound, meaning and an example in context;
 // - recognise it, then recall it yourself (retrieval, not re-reading): a
 //   recalled word counts as learnt and joins the spaced revision deck;
 // - use it in your own sentence (production makes it stick);
-// - a review day every week, and a big review at the end.
+// - a review lesson after every six, and a big review at the end.
 //
-// GET  /users/:id/word-days           the 45-day map with done / target
-// GET  /users/:id/word-days/:day      one day's task
+// GET  /users/:id/word-days           the map of the 45 lessons with done / target
+// GET  /users/:id/word-days/:day      one lesson's task
 // POST /users/:id/word-days/:day      { en, stage } or { en, check: true }
 // PUT  /users/:id/word-goal           { goal: 10 | 15 | 20 }
-// POST /words/examples                { words: [en] } AI examples for pack words
 // POST /words/use                     { userId, day, en, sentence } checks a sentence
 
 import express from "express";
 import { aiEnabled, askAI, BANGLA } from "./chat.js";
 import {
   assignExtraWords,
-  cachedExamples,
   checkReviewWord,
   markDone,
   raiseWordStage,
-  saveExample,
   setStatsHook,
   setWordGoal,
   userExists,
@@ -51,7 +48,7 @@ const coreWords = new Map(
   })
 );
 const coreSet = new Set(days.flatMap((d) => d.words.map((w) => lower(w.en))));
-/** Topic-pack words not already in the 45 days, easiest packs first. */
+/** Topic-pack words not already in the full lessons, easiest packs first. */
 const LEVEL_ORDER = { A1: 0, A2: 1, B1: 2 };
 const extraPool = [];
 {
@@ -61,7 +58,7 @@ const extraPool = [];
       const k = lower(w.en);
       if (seen.has(k)) continue;
       seen.add(k);
-      extraPool.push({ en: w.en, bn: w.bn, pack: p.titleBn, level: p.level });
+      extraPool.push({ en: w.en, bn: w.bn, example: w.example, pack: p.titleBn });
     }
   }
 }
@@ -82,7 +79,10 @@ function stageOf(state, en) {
 function extrasOf(state, day) {
   return [...state.learn.values()]
     .filter((r) => r.source === "extra" && r.day === day)
-    .map((r) => ({ en: extraByEn.get(r.en)?.en ?? r.en, bn: r.bn, example: null, source: "extra", day, pack: extraByEn.get(r.en)?.pack ?? null }));
+    .map((r) => {
+      const w = extraByEn.get(r.en);
+      return { en: w?.en ?? r.en, bn: r.bn, example: w?.example ?? null, source: "extra", day, pack: w?.pack ?? null };
+    });
 }
 
 /** Extra words a lesson day should have for the goal; a finished day keeps what it had. */
@@ -98,7 +98,8 @@ function lessonWords(userId, state, d, goal, assign) {
   let extras = extrasOf(state, d.day);
   const want = wantedExtras(state, d, goal);
   if (assign && extras.length < want) {
-    const taken = new Set([...state.learn.keys()]);
+    // Not the words the learner already has, e.g. from a word pack of their chapter.
+    const taken = new Set([...state.learn.keys(), ...state.boxes.keys()]);
     const fresh = extraPool.filter((w) => !taken.has(lower(w.en))).slice(0, want - extras.length);
     if (fresh.length) {
       assignExtraWords(userId, d.day, fresh);
@@ -147,13 +148,7 @@ function taskFor(userId, d) {
   const base = { day: d.day, kind, title: d.title, titleBn: d.titleBn, goal, covers: kind === "lesson" ? null : (d.reviewDays ?? [1, d.day - 1]) };
   if (kind === "lesson") {
     const words = lessonWords(userId, state, d, goal, true);
-    const examples = cachedExamples(words.filter((w) => !w.example).map((w) => lower(w.en)));
-    const out = words.map((w) => ({
-      ...w,
-      example: w.example ?? examples[lower(w.en)] ?? null,
-      stage: stageOf(state, w.en),
-      box: state.boxes.get(lower(w.en)) ?? 0,
-    }));
+    const out = words.map((w) => ({ ...w, stage: stageOf(state, w.en), box: state.boxes.get(lower(w.en)) ?? 0 }));
     return { ...base, words: out, target: out.length, done: out.filter((w) => w.stage >= LEARNT).length };
   }
   const words = reviewWords(state, d);
@@ -163,7 +158,7 @@ function taskFor(userId, d) {
 
 function dayOr404(n) {
   const d = dayByNumber.get(Number(n));
-  if (!d) throw new HttpError(404, "এই দিনটা নেই");
+  if (!d) throw new HttpError(404, "এই পাঠটা নেই");
   return d;
 }
 
@@ -202,7 +197,7 @@ wordDaysRouter.post("/users/:id/word-days/:day", (req, res) => {
   const en = typeof req.body?.en === "string" ? lower(req.body.en.trim()) : "";
   const task = taskFor(id, d);
   const word = task.words.find((w) => lower(w.en) === en);
-  if (!word) throw new HttpError(400, "এই শব্দটা এই দিনের কাজে নেই");
+  if (!word) throw new HttpError(400, "এই শব্দটা এই পাঠে নেই");
 
   let xp = 0;
   let learntNow = false;
@@ -235,10 +230,6 @@ wordDaysRouter.put("/users/:id/word-goal", (req, res) => {
 
 // ---------- AI help ----------
 
-const EXAMPLE_SYSTEM = `You write example sentences for adult Bangladeshi beginners learning English words.
-For each word give one short, natural, everyday sentence (5–10 words, A1–A2 grammar) that shows the meaning clearly, set in Bangladesh when it fits (Dhaka, rickshaw, office, family, bazaar…). The sentence must contain the word itself (a plural or past form is fine).
-Return {"examples": [{"en": "the word as given", "example": "..."}]}.`;
-
 /** Whole word, or a simple inflected form, inside a sentence. */
 export function containsWord(sentence, word) {
   const s = ` ${lower(sentence).replace(/[^a-z' ]+/g, " ")} `;
@@ -248,31 +239,6 @@ export function containsWord(sentence, word) {
   // Each part may take an ending (-s, -ed, -ing), and one word may sit between parts ("wake him up").
   return new RegExp(` ${parts.map((p) => `${stem(p)}[a-z']*`).join(" (?:[a-z']+ )?")} `).test(s);
 }
-
-wordDaysRouter.post("/words/examples", async (req, res) => {
-  const asked = (Array.isArray(req.body?.words) ? req.body.words : [])
-    .filter((w) => typeof w === "string")
-    .map((w) => lower(w.trim()))
-    .filter((w) => extraByEn.has(w))
-    .slice(0, 20);
-  const have = cachedExamples(asked);
-  const missing = asked.filter((w) => !have[w]);
-  if (!missing.length || !aiEnabled) return res.json({ examples: have });
-  try {
-    const list = missing.map((w) => `${extraByEn.get(w).en} (${extraByEn.get(w).bn})`).join("\n");
-    const out = await askAI({ system: EXAMPLE_SYSTEM, keys: `"examples"`, effort: "low", mustHave: "examples", maxTokens: 1500 }, "", [], `Words:\n${list}`);
-    for (const e of Array.isArray(out.examples) ? out.examples : []) {
-      const en = typeof e?.en === "string" ? lower(e.en.trim()) : "";
-      const ex = typeof e?.example === "string" ? e.example.trim().slice(0, 160) : "";
-      if (!missing.includes(en) || !ex || BANGLA.test(ex) || !containsWord(ex, en)) continue;
-      saveExample(en, ex);
-      have[en] = ex;
-    }
-  } catch (err) {
-    console.warn("Word examples failed:", err?.message ?? err);
-  }
-  res.json({ examples: have });
-});
 
 const USE_SYSTEM = `You are a kind English teacher for adult Bangladeshi beginners. The learner wrote one sentence to practise a new word.
 Check: is the word used with the right meaning, and is the sentence correct English? Small spelling or capital-letter slips are fine if the meaning is clear.
@@ -290,7 +256,7 @@ wordDaysRouter.post("/words/use", async (req, res) => {
   const sentence = typeof req.body?.sentence === "string" ? req.body.sentence.replace(/\s+/g, " ").trim().slice(0, 300) : "";
   const task = taskFor(userId, d);
   const word = task.kind === "lesson" ? task.words.find((w) => lower(w.en) === en) : null;
-  if (!word) throw new HttpError(400, "এই শব্দটা এই দিনের কাজে নেই");
+  if (!word) throw new HttpError(400, "এই শব্দটা এই পাঠে নেই");
   if ((sentence.match(/[A-Za-z']+/g) ?? []).length < 3) throw new HttpError(400, "অন্তত ৩ শব্দের একটা বাক্য লিখুন");
 
   const has = containsWord(sentence, word.en);

@@ -3,6 +3,7 @@
 
 import { byLevel } from "./levelOrder.js";
 import { moreConversations } from "./conversationsMore.js";
+import { startConversations } from "./conversationsStart.js";
 
 const baseConversations = [
   {
@@ -237,7 +238,7 @@ const baseConversations = [
     ],
   },
 
-  // ---------- B1: after the 45-day plan ----------
+  // ---------- B1 ----------
   {
     slug: "asking-for-leave",
     icon: "🗓️",
@@ -445,5 +446,5 @@ const baseConversations = [
 const planLevel = (day) => (day <= 15 ? "A1" : day <= 30 ? "A2" : "B1");
 
 export const conversations = byLevel(
-  [...baseConversations, ...moreConversations].map((c) => ({ ...c, level: c.level ?? planLevel(c.day) }))
+  [...baseConversations, ...moreConversations, ...startConversations].map((c) => ({ ...c, level: c.level ?? planLevel(c.day) }))
 );

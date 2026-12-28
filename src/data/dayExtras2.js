@@ -40,7 +40,7 @@ export default {
       ["She ___ me a pen.", ["gived", "gave", "give"], 1, "give-এর past = gave।"],
       ["They ___ rice for lunch.", ["ate", "eated", "eat"], 0, "eat-এর past = ate।"],
     ],
-    tr: ["আমি বাজারে গিয়েছিলাম।", ["I went to the market.", "I went to market."]],
+    tr: ["আমি বাজারে গিয়েছিলাম।", ["I went to the market."]],
     more: { sound: "ed-endings", pack: "travel", chat: "last-weekend" },
   },
   19: {

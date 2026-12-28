@@ -1,4 +1,5 @@
-// The 45-day Zero -> Medium plan. One entry per day.
+// The 45 main lessons (Zero -> Medium). `day` is the lesson number; the
+// chapters (chapters.js) decide where each lesson comes in the course.
 // Words are written as "english=বাংলা; english=বাংলা" and parsed below.
 
 function w(list) {
@@ -36,7 +37,7 @@ export const phases = [
     title: "Natural & Office English",
     titleBn: "স্বাভাবিক ইংরেজি ও অফিস ইংরেজি",
     days: [31, 45],
-    goalBn: "অফিস, ফোন, email ও interview-এ ইংরেজি ব্যবহার করা; Day 45-এ ৩ মিনিট টানা কথা বলা।",
+    goalBn: "অফিস, ফোন, email ও interview-এ ইংরেজি ব্যবহার করা; শেষে ৩ মিনিট টানা কথা বলা।",
   },
 ];
 
@@ -169,6 +170,8 @@ export const tests = [
   { id: 7, day: 45, title: "Final Test", coversDays: [1, 44] },
 ];
 
+const bn = (n) => n.toLocaleString("bn-BD");
+
 function review(day, testId, reviewDays, speak) {
   return {
     day,
@@ -179,7 +182,7 @@ function review(day, testId, reviewDays, speak) {
     reviewDays,
     words: [],
     verbs: null,
-    write: `Day ${reviewDays[0]}–${reviewDays[1]}-এর সব শব্দ রিভিশন করুন। আগের দিনগুলোর বাকি কাজ আজ শেষ করুন।`,
+    write: `পাঠ ${bn(reviewDays[0])}–${bn(reviewDays[1])}-এর সব শব্দ রিভিশন করুন। আগের পাঠগুলোর বাকি কাজ শেষ করুন।`,
     speak,
   };
 }
@@ -206,7 +209,7 @@ export const days = [
     verbs: [1, 10],
     starter: "Pronouns",
     write: "নিজের নাম, জেলা, চাকরি নিয়ে ১০টা sentence লিখুন: \"My name is… I am from… I am a…\"",
-    speak: "১ মিনিট নিজের পরিচয় বলুন ও মোবাইলে রেকর্ড করে রেখে দিন — এটাই আপনার Day 1 রেকর্ডিং।",
+    speak: "১ মিনিট নিজের পরিচয় বলুন ও মোবাইলে রেকর্ড করে রেখে দিন — এটাই আপনার প্রথম রেকর্ডিং।",
   },
   {
     day: 2,
@@ -269,7 +272,7 @@ export const days = [
     words: w("today=আজ; tomorrow=আগামীকাল; yesterday=গতকাল; week=সপ্তাহ; month=মাস; year=বছর; hour=ঘণ্টা; minute=মিনিট; early=তাড়াতাড়ি; late=দেরি"),
     extraBn: "সপ্তাহের ৭ দিন: Saturday, Sunday, Monday, Tuesday, Wednesday, Thursday, Friday",
     verbs: [31, 40],
-    write: "\"I go to office at 9. My brother goes to school.\" — এভাবে ১০টা sentence লিখুন।",
+    write: "\"I go to the office at 9. My brother goes to school.\" — এভাবে ১০টা sentence লিখুন।",
     speak: "নিজের ও পরিবারের একজনের দৈনিক কাজ ১ মিনিট বলুন।",
   },
   {
@@ -706,7 +709,7 @@ export const days = [
     words: w("let me introduce myself=নিজের পরিচয় দিই; originally from=মূলত… থেকে; currently=বর্তমানে; graduated from=… থেকে পাস করেছি; responsible for=দায়িত্বে আছি; good at=দক্ষ; in my free time=অবসরে; nice to meet you=পরিচিত হয়ে ভালো লাগলো; looking forward to=অপেক্ষায় আছি; experience=অভিজ্ঞতা"),
     verbs: null,
     write: "২ মিনিটের self-introduction লিখুন।",
-    speak: "রেকর্ড করুন, তারপর Day 1-এর রেকর্ডিংয়ের সাথে তুলনা করুন।",
+    speak: "রেকর্ড করুন, তারপর পাঠ ১-এর রেকর্ডিংয়ের সাথে তুলনা করুন।",
   },
 
   // ---------------- Phase 3 ----------------
@@ -779,13 +782,13 @@ export const days = [
       explainBn: "ছোট ছোট বাক্য জুড়ে লম্বা ও সুন্দর কথা বলতে connectors। এতে কথা স্বাভাবিক শোনায়।",
       examples: ex(
         ["I was tired; however, I finished the work.", "আমি ক্লান্ত ছিলাম; তবে কাজটা শেষ করেছি।"],
-        ["Although it was raining, I went to office.", "বৃষ্টি হলেও আমি অফিসে গিয়েছিলাম।"],
+        ["Although it was raining, I went to the office.", "বৃষ্টি হলেও আমি অফিসে গিয়েছিলাম।"],
         ["I missed the bus, so I took a rickshaw.", "বাস মিস করেছি, তাই রিকশা নিলাম।"]
       ),
     },
     words: w("however=তবে; also=এছাড়াও; so=তাই; because=কারণ; although=যদিও; for example=যেমন; as a result=ফলে; in addition=তাছাড়া; instead=বরং; while=যখন"),
     verbs: null,
-    write: "\"How I go to office\" — connector দিয়ে ধাপে ধাপে ১০ লাইন।",
+    write: "\"How I go to work\" — connector দিয়ে ধাপে ধাপে ১০ লাইন।",
     speak: "লেখাটা বই না দেখে বলুন।",
   },
   review(35, 5, [29, 34], "৫ মিনিটের একটা ইংরেজি YouTube ভিডিও দেখে মূল কথা বলুন।"),
@@ -953,7 +956,7 @@ export const days = [
     words: [],
     verbs: null,
     write: "\"My Life and My Goals\" — ৩ মিনিটের speech লিখুন।",
-    speak: "speechটা রেকর্ড করুন; Day 1 ও Day 30-এর রেকর্ডিংয়ের সাথে তুলনা করুন।",
+    speak: "speechটা রেকর্ড করুন; পাঠ ১ ও পাঠ ৩০-এর রেকর্ডিংয়ের সাথে তুলনা করুন।",
   },
 ];
 

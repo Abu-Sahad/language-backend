@@ -133,11 +133,8 @@ function tally(list) {
 
 /** The learner's current plan day: the first not-done day. */
 function courseDay(userId) {
-  const u = getUser(userId);
-  if (!u) return 1;
-  let n = 1;
-  while (n < 45 && u.progress?.[n]?.status === "done") n++;
-  return n;
+  const user = getUser(userId);
+  return user?.path.lesson ?? 1;
 }
 
 const TENSE_BN = (id) => tenseById.get(id);
@@ -187,7 +184,7 @@ function makePlan(days, date, userId) {
     const per10 = Math.round(p.rate * 10 * 10) / 10;
     const trendBn = p.trend > 0.25 ? " আগের সপ্তাহের চেয়ে বাড়ছে।" : p.trend < -0.25 ? " আগের চেয়ে কমছে, ভালো লক্ষণ।" : "";
     const links = [{ href: `/grammar/${c.grammar}`, label: "নিয়মটা দেখুন" }];
-    if (p.id === "tense" || p.id === "aux" || p.id === "agree" || p.id === "be") links.push({ href: `/day/${tday}`, label: "আজকের Tense অনুশীলন" });
+    if (p.id === "tense" || p.id === "aux" || p.id === "agree" || p.id === "be") links.push({ href: `/lesson/${tday}`, label: `Tense অনুশীলন (পাঠ ${bnNum(tday)})` });
     links.push({ href: "/mistakes", label: "ভুলের খাতা" });
     focus.push({
       id: p.id,
@@ -223,7 +220,7 @@ function makePlan(days, date, userId) {
       targetBn: wpm != null && wpm < 75 ? `আজ গতি মিনিটে ${bnNum(Math.round(Math.min(110, wpm + 10)))} শব্দের কাছাকাছি` : "আজ লম্বা (১.৫ সেকেন্ডের বেশি) থামা অর্ধেক করুন",
       links: [
         { href: "/conversations", label: "কথোপকথন shadowing" },
-        { href: `/partner?day=${tday}`, label: "পার্টনারের সাথে ৫ মিনিট" },
+        { href: "/partner", label: "পার্টনারের সাথে ৫ মিনিট" },
       ],
     });
   }
@@ -283,7 +280,7 @@ function makePlan(days, date, userId) {
         formula: pick.formula,
         useBn: pick.useBn,
         textBn: `শেষ কয়েক দিনে ${pick.name} (${pick.nameBn}) একবারও বলেননি। আজ এটা দিয়ে নিজের জীবনের ৩টা বাক্য বলুন — ${pick.useBn}।`,
-        href: `/day/${pick.day}`,
+        href: `/lesson/${pick.day}`,
       }
     : null;
 

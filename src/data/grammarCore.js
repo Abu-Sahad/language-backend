@@ -6,12 +6,11 @@
 // "Learner English". Every explanation, example and question here is
 // written for this site; nothing is copied from those books.
 //
-// `after` says where the topic goes in the grammar library (after which
-// existing topic); `day` is the plan day that practises it.
+// `day` is the lesson (curriculum.js) that practises it; chapters.js decides
+// where a topic comes in the course.
 
 export const coreGrammar = [
   {
-    after: "pronouns",
     slug: "this-that",
     title: "this / that / these / those",
     titleBn: "এটা-ওটা: this / that / these / those",
@@ -42,7 +41,6 @@ export const coreGrammar = [
     ],
   },
   {
-    after: "this-that",
     slug: "possessives",
     title: "Possessive 's, mine / yours, whose",
     titleBn: "কার জিনিস: Rahim's, mine, whose",
@@ -73,7 +71,6 @@ export const coreGrammar = [
     ],
   },
   {
-    after: "articles",
     slug: "there-is-are",
     title: "There is / There are",
     titleBn: "কোথাও কিছু আছে: There is / There are",
@@ -104,7 +101,6 @@ export const coreGrammar = [
     ],
   },
   {
-    after: "present-continuous",
     slug: "adjectives-adverbs",
     title: "Adjectives & adverbs (good / well, bored / boring)",
     titleBn: "বিশেষণ ও ক্রিয়া-বিশেষণ: good/well, bored/boring",
@@ -135,7 +131,6 @@ export const coreGrammar = [
     ],
   },
   {
-    after: "adjectives-adverbs",
     slug: "imperatives",
     title: "Imperatives & Let's (Open… / Don't… / Let's…)",
     titleBn: "আদেশ, অনুরোধ, প্রস্তাব: Open… / Don't… / Let's…",
@@ -166,7 +161,6 @@ export const coreGrammar = [
     ],
   },
   {
-    after: "countable-uncountable",
     slug: "something-anything",
     title: "something / anything / nothing, someone / anyone",
     titleBn: "কিছু, কেউ, কোথাও: something / anything / nothing",
@@ -197,7 +191,6 @@ export const coreGrammar = [
     ],
   },
   {
-    after: "past-simple",
     slug: "subject-questions",
     title: "Who called you? vs Who did you call?",
     titleBn: "কে করল বনাম কাকে করলে: Who called? / Who did you call?",
@@ -227,7 +220,6 @@ export const coreGrammar = [
     ],
   },
   {
-    after: "questions",
     slug: "would-like",
     title: "want / would like / I'd rather",
     titleBn: "ভদ্রভাবে চাওয়া: I'd like… / Would you like…?",
@@ -253,12 +245,11 @@ export const coreGrammar = [
     tipBn: "Would you like tea? = এখন চা নেবেন? কিন্তু Do you like tea? = চা খেতে ভালোবাসেন কি? দুটো আলাদা প্রশ্ন। আর অফারের উত্তরে শুধু \"Yes\" না বলে \"Yes, please\"।",
     quiz: [
       { q: "রেস্টুরেন্টে ভদ্রভাবে:", options: ["I want rice.", "I'd like some rice, please.", "Give rice."], answer: 1, whyBn: "ভদ্রভাবে চাওয়া: I'd like …, please।" },
-      { q: "I'd like ___ a room for tonight.", options: ["book", "to book", "booking"], answer: 1, whyBn: "I'd like + to + verb।" },
+      { q: "I'd like ___ a room for tonight.", options: ["book", "to book", "booking"], answer: 1, whyBn: "I'd like-এর পরে কাজের কথা এলে to বসে: I'd like to book…" },
       { q: "\"Would you like some cake?\" — ভদ্র উত্তর:", options: ["Yes, I like.", "Yes, please.", "Yes, I would like it cake."], answer: 1, whyBn: "অফারের উত্তর: Yes, please / No, thank you।" },
     ],
   },
   {
-    after: "future",
     slug: "so-neither",
     title: "Short answers, So do I / Neither do I",
     titleBn: "ছোট উত্তর আর \"আমিও\": Yes, I do / So do I / Me neither",
@@ -289,7 +280,6 @@ export const coreGrammar = [
     ],
   },
   {
-    after: "comparatives",
     slug: "all-every-each",
     title: "all / every / each / both",
     titleBn: "সব, প্রতিটা, দুটোই: all / every / each / both",
@@ -320,7 +310,6 @@ export const coreGrammar = [
     ],
   },
   {
-    after: "present-perfect",
     slug: "time-prepositions",
     title: "for / since / ago / until / during",
     titleBn: "সময়ের শব্দ: for / since / ago / until / during",
@@ -351,7 +340,6 @@ export const coreGrammar = [
     ],
   },
   {
-    after: "connectors",
     slug: "make-do-take",
     title: "make / do / have / take (word partners)",
     titleBn: "কোন কাজে কোন verb: make / do / have / take",

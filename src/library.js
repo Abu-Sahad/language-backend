@@ -4,7 +4,9 @@
 import express from "express";
 import * as basics from "./data/basics.js";
 import { conversations } from "./data/conversations.js";
+import { course, resolveStep, roadmap, summaryOf, wordsOfStep } from "./data/course.js";
 import { days } from "./data/curriculum.js";
+import { exampleOf } from "./data/examples.js";
 import { grammar } from "./data/grammar.js";
 import { placement, recommend } from "./data/placement.js";
 import { stories } from "./data/reading.js";
@@ -16,34 +18,45 @@ import { checkWriting, prompts } from "./data/writing.js";
 import { sounds } from "./data/sounds.js";
 import { wordPacks } from "./data/wordPacks.js";
 import { levels, PASS_MARK } from "./data/levels.js";
+import { bookMap } from "./data/bookMap.js";
+import { chapterOf, chapters } from "./data/chapters.js";
+import { chapterTests } from "./data/chapterTests.js";
+import { warmUps } from "./data/chapterWarmUps.js";
+import { referenceById, references } from "./data/references.js";
 import {
   addJournalEntry,
+  addWordsToDeck,
   deleteJournalEntry,
   journalEntries,
   journalStats,
   markDone,
   savePlacement,
+  setStartChapter,
   userExists,
 } from "./db.js";
 import { HttpError, requireUser } from "./http.js";
+import { closeLevel } from "./path.js";
 
 export const library = express.Router();
 
 export const libraryCounts = {
+  basics: basics.groups.length + 4, // + alphabet, sounds, numbers, time
   grammar: grammar.length,
   conversations: conversations.length,
   reading: stories.length,
   listening: listening.length,
+  phraseGroups: phraseGroups.length,
   phrasebook: phraseGroups.reduce((n, g) => n + g.phrases.length, 0),
   chatTopics: chatTopics.length,
   sounds: sounds.length,
   wordPacks: wordPacks.length,
   packWords: wordPacks.reduce((n, p) => n + p.words.length, 0),
   levels: levels.length,
+  chapters: chapters.length,
 };
 
 const collections = {
-  grammar: { items: grammar, summary: ({ slug, title, titleBn, day, level, summaryBn }) => ({ slug, title, titleBn, day, level, summaryBn }) },
+  grammar: { items: grammar, summary: ({ slug, title, titleBn, day, level, area, chapter, summaryBn }) => ({ slug, title, titleBn, day, level, area, chapter, summaryBn }) },
   conversations: {
     items: conversations,
     summary: ({ slug, icon, title, titleBn, day, level, lines }) => ({ slug, icon, title, titleBn, day, level, lines: lines.length }),
@@ -71,7 +84,12 @@ for (const [name, { items, summary }] of Object.entries(collections)) {
   });
 }
 
-library.get("/basics", (_req, res) => res.json(basics));
+/** `drills`: the words of each section, one by one, for the recall practice. */
+const basicsPage = {
+  ...basics,
+  drills: Object.fromEntries([...wordsOfStep].filter(([step]) => step.startsWith("basics:")).map(([step, words]) => [step.slice("basics:".length), words])),
+};
+library.get("/basics", (_req, res) => res.json(basicsPage));
 library.get("/phrases", (_req, res) => res.json(phraseGroups));
 
 // ---------- Pronunciation & word packs ----------
@@ -90,67 +108,59 @@ library.get("/sounds/:id", (req, res) => {
 
 library.get("/wordpacks", (_req, res) => res.json(wordPacks));
 
-// ---------- Level roadmap ----------
+// ---------- The course ----------
 
-const basicsLabels = {
-  alphabet: ["A–Z বর্ণমালা", "/basics#alphabet"],
-  "phonics-rules": ["উচ্চারণের নিয়ম (Phonics)", "/basics#phonics"],
-  numbers: ["সংখ্যা", "/basics#numbers"],
-  time: ["দিন, মাস ও সময়", "/basics#time"],
-  ...Object.fromEntries(basics.groups.map((g) => [g.id, [`রোজকার শব্দ: ${g.title}`, "/basics#words"]])),
-};
-const freeChat = { id: "free", title: "Free talk", titleBn: "যেকোনো বিষয়ে কথা (AI)" };
-
-/** Turns a roadmap step into a link with a label; throws on a broken reference. */
-function resolveStep(step) {
-  const find = (list, key, slug) => {
-    const item = list.find((x) => x[key] === slug);
-    if (!item) throw new Error(`levels.js: unknown ${step.kind} "${slug}"`);
-    return item;
-  };
-  switch (step.kind) {
-    case "basics": {
-      const entry = basicsLabels[step.slug];
-      if (!entry) throw new Error(`levels.js: unknown basics "${step.slug}"`);
-      return { kind: "basics", slug: step.slug, label: entry[0], href: entry[1] };
-    }
-    case "grammar": {
-      const g = find(grammar, "slug", step.slug);
-      return { kind: "grammar", slug: g.slug, label: g.title, labelBn: g.titleBn, href: `/grammar/${g.slug}` };
-    }
-    case "reading": {
-      const r = find(stories, "slug", step.slug);
-      return { kind: "reading", slug: r.slug, label: r.title, labelBn: r.titleBn, href: `/reading/${r.slug}` };
-    }
-    case "conversation": {
-      const c = find(conversations, "slug", step.slug);
-      return { kind: "conversation", slug: c.slug, label: c.title, labelBn: c.titleBn, href: `/conversations/${c.slug}` };
-    }
-    case "sounds": {
-      const s = find(sounds, "id", step.slug);
-      return { kind: "sounds", slug: s.id, label: s.title, labelBn: s.titleBn, href: `/sounds/${s.id}` };
-    }
-    case "words": {
-      const p = find(wordPacks, "id", step.slug);
-      return { kind: "words", slug: p.id, label: p.title, labelBn: `${p.titleBn} (${p.words.length} শব্দ)`, href: `/vocab/${p.id}` };
-    }
-    case "chat": {
-      const t = step.slug === "free" ? freeChat : find(chatTopics, "id", step.slug);
-      return { kind: "chat", slug: t.id, label: t.title, labelBn: t.titleBn, href: `/chat?topic=${t.id}` };
-    }
-    case "plan": {
-      const [from, to] = step.days;
-      return { kind: "plan", days: step.days, label: `45-day plan: Day ${from}–${to}`, labelBn: "প্রতিদিনের পাঠ", href: `/day/${from}` };
-    }
-    case "page":
-      return { kind: "page", label: step.label, href: step.href };
-    default:
-      throw new Error(`levels.js: unknown step kind "${step.kind}"`);
-  }
-}
-
-const roadmap = levels.map((l) => ({ ...l, steps: l.steps.map(resolveStep), passMark: PASS_MARK }));
 library.get("/levels", (_req, res) => res.json(roadmap));
+
+library.get("/chapters/:n", (req, res) => {
+  const i = course.findIndex((c) => String(c.n) === req.params.n);
+  if (i < 0) throw new HttpError(404, "এই অধ্যায়টা নেই (chapter not found)");
+  const { check: _check, refs, ...c } = course[i];
+  const level = levels[c.level];
+  res.json({
+    ...c,
+    levelCode: level.code,
+    levelTitleBn: level.titleBn,
+    lastInLevel: course[i + 1]?.level !== c.level,
+    refs: refs.map(([id, units]) => {
+      const { title, by, unitBn, whyBn, bd } = referenceById.get(id);
+      return { id, title, by, bd: !!bd, whyBn, units: units ? `${unitBn} ${bd ? units.replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[d]) : units}` : null };
+    }),
+    warmUp: warmUps.get(c.n) ?? null,
+    test: chapterTests.get(c.n),
+    prev: i > 0 ? summaryOf(course[i - 1]) : null,
+    next: i < course.length - 1 ? summaryOf(course[i + 1]) : null,
+  });
+});
+
+// ---------- Books ----------
+
+/** Every book the course follows; a syllabus book with the first and the last chapter that cites it. */
+const bookList = references.map((r) => {
+  const cited = r.kind === "syllabus" ? chapters.filter((c) => c.refs.some(([id]) => id === r.id)).map((c) => c.n) : [];
+  return { ...r, chapters: cited.length ? [cited[0], cited.at(-1)] : null };
+});
+library.get("/references", (_req, res) => res.json(bookList));
+
+/** The three starter books unit by unit, with the lessons here that teach each unit. */
+const starterBooks = Object.entries(bookMap).map(([id, { units, rows }]) => {
+  const { title, by, whyBn } = referenceById.get(id);
+  return {
+    id,
+    title,
+    by,
+    whyBn,
+    units,
+    rows: rows.map((r) => ({
+      units: r.label,
+      lessons: r.lessons.map((l) => {
+        const [kind, slug] = l.split(":");
+        return { ...resolveStep({ kind, slug }), chapter: chapterOf(kind, slug) };
+      }),
+    })),
+  };
+});
+library.get("/books", (_req, res) => res.json(starterBooks));
 
 // Every word on the site in one searchable list.
 export const dictionary = (() => {
@@ -162,7 +172,7 @@ export const dictionary = (() => {
   };
   for (const d of days) {
     if (d.type !== "lesson") continue;
-    for (const w of d.words) add(w.en, w.bn, `Day ${d.day}`, d.day);
+    for (const w of d.words) add(w.en, w.bn, `পাঠ ${d.day.toLocaleString("bn-BD")}`, d.day);
   }
   for (const v of verbs) add(v.present, v.bn, "Verb");
   for (const g of basics.groups) for (const [en, bn] of g.words) add(en, bn, g.title);
@@ -172,7 +182,7 @@ export const dictionary = (() => {
 export const verbPast = new Map(verbs.map((v) => [v.present.toLowerCase(), v.past]));
 
 library.get("/dictionary", (_req, res) => {
-  res.json(dictionary.map((w) => ({ ...w, past: verbPast.get(w.en.toLowerCase()) ?? null })));
+  res.json(dictionary.map((w) => ({ ...w, past: verbPast.get(w.en.toLowerCase()) ?? null, example: exampleOf(w) })));
 });
 
 // ---------- Placement test ----------
@@ -188,8 +198,12 @@ library.post("/placement", (req, res) => {
   }
   const correct = placement.map((p) => p.answer);
   const score = answers.filter((a, i) => a === correct[i]).length;
-  if (typeof userId === "string" && userExists(userId)) savePlacement(userId, score);
-  res.json({ score, total: placement.length, correct, ...recommend(score) });
+  const advice = recommend(score);
+  if (typeof userId === "string" && userExists(userId)) {
+    savePlacement(userId, score);
+    setStartChapter(userId, advice.chapter, { untouched: true });
+  }
+  res.json({ score, total: placement.length, correct, ...advice });
 });
 
 // ---------- Writing ----------
@@ -237,7 +251,9 @@ const doneKinds = {
   basics: new Set(["alphabet", "phonics-rules", "numbers", "time", ...basics.groups.map((g) => g.id)]),
   sounds: new Set(sounds.map((s) => s.id)),
   words: new Set(wordPacks.map((p) => p.id)),
+  phrases: new Set(phraseGroups.map((g) => g.id)),
   level: new Set(levels.map((l) => String(l.id))),
+  chapter: new Set(chapters.map((c) => String(c.n))),
   exercise: new Set(days.map((d) => `day-${d.day}`)),
 };
 
@@ -248,6 +264,17 @@ library.post("/users/:id/done", (req, res) => {
   if (kind === "level" && !(Number.isInteger(score) && score >= PASS_MARK)) {
     throw new HttpError(400, `লেভেল পার হতে অন্তত ${PASS_MARK.toLocaleString("bn-BD")}টা সঠিক লাগবে`);
   }
+  if (kind === "chapter") {
+    const test = chapterTests.get(Number(slug));
+    if (!Number.isInteger(score) || total !== test.questions.length || score < test.pass) {
+      throw new HttpError(400, `অধ্যায় শেষ করতে অন্তত ${test.pass.toLocaleString("bn-BD")}টা সঠিক লাগবে`);
+    }
+  }
   const okScore = Number.isInteger(score) && Number.isInteger(total) && score >= 0 && score <= total && total <= 100;
-  res.json({ xp: markDone(id, kind, slug, okScore ? score : null, okScore ? total : null) });
+  if (kind === "level") closeLevel(id, Number(slug));
+  const xp = markDone(id, kind, slug, okScore ? score : null, okScore ? total : null);
+  // The words of a finished pack or basics section join the spaced revision.
+  const words = wordsOfStep.get(`${kind}:${slug}`);
+  if (words) addWordsToDeck(id, words, { learnt: true });
+  res.json({ xp });
 });

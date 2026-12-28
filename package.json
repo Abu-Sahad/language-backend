@@ -1,7 +1,7 @@
 {
   "name": "english-backend",
   "version": "1.0.0",
-  "description": "API for the Zero to Medium English 45-day plan",
+  "description": "API for English45, an English course for Bangla speakers from zero to C1",
   "type": "module",
   "main": "src/server.js",
   "scripts": {

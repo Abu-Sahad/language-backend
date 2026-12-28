@@ -134,7 +134,7 @@ CREATE TABLE IF NOT EXISTS journal (
 CREATE INDEX IF NOT EXISTS journal_user ON journal(user_id, id);
 CREATE TABLE IF NOT EXISTS library_done (
   user_id     TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  kind        TEXT NOT NULL,              -- grammar | reading | conversation | basics | sounds | words | level | exercise | talk
+  kind        TEXT NOT NULL,              -- grammar | words | chapter | level | talk … (the full list is in getUser)
   slug        TEXT NOT NULL,
   score       INTEGER,
   total       INTEGER,
@@ -251,11 +251,6 @@ CREATE TABLE IF NOT EXISTS word_day_checks (
   at          TEXT NOT NULL,
   PRIMARY KEY (user_id, day, en)
 );
-CREATE TABLE IF NOT EXISTS word_examples (
-  en          TEXT PRIMARY KEY,           -- lower case; AI-written examples for pack words
-  example     TEXT NOT NULL,
-  created_at  TEXT NOT NULL
-);
 CREATE TABLE IF NOT EXISTS speech_events (
   id          INTEGER PRIMARY KEY AUTOINCREMENT,
   user_id     TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -346,7 +341,7 @@ const USER_TABLES = [...SCHEMA.matchAll(/CREATE TABLE IF NOT EXISTS (\w+) \(([^;
 function migrate() {
   // The mistakes notebook's memory model (mistakeMemory.js) added due_at, misses, learnt, last_miss.
   const added = {
-    users: ["placement_score INTEGER", "placement_at TEXT", "word_goal INTEGER NOT NULL DEFAULT 10"],
+    users: ["placement_score INTEGER", "placement_at TEXT", "word_goal INTEGER NOT NULL DEFAULT 10", "start_chapter INTEGER"],
     mistake_reviews: ["due_at TEXT", "misses INTEGER NOT NULL DEFAULT 0", "learnt INTEGER NOT NULL DEFAULT 0", "last_miss TEXT"],
   };
   for (const [table, columns] of Object.entries(added)) {
@@ -449,9 +444,15 @@ export function deleteUser(id) {
   });
 }
 
+/** More of a profile from another module (path.js: where the learner is and today's lessons), set once at start-up. */
+let profileHook = () => ({});
+export function setProfileHook(fn) {
+  profileHook = fn;
+}
+
 /** Profile in the shape the site uses, plus summary stats. */
 export function getUser(id) {
-  const row = db.prepare("SELECT id, name, created_at, placement_score FROM users WHERE id = ?").get(id);
+  const row = db.prepare("SELECT id, name, created_at, placement_score, start_chapter FROM users WHERE id = ?").get(id);
   if (!row) return null;
 
   const progress = {};
@@ -480,14 +481,16 @@ export function getUser(id) {
     };
   }
 
-  const done = { wordday: [], grammar: [], reading: [], conversation: [], basics: [], sounds: [], words: [], level: [], exercise: [], talk: [], class: [], scenario: [] };
+  const done = { wordday: [], grammar: [], reading: [], conversation: [], basics: [], sounds: [], words: [], phrases: [], level: [], exercise: [], talk: [], class: [], scenario: [], chapter: [], listening: [] };
   for (const d of db.prepare("SELECT kind, slug FROM library_done WHERE user_id = ?").all(id)) done[d.kind]?.push(d.slug);
+  done.listening = db.prepare("SELECT DISTINCT item FROM listening_answers WHERE user_id = ?").all(id).map((r) => r.item);
 
-  return {
+  const user = {
     id: row.id,
     name: row.name,
     createdAt: row.created_at,
     placement: row.placement_score,
+    startChapter: row.start_chapter,
     // Roadmap level (0 Starter … 6 C1) from the latest adaptive level test, or null.
     testLevel: db.prepare("SELECT level FROM level_tests WHERE user_id = ? ORDER BY id DESC LIMIT 1").get(id)?.level ?? null,
     progress,
@@ -495,6 +498,14 @@ export function getUser(id) {
     done,
     stats: statsFor(id, progress),
   };
+  return { ...user, ...profileHook(user) };
+}
+
+/** Where the learner's way through the chapters starts. With `untouched`, only for someone who hasn't begun it yet. */
+export function setStartChapter(userId, n, { untouched = false } = {}) {
+  const begun = `EXISTS (SELECT 1 FROM library_done WHERE user_id = users.id AND kind = 'chapter')
+    OR EXISTS (SELECT 1 FROM day_progress WHERE user_id = users.id AND status = 'done')`;
+  db.prepare(`UPDATE users SET start_chapter = ? WHERE id = ?${untouched ? ` AND NOT (${begun})` : ""}`).run(n, userId);
 }
 
 function streaks(userId) {
@@ -576,6 +587,18 @@ function todayActivity(userId) {
     .prepare("SELECT created_at FROM journal WHERE user_id = ? AND created_at >= ?")
     .all(userId, since)
     .filter((r) => isToday(r.created_at)).length;
+  const fixed = db
+    .prepare("SELECT updated_at FROM mistake_reviews WHERE user_id = ? AND status = 'fixed' AND updated_at >= ?")
+    .all(userId, since)
+    .filter((r) => isToday(r.updated_at)).length;
+  // Lessons finished today for the first time, as "kind:slug" (a full lesson is "plan:12").
+  const finished = [
+    ...db.prepare("SELECT kind, slug, done_at AS at FROM library_done WHERE user_id = ? AND done_at >= ? ORDER BY done_at").all(userId, since),
+    ...db.prepare("SELECT 'listening' AS kind, item AS slug, MIN(at) AS at FROM listening_answers WHERE user_id = ? GROUP BY item HAVING MIN(at) >= ?").all(userId, since),
+    ...db.prepare("SELECT 'plan' AS kind, day AS slug, updated_at AS at FROM day_progress WHERE user_id = ? AND status = 'done' AND updated_at >= ?").all(userId, since),
+  ]
+    .filter((r) => isToday(r.at))
+    .map((r) => `${r.kind}:${r.slug}`);
   return {
     xp,
     reviews,
@@ -584,6 +607,9 @@ function todayActivity(userId) {
     // Answers given in AI teacher classes today.
     teacher: sent.filter((r) => r.topic === "teacher").length,
     journal,
+    // Own mistakes said right today.
+    mistakes: fixed,
+    finished,
   };
 }
 
@@ -629,15 +655,14 @@ export function addTestAttempt(userId, testId, score, total) {
 
 // ---------- Spaced-repetition word review ----------
 
-/** Adds words to a learner's review deck (words already there are kept). */
-export function addWordsToDeck(userId, words) {
-  const insert = db.prepare(
-    "INSERT OR IGNORE INTO word_reviews (user_id, en, bn, day, due_on) VALUES (?, ?, ?, ?, ?)"
-  );
-  const t = today();
+/** Adds words to a learner's review deck (words already there are kept). Words just `learnt` come back tomorrow, others are due at once. */
+export function addWordsToDeck(userId, words, { learnt = false } = {}) {
+  const have = new Set(db.prepare("SELECT lower(en) AS en FROM word_reviews WHERE user_id = ?").all(userId).map((r) => r.en));
+  const insert = db.prepare("INSERT OR IGNORE INTO word_reviews (user_id, en, bn, day, box, due_on) VALUES (?, ?, ?, ?, ?, ?)");
+  const [box, dueOn] = learnt ? [1, addDays(today(), 1)] : [0, today()];
   let added = 0;
   tx(() => {
-    for (const w of words) added += insert.run(userId, w.en, w.bn, w.day, t).changes;
+    for (const w of words) if (!have.has(w.en.toLowerCase())) added += insert.run(userId, w.en, w.bn, w.day ?? 0, box, dueOn).changes;
   });
   return added;
 }
@@ -763,14 +788,14 @@ export function testHistory(userId) {
 
 // ---------- Library progress, placement, journal ----------
 
-/** Marks a lesson as finished; XP only the first time. Returns XP earned. */
+/** Marks a lesson as finished; XP only the first time, and `done_at` stays the first time. Returns XP earned. */
 export function markDone(userId, kind, slug, score = null, total = null) {
   return tx(() => {
     const prev = db.prepare("SELECT 1 FROM library_done WHERE user_id = ? AND kind = ? AND slug = ?").get(userId, kind, slug);
     db.prepare(
       `INSERT INTO library_done (user_id, kind, slug, score, total, done_at) VALUES (?, ?, ?, ?, ?, ?)
        ON CONFLICT (user_id, kind, slug) DO UPDATE SET
-         score = MAX(COALESCE(library_done.score, 0), COALESCE(excluded.score, 0)), total = excluded.total, done_at = excluded.done_at`
+         score = MAX(COALESCE(library_done.score, 0), COALESCE(excluded.score, 0)), total = excluded.total`
     ).run(userId, kind, slug, score, total, new Date().toISOString());
     return prev ? 0 : addXp(userId, XP.libraryFirstTime);
   });
@@ -1466,15 +1491,6 @@ export function checkReviewWord(userId, day, en) {
       .run(userId, day, en.toLowerCase(), new Date().toISOString());
     return r.changes ? addXp(userId, WORD_XP.check, { practice: true }) : 0;
   });
-}
-
-export function cachedExamples(ens) {
-  if (!ens.length) return {};
-  const rows = db.prepare(`SELECT en, example FROM word_examples WHERE en IN (${ens.map(() => "?").join(",")})`).all(...ens);
-  return Object.fromEntries(rows.map((r) => [r.en, r.example]));
-}
-export function saveExample(en, example) {
-  db.prepare("INSERT OR REPLACE INTO word_examples (en, example, created_at) VALUES (?, ?, ?)").run(en.toLowerCase(), example, new Date().toISOString());
 }
 
 // ---------- Speaking ML (speakingML.js) ----------

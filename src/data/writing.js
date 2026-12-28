@@ -1,6 +1,9 @@
-// Writing prompts by stage, and an automatic checker that catches the
+// Writing topics by chapter, and an automatic checker that catches the
 // mistakes beginners make most (it is a helper, not a full grammar checker).
 
+import { chapterOfLesson, chapters, firstChapterOf } from "./chapters.js";
+
+/** More topics next to the chapters' own; `day` = the full lesson they go with. */
 const basePrompts = [
   { day: 1, en: "Introduce yourself: name, home town, job.", bn: "নিজের পরিচয় দিন: নাম, কোথা থেকে, কী করেন।" },
   { day: 3, en: "Write about your family. Who do you have?", bn: "আপনার পরিবার নিয়ে লিখুন। কে কে আছে?" },
@@ -39,19 +42,24 @@ const basePrompts = [
   { day: 37, en: "Describe a process: how to make your favourite food, step by step.", bn: "একটা প্রক্রিয়া বর্ণনা করুন: প্রিয় খাবারটা ধাপে ধাপে কীভাবে বানায়।" },
   { day: 38, en: "If you could change one thing in your city, what would it be? Why?", bn: "শহরের একটা জিনিস বদলাতে পারলে কী বদলাতেন? কেন?" },
   { day: 40, en: "Report what your manager or teacher told you last week (He said that …).", bn: "গত সপ্তাহে আপনার ম্যানেজার বা শিক্ষক কী বলেছিলেন, রিপোর্ট করুন (He said that …)।" },
-  { day: 44, en: "Write a letter to yourself: what you have learnt in 45 days and your next goal.", bn: "নিজেকে চিঠি লিখুন: ৪৫ দিনে কী শিখলেন আর পরের লক্ষ্য কী।" },
-  // After the 45 days: longer pieces for levels 4–6.
-  { day: 46, level: "B1", en: "Describe a problem in your area and suggest two solutions.", bn: "আপনার এলাকার একটা সমস্যা বর্ণনা করুন আর দুটো সমাধান প্রস্তাব করুন।" },
-  { day: 46, level: "B1", en: "Write a cover letter for a job you would like.", bn: "পছন্দের একটা চাকরির জন্য কভার লেটার লিখুন।" },
-  { day: 46, level: "B1", en: "Tell the story of a decision that changed your life.", bn: "এমন একটা সিদ্ধান্তের গল্প বলুন যা আপনার জীবন বদলে দিয়েছিল।" },
-  { day: 46, level: "B2", en: "Should university education be free? Write a balanced argument.", bn: "বিশ্ববিদ্যালয়ের পড়াশোনা কি বিনামূল্যে হওয়া উচিত? দুই দিক দেখিয়ে যুক্তি লিখুন।" },
-  { day: 46, level: "B2", en: "Write a report on how people in your office or class use their phones.", bn: "আপনার অফিস বা ক্লাসের মানুষ কীভাবে ফোন ব্যবহার করে, একটা রিপোর্ট লিখুন।" },
-  { day: 46, level: "B2", en: "Write an email declining a job offer politely, keeping the door open.", bn: "ভদ্রভাবে চাকরির প্রস্তাব ফিরিয়ে দিয়ে ইমেইল লিখুন, ভবিষ্যতের পথ খোলা রেখে।" },
-  { day: 46, level: "C1", en: "Is economic growth always good for a country? Discuss with examples.", bn: "অর্থনৈতিক প্রবৃদ্ধি কি সবসময় দেশের জন্য ভালো? উদাহরণসহ আলোচনা করুন।" },
-  { day: 46, level: "C1", en: "Write a short opinion column about how AI will change jobs in Bangladesh.", bn: "AI কীভাবে বাংলাদেশে চাকরি বদলাবে, তা নিয়ে ছোট একটা মতামত কলাম লিখুন।" },
+  { day: 44, en: "Write a letter to yourself: what you have learnt so far and your next goal.", bn: "নিজেকে চিঠি লিখুন: এতদিনে কী শিখলেন আর পরের লক্ষ্য কী।" },
+  // Longer pieces for levels 4–6.
+  { level: "B1", en: "Describe a problem in your area and suggest two solutions.", bn: "আপনার এলাকার একটা সমস্যা বর্ণনা করুন আর দুটো সমাধান প্রস্তাব করুন।" },
+  { level: "B1", en: "Write a cover letter for a job you would like.", bn: "পছন্দের একটা চাকরির জন্য কভার লেটার লিখুন।" },
+  { level: "B1", en: "Tell the story of a decision that changed your life.", bn: "এমন একটা সিদ্ধান্তের গল্প বলুন যা আপনার জীবন বদলে দিয়েছিল।" },
+  { level: "B2", en: "Should university education be free? Write a balanced argument.", bn: "বিশ্ববিদ্যালয়ের পড়াশোনা কি বিনামূল্যে হওয়া উচিত? দুই দিক দেখিয়ে যুক্তি লিখুন।" },
+  { level: "B2", en: "Write a report on how people in your office or class use their phones.", bn: "আপনার অফিস বা ক্লাসের মানুষ কীভাবে ফোন ব্যবহার করে, একটা রিপোর্ট লিখুন।" },
+  { level: "B2", en: "Write an email declining a job offer politely, keeping the door open.", bn: "ভদ্রভাবে চাকরির প্রস্তাব ফিরিয়ে দিয়ে ইমেইল লিখুন, ভবিষ্যতের পথ খোলা রেখে।" },
+  { level: "C1", en: "Is economic growth always good for a country? Discuss with examples.", bn: "অর্থনৈতিক প্রবৃদ্ধি কি সবসময় দেশের জন্য ভালো? উদাহরণসহ আলোচনা করুন।" },
+  { level: "C1", en: "Write a short opinion column about how AI will change jobs in Bangladesh.", bn: "AI কীভাবে বাংলাদেশে চাকরি বদলাবে, তা নিয়ে ছোট একটা মতামত কলাম লিখুন।" },
 ];
 
-export const prompts = basePrompts.toSorted((a, b) => a.day - b.day);
+const ROADMAP = { B1: 4, B2: 5, C1: 6 };
+/** Every topic in chapter order, each chapter's own writing task first. */
+export const prompts = [
+  ...chapters.map((c) => ({ chapter: c.n, en: c.write[0], bn: c.write[1] })),
+  ...basePrompts.map(({ day, level, en, bn }) => ({ chapter: level ? firstChapterOf(ROADMAP[level]) : chapterOfLesson(day), en, bn })),
+].toSorted((a, b) => a.chapter - b.chapter);
 
 const MODALS = "does|did|do|can|could|will|would|should|must|may|might|let|make|help|to";
 const BASE_VERBS =

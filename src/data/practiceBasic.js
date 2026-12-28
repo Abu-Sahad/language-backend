@@ -1,4 +1,4 @@
-// Extra practice questions for the grammar topics of the 45-day plan (A1–A2),
+// Extra practice questions for the grammar topics of the full lessons (A1–A2),
 // for Smart Practice (skills.js). Each: [question, options, answer index, why (Bangla)].
 // Written for this site, following the order and typical exercises of
 // Murphy's "Essential Grammar in Use" units; none is copied.
@@ -38,6 +38,7 @@ export const practiceBasic = {
     ["___ you have a pen?", ["Does", "Have", "Do"], 2, "have মূল ক্রিয়া হলে প্রশ্নে Do/Does লাগে: Do you have …? (Have you have … ভুল)।"],
     ["She doesn't ___ a car.", ["has", "have", "had"], 1, "doesn't-এর পরে মূল রূপ: have।"],
     ["“আমার মাথা ব্যথা।” — ইংরেজিতে?", ["I have a headache.", "My head is pain.", "I has headache."], 0, "অসুখ বলতে have: I have a headache / a cold / a fever।"],
+    ["\"I've got a cold.\" মানে:", ["আমি ঠান্ডা কিছু কিনেছি।", "আমি ঠান্ডা মানুষ।", "আমার ঠান্ডা লেগেছে।"], 2, "have got মানে have: I've got a cold = আমার ঠান্ডা লেগেছে।"],
   ],
   "present-simple": [
     ["She ___ to school every day.", ["go", "goes", "going"], 1, "he/she/it — verb-এ s/es: goes।"],
@@ -52,6 +53,7 @@ export const practiceBasic = {
     ["Look at ___ moon!", ["a", "the", "an"], 1, "একটাই চাঁদ, সবাই চেনে — the।"],
     ["I bought a shirt. ___ shirt is blue.", ["A", "An", "The"], 2, "আগে বলা জিনিস — the।"],
     ["He is ___ honest man.", ["a", "an", "the"], 1, "honest-এর h উচ্চারণ হয় না (অনেস্ট), স্বরধ্বনি — an।"],
+    ["\"আমি গান ভালোবাসি।\" (সাধারণভাবে, সব গান)", ["I love music.", "I love the music.", "I love a music."], 0, "সাধারণভাবে বললে the বসে না: I love music।"],
   ],
   plurals: [
     ["I have two ___.", ["child", "childs", "children"], 2, "child-এর বহুবচন children (s নয়)।"],
@@ -59,6 +61,7 @@ export const practiceBasic = {
     ["Many ___ came to the meeting.", ["peoples", "people", "person"], 1, "people নিজেই বহুবচন।"],
     ["She bought five ___.", ["tomato", "tomatoes", "tomatos"], 1, "tomato → tomatoes (o দিয়ে শেষ, es)।"],
     ["Brush your ___ twice a day.", ["tooths", "teeth", "teeths"], 1, "tooth-এর বহুবচন teeth (s যোগ হয় না, ভেতরের স্বর বদলায়)।"],
+    ["My trousers ___ too long.", ["are", "is", "has"], 0, "trousers সবসময় বহুবচন: are।"],
   ],
   questions: [
     ["___ do you live?", ["What", "Where", "Who"], 1, "জায়গা জানতে — Where।"],
@@ -136,6 +139,7 @@ export const practiceBasic = {
     ["Is there ___ milk in the fridge?", ["many", "any", "a few"], 1, "প্রশ্নে সাধারণত any।"],
     ["I need ___ information.", ["an", "some", "many"], 1, "information গোনা যায় না, an বা s হয় না — some information।"],
     ["There are ___ apples on the table.", ["a little", "a few", "much"], 1, "গোনা যায় এমন অল্প কয়েকটা — a few।"],
+    ["\"এক গ্লাস পানি\"", ["a water", "a glass water", "a glass of water"], 2, "পানি গোনা যায় না, তাই মেপে বলি: a glass of water।"],
   ],
   "past-continuous": [
     ["I ___ TV when the phone rang.", ["watched", "was watching", "am watching"], 1, "চলমান কাজের মাঝে আরেক ঘটনা: was + -ing … when + past simple।"],

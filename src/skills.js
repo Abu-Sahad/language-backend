@@ -19,7 +19,7 @@
 // knowledge has faded, then the next new topic at their level.
 //
 // Smart Practice serves questions from the chosen topics (the lesson quizzes,
-// 230 extra book-style questions, and questions the AI wrote and a second AI
+// the extra book-style questions of data/practice.js, and questions the AI wrote and a second AI
 // pass solved blind and agreed with); the answer is checked on the server and
 // the topic's mastery moves at once.
 //
@@ -50,10 +50,9 @@ import {
 import { HttpError, requireUser } from "./http.js";
 import { speakingEvidence } from "./speaking.js";
 import { grammar } from "./data/grammar.js";
+import { chapterLevelOf } from "./data/chapters.js";
 import { levels } from "./data/levels.js";
-import { practiceBasic } from "./data/practiceBasic.js";
-import { practiceAdvanced } from "./data/practiceAdvanced.js";
-import { practiceCore } from "./data/practiceCore.js";
+import { practice } from "./data/practice.js";
 import { CATEGORIES, CATEGORY, classifyEdits, TENSE_SKILL, tensesUsed, toks } from "./analysis.js";
 
 export const skillsRouter = express.Router();
@@ -61,19 +60,13 @@ export const skillsRouter = express.Router();
 // ---------- Skills and the question bank ----------
 
 /** Roadmap level (0 Starter … 6 C1) of each grammar topic: where the roadmap teaches it. */
-function topicLevel(g) {
-  const l = levels.find((x) => x.steps.some((s) => s.kind === "grammar" && s.slug === g.slug));
-  if (l) return l.id;
-  if (g.level) return { B1: 4, B2: 5, C1: 6 }[g.level] ?? 4;
-  return g.day <= 15 ? 1 : g.day <= 30 ? 2 : 3;
-}
-const SKILLS = grammar.map((g) => ({ slug: g.slug, title: g.title, titleBn: g.titleBn, level: topicLevel(g), day: g.day ?? null }));
+const topicLevel = (g) => chapterLevelOf("grammar", g.slug);
+const SKILLS = grammar.map((g, order) => ({ slug: g.slug, title: g.title, titleBn: g.titleBn, level: topicLevel(g), order }));
 const SKILL = new Map(SKILLS.map((s) => [s.slug, s]));
 // How much each topic matters for speaking (the analysis' mistake weights).
 const SPEAK_WEIGHT = new Map();
 for (const c of CATEGORIES) SPEAK_WEIGHT.set(c.grammar, Math.max(SPEAK_WEIGHT.get(c.grammar) ?? 0, c.weight));
 
-const PRACTICE = { ...practiceBasic, ...practiceCore, ...practiceAdvanced };
 const BANK = new Map(); // item id → { id, skill, q, options, answer, whyBn, origin }
 const BY_SKILL = new Map(SKILLS.map((s) => [s.slug, []]));
 function addItem(item) {
@@ -83,7 +76,7 @@ function addItem(item) {
 }
 for (const g of grammar) {
   g.quiz.forEach((t, k) => addItem({ id: `q-${g.slug}-${k}`, skill: g.slug, q: t.q, options: t.options, answer: t.answer, whyBn: t.whyBn ?? "", origin: "quiz" }));
-  (PRACTICE[g.slug] ?? []).forEach(([q, options, answer, whyBn], k) =>
+  (practice[g.slug] ?? []).forEach(([q, options, answer, whyBn], k) =>
     addItem({ id: `p-${g.slug}-${k}`, skill: g.slug, q, options, answer, whyBn, origin: "book" })
   );
 }
@@ -327,11 +320,8 @@ function maybeRefit() {
 // ---------- One learner ----------
 
 /** The learner's level for start values: the roadmap level they're on, or the smart test's, if higher. */
-function learnerLevel(user) {
-  const passed = new Set(user.done.level.map(Number));
-  const roadmap = levels.find((l) => !passed.has(l.id))?.id ?? levels.length - 1;
-  return Math.max(roadmap, user.testLevel ?? 0);
-}
+/** The level of the chapter they are at, or the level test's result if that is higher. */
+const learnerLevel = (user) => Math.max(user.path.level ?? levels.length - 1, user.testLevel ?? 0);
 
 function evidenceFor(userId) {
   const rows = skillEvents(userId).map((e) => ({ ...e, correct: !!e.correct }));
@@ -406,17 +396,17 @@ function recommend({ level, skills }, n = 3) {
     if (s.evidence > 0 && s.mastery < 80) {
       kind = "practice";
       value = gap * speak * (1 + Math.min(s.speakWrong, 6) * 0.15 + Math.min(s.wrongRecent, 5) * 0.1);
-      if (s.speakWrong) why.push(`কথা বলার সময় এই নিয়মে ${s.speakWrong} বার ভুল`);
-      if (s.writeWrong) why.push(`ডায়েরিতে লেখায় ${s.writeWrong} বার ভুল`);
-      if (s.asked) why.push(`প্রশ্নে ${s.askedRight}/${s.asked} ঠিক`);
+      if (s.speakWrong) why.push(`কথা বলার সময় এই নিয়মে ${s.speakWrong.toLocaleString("bn-BD")} বার ভুল`);
+      if (s.writeWrong) why.push(`ডায়েরিতে লেখায় ${s.writeWrong.toLocaleString("bn-BD")} বার ভুল`);
+      if (s.asked) why.push(`প্রশ্নে ${s.askedRight.toLocaleString("bn-BD")}/${s.asked.toLocaleString("bn-BD")} ঠিক`);
     } else if (s.evidence > 0 && idle != null && idle > 21) {
       kind = "review";
       value = gap * speak * 0.8 + 0.05;
-      why.push(`${Math.round(idle)} দিন অনুশীলন হয়নি, একটু ঝালিয়ে নিন`);
+      why.push(`${Math.round(idle).toLocaleString("bn-BD")} দিন অনুশীলন হয়নি, একটু ঝালিয়ে নিন`);
     } else if (s.evidence === 0) {
       // Not practised yet: topics at their level first, then the next level's, in the course's order.
       kind = "new";
-      value = gap * speak * (s.level <= level ? 0.6 : 0.3) - s.level * 0.01 - (s.day ?? 50) * 0.0005;
+      value = gap * speak * (s.level <= level ? 0.6 : 0.3) - s.level * 0.01 - SKILL.get(s.slug).order * 0.0002;
       why.push(
         s.studied
           ? "পড়েছেন, কিন্তু এখনো যাচাই হয়নি"
@@ -728,7 +718,7 @@ export function recordTenseEvidence(userId, tenseSkill, correct) {
 
 /** Startup check: every practice question is well-formed and every topic has questions. */
 export function checkSkills() {
-  for (const [slug, list] of Object.entries(PRACTICE)) {
+  for (const [slug, list] of Object.entries(practice)) {
     if (!SKILL.has(slug)) throw new Error(`practice: unknown grammar topic ${slug}`);
     list.forEach(([q, options, answer, whyBn], k) => {
       const where = `practice ${slug} #${k + 1}`;

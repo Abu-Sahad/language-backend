@@ -1,0 +1,106 @@
+// Listening pieces for the chapters added on the way from 42 to 50 (same
+// shape as listening.js: the first question is about the gist).
+
+export const startListening = [
+  // ---------- A1 ----------
+  {
+    id: "a1-spell-your-name",
+    level: "A1",
+    icon: "🔤",
+    title: "How do you spell your name?",
+    titleBn: "নামের বানানটা কী?",
+    kind: "dialogue",
+    speakers: { A: { name: "Receptionist", pitch: 0.85 }, B: { name: "Nasrin", pitch: 1.3 } },
+    lines: [
+      ["A", "Good morning. What's your name, please?", "সুপ্রভাত। আপনার নামটা বলবেন?"],
+      ["B", "My name is Nasrin.", "আমার নাম নাসরিন।"],
+      ["A", "How do you spell that?", "বানানটা কী?"],
+      ["B", "N, A, S, R, I, N.", "এন, এ, এস, আর, আই, এন।"],
+      ["A", "Thank you. Your class is in room thirty.", "ধন্যবাদ। আপনার ক্লাস ত্রিশ নম্বর রুমে।"],
+      ["B", "Room thirteen?", "তেরো নম্বর রুম?"],
+      ["A", "No, thirty. Three, zero. It has a blue door.", "না, ত্রিশ। তিন, শূন্য। দরজাটা নীল।"],
+      ["B", "Room thirty, blue door. Thank you!", "ত্রিশ নম্বর রুম, নীল দরজা। ধন্যবাদ!"],
+    ],
+    questions: [
+      { q: "What is this conversation about?", options: ["Finding the right classroom", "Buying a blue door", "Two old friends"], answer: 0, whyBn: "নাম লেখা হচ্ছে, তারপর ক্লাস কোন রুমে তা বলে দেওয়া হচ্ছে।" },
+      { q: "How does she spell her name?", options: ["N-A-S-R-E-E-N", "N-A-S-I-R-N", "N-A-S-R-I-N"], answer: 2, whyBn: "সে অক্ষর ধরে বলে: “N, A, S, R, I, N.”" },
+      { q: "Which room is her class in?", options: ["Room 13", "Room 30", "Room 33"], answer: 1, whyBn: "“No, thirty. Three, zero.” তেরো (thirTEEN) নয়, ত্রিশ (THIRty)।" },
+    ],
+  },
+  {
+    id: "a1-moving-in",
+    level: "A1",
+    icon: "📦",
+    title: "Moving in",
+    titleBn: "নতুন বাসায় ওঠা",
+    kind: "dialogue",
+    speakers: { A: { name: "Helper", pitch: 0.8 }, B: { name: "Rumi", pitch: 1.25 } },
+    lines: [
+      ["A", "Where do you want the lamp?", "বাতিটা কোথায় রাখব?"],
+      ["B", "In the living room, please. Next to the sofa.", "বসার ঘরে। সোফার পাশে।"],
+      ["A", "And the big mirror?", "আর বড় আয়নাটা?"],
+      ["B", "In the bedroom, near the wardrobe.", "শোবার ঘরে, আলমারির কাছে।"],
+      ["A", "This box is very heavy. What's in it?", "এই বাক্সটা খুব ভারী। ভেতরে কী?"],
+      ["B", "Books. Give me the small box. I can carry that one.", "বই। ছোট বাক্সটা আমাকে দিন। ওটা আমি নিতে পারব।"],
+      ["A", "Wait. The small box is moving!", "দাঁড়ান। ছোট বাক্সটা তো নড়ছে!"],
+      ["B", "Oh! That's my cat! Give it to me, please.", "ওহ! ওটা আমার বিড়াল! আমাকে দিন, প্লিজ।"],
+    ],
+    questions: [
+      { q: "What are they doing?", options: ["Moving things into a home", "Cleaning a shop", "Buying a sofa"], answer: 0, whyBn: "কোন জিনিস কোন ঘরে যাবে বলা হচ্ছে, মানে নতুন বাসায় ওঠা।" },
+      { q: "Where does the mirror go?", options: ["In the living room", "In the bathroom", "In the bedroom"], answer: 2, whyBn: "“In the bedroom, near the wardrobe.” বসার ঘরে যাচ্ছে বাতিটা।" },
+      { q: "What is in the small box?", options: ["Books", "A cat", "A lamp"], answer: 1, whyBn: "ছোট বাক্সটা নড়ছিল: “That's my cat!” বই ভারী বাক্সটায়।" },
+    ],
+  },
+
+  // ---------- A2 ----------
+  {
+    id: "a2-mr-hasans-story",
+    level: "A2",
+    icon: "🚍",
+    title: "Mr Hasan's story",
+    titleBn: "হাসান সাহেবের গল্প",
+    kind: "talk",
+    speakers: { A: { name: "Mr Hasan", pitch: 0.8 } },
+    lines: [
+      ["A", "I was born in a village near Rangpur.", "আমার জন্ম রংপুরের কাছের একটা গ্রামে।"],
+      ["A", "When I was nine, my father got a job in Dhaka, so we all moved there.", "আমার বয়স যখন নয়, বাবা ঢাকায় চাকরি পেলেন, তাই আমরা সবাই সেখানে চলে গেলাম।"],
+      ["A", "I didn't like the city at first. It was very loud, and I missed our pond.", "শুরুতে শহরটা ভালো লাগত না। খুব শব্দ, আর আমাদের পুকুরটার কথা মনে পড়ত।"],
+      ["A", "I left school at sixteen and worked in a garage.", "ষোলো বছর বয়সে স্কুল ছেড়ে একটা গ্যারেজে কাজ করলাম।"],
+      ["A", "Later I became a bus driver. I drove the number twelve bus for thirty years.", "পরে বাসচালক হলাম। তিরিশ বছর বারো নম্বর বাসটা চালিয়েছি।"],
+      ["A", "One morning, a young woman got on without any money. I paid for her ticket.", "এক সকালে এক তরুণী টাকা ছাড়াই বাসে উঠে পড়লেন। তাঁর ভাড়াটা আমি দিয়ে দিলাম।"],
+      ["A", "The next day, she gave me the money back. A year later, we got married!", "পরদিন তিনি টাকাটা ফেরত দিলেন। এক বছর পরে আমাদের বিয়ে হলো!"],
+      ["A", "Now I'm retired. But I love the number twelve bus, and I always sit at the front.", "এখন আমি অবসরে। তবে বারো নম্বর বাসটা ভালোবাসি, আর সবসময় সামনের দিকেই বসি।"],
+    ],
+    questions: [
+      { q: "What is Mr Hasan talking about?", options: ["His life", "A new bus", "His father's garage"], answer: 0, whyBn: "জন্ম, শহরে আসা, কাজ, বিয়ে, অবসর: পুরোটাই তাঁর জীবনের গল্প।" },
+      { q: "Why did the family move to Dhaka?", options: ["Because of a flood", "Because his father got a job there", "Because of his school"], answer: 1, whyBn: "“My father got a job in Dhaka, so we all moved there.”" },
+      { q: "Where did he meet his wife?", options: ["In the garage", "In his village", "On his bus"], answer: 2, whyBn: "যে তরুণী টাকা ছাড়া বাসে উঠেছিলেন, এক বছর পরে তাঁর সাথেই বিয়ে।" },
+    ],
+  },
+  {
+    id: "a2-repair-shop",
+    level: "A2",
+    icon: "📱",
+    title: "At the phone repair shop",
+    titleBn: "মোবাইল সারাইয়ের দোকানে",
+    kind: "dialogue",
+    speakers: { A: { name: "Repairman", pitch: 0.85 }, B: { name: "Mim", pitch: 1.3 } },
+    lines: [
+      ["B", "Hello. My phone fell into a bucket of water, and now I can't turn it on.", "হ্যালো। আমার ফোনটা বালতির পানিতে পড়ে গিয়েছিল, এখন আর চালু করতে পারছি না।"],
+      ["A", "When did it happen?", "কখন হলো?"],
+      ["B", "This morning. I put it in a bag of rice.", "আজ সকালে। চালের ব্যাগে রেখেছিলাম।"],
+      ["A", "Everyone does that, but rice doesn't really help. Did you charge it?", "সবাই তা-ই করে, তবে চালে আসলে তেমন কাজ হয় না। চার্জ দিয়েছিলেন?"],
+      ["B", "No, I didn't.", "না, দিইনি।"],
+      ["A", "Good. You mustn't charge a wet phone. I have to open it and dry it first.", "ভালো করেছেন। ভেজা ফোন চার্জ দেওয়া একদম নিষেধ। আগে খুলে শুকাতে হবে।"],
+      ["B", "Do I have to wait here?", "আমাকে কি এখানে অপেক্ষা করতে হবে?"],
+      ["A", "No, you don't have to. Come back at five.", "না, দরকার নেই। পাঁচটায় আসুন।"],
+      ["B", "And how much will it cost?", "আর কত লাগবে?"],
+      ["A", "Six hundred taka. But if I can't fix it, you don't have to pay.", "ছয়শো টাকা। তবে সারাতে না পারলে টাকা দিতে হবে না।"],
+    ],
+    questions: [
+      { q: "What is the problem?", options: ["The phone is wet and doesn't work", "The phone is lost", "The screen is broken"], answer: 0, whyBn: "ফোন পানিতে পড়েছে, এখন চালু হচ্ছে না।" },
+      { q: "What does the man say she mustn't do?", options: ["Wait in the shop", "Charge the wet phone", "Come back at five"], answer: 1, whyBn: "“You mustn't charge a wet phone.” দোকানে অপেক্ষা করা নিষেধ নয়, শুধু দরকার নেই।" },
+      { q: "When does she have to pay?", options: ["Before she leaves", "Even if it doesn't work", "Only if he fixes the phone"], answer: 2, whyBn: "“If I can't fix it, you don't have to pay.”" },
+    ],
+  },
+];

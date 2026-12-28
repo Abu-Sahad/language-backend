@@ -1,4 +1,4 @@
-// Per-day extras for the 45-day plan: an example sentence for every word,
+// Extras of the full lessons (1–45): an example sentence for every word,
 // a set of exercises, and matching practice elsewhere on the site.
 // Lesson days have hand-written grammar questions and a typed translation;
 // vocabulary and word-order questions are built from the day's own words

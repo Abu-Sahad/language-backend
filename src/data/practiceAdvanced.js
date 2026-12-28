@@ -46,6 +46,7 @@ export const practiceAdvanced = {
     ["They went home, ___?", ["didn't they", "don't they", "weren't they"], 0, "বাক্যটা past simple (went), তাই tag-এ didn't they?"],
     ["He can swim, ___?", ["can he", "can't he", "doesn't he"], 1, "হ্যাঁ-বাচক can, তাই tag-এ না-বাচক: can't he?"],
     ["I'm late, ___?", ["don't I", "aren't I", "isn't I"], 1, "I am-এর tag — aren't I?"],
+    ["\"I work at night.\" \"___? That must be hard.\"", ["Are you", "Did you", "Do you"], 2, "শুনে আগ্রহ দেখানো: work (present simple), তাই Do you?"],
   ],
   "modals-of-possibility": [
     ["He's been working all day. He ___ be tired.", ["must", "can't", "might not"], 0, "প্রায় নিশ্চিত হ্যাঁ — must।"],

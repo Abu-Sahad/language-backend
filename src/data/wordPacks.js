@@ -1,5 +1,6 @@
 // Topic word packs, grouped by level (A1 -> A2 -> B1 -> B2 -> C1). Each word is
-// written "english=বাংলা" and parsed into { en, bn }.
+// written "english=বাংলা" and parsed into { en, bn }; its example sentence comes
+// from the packExamples files, by pack: a word can mean something else in another.
 
 function w(list) {
   return list
@@ -13,7 +14,13 @@ function w(list) {
 }
 
 import { byLevel } from "./levelOrder.js";
+import { packExamplesA1 } from "./packExamplesA1.js";
+import { packExamplesA2 } from "./packExamplesA2.js";
+import { packExamplesB1 } from "./packExamplesB1.js";
+import { packExamplesB2 } from "./packExamplesB2.js";
+import { extraPackSources } from "./wordPacksExtra.js";
 import { morePackSources } from "./wordPacksMore.js";
+import { startPackSources } from "./wordPacksStart.js";
 
 const basePacks = [
   // ---------------- A1 ----------------
@@ -71,8 +78,8 @@ const basePacks = [
     words: w("river=নদী; sea=সমুদ্র; hill=পাহাড়; forest=বন; field=মাঠ; sky=আকাশ; moon=চাঁদ; star=তারা; flower=ফুল; tree=গাছ; grass=ঘাস; bird=পাখি; pond=পুকুর; island=দ্বীপ; sunset=সূর্যাস্ত"),
   },
   {
-    id: "technology", level: "A2", icon: "📱", title: "Phones & computers", titleBn: "ফোন ও কম্পিউটার",
-    words: w("charge=চার্জ দেওয়া; battery=ব্যাটারি; screen=স্ক্রিন; password=পাসওয়ার্ড; download=ডাউনলোড করা; upload=আপলোড করা; install=ইনস্টল করা; delete=মুছে ফেলা; save=সংরক্ষণ করা; message=বার্তা; network=নেটওয়ার্ক; signal=সিগন্যাল; account=অ্যাকাউন্ট; update=আপডেট; restart=আবার চালু করা"),
+    id: "technology", level: "A2", icon: "💻", title: "Computers & email", titleBn: "কম্পিউটার ও ইমেইল",
+    words: w("computer=কম্পিউটার; laptop=ল্যাপটপ; keyboard=কিবোর্ড; printer=প্রিন্টার; print=ছাপানো, প্রিন্ট করা; file=ফাইল; folder=ফোল্ডার; memory stick=পেনড্রাইভ; save=সংরক্ষণ করা; copy=কপি করা; install=ইনস্টল করা; restart=আবার চালু করা; network=নেটওয়ার্ক; email address=ইমেইল ঠিকানা; attach=ইমেইলের সাথে ফাইল জুড়ে দেওয়া; link=লিংক"),
   },
   {
     id: "describing-people", level: "A2", icon: "🧑", title: "Describing people", titleBn: "মানুষের বর্ণনা",
@@ -97,7 +104,7 @@ const basePacks = [
   },
   {
     id: "news-society", level: "B1", icon: "📰", title: "News & society", titleBn: "খবর ও সমাজ",
-    words: w("government=সরকার; election=নির্বাচন; law=আইন; crime=অপরাধ; accident=দুর্ঘটনা; problem=সমস্যা; solution=সমাধান; population=জনসংখ্যা; poverty=দারিদ্র্য; rights=অধিকার; announce=ঘোষণা করা; protest=প্রতিবাদ; increase=বৃদ্ধি পাওয়া; decrease=কমে যাওয়া; community=সম্প্রদায় / সমাজ"),
+    words: w("government=সরকার; election=নির্বাচন; law=আইন; crime=অপরাধ; accident=দুর্ঘটনা; problem=সমস্যা; solution=সমাধান; population=জনসংখ্যা; poverty=দারিদ্র্য; rights=অধিকার; announce=ঘোষণা করা; protest=প্রতিবাদ; increase=বৃদ্ধি পাওয়া; decrease=কমে যাওয়া; community=সম্প্রদায় / সমাজ; war=যুদ্ধ; strike=ধর্মঘট"),
   },
   {
     id: "environment", level: "B1", icon: "🌍", title: "Environment", titleBn: "পরিবেশ",
@@ -151,4 +158,15 @@ const basePacks = [
   },
 ];
 
-export const wordPacks = byLevel([...basePacks, ...morePackSources.map((p) => ({ ...p, words: w(p.words) }))]);
+/** Pack id → word → example sentence, as written. */
+export const packExamples = new Map(
+  Object.entries({ ...packExamplesA1, ...packExamplesA2, ...packExamplesB1, ...packExamplesB2 }).map(([id, lines]) => [
+    id,
+    new Map(lines.trim().split("\n").map((line) => line.split("|").map((s) => s.trim()))),
+  ])
+);
+
+export const wordPacks = byLevel([...basePacks, ...[...morePackSources, ...extraPackSources, ...startPackSources].map((p) => ({ ...p, words: w(p.words) }))]).map((p) => ({
+  ...p,
+  words: p.words.map((x) => ({ ...x, example: packExamples.get(p.id)?.get(x.en) })),
+}));

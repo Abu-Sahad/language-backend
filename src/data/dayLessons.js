@@ -385,7 +385,7 @@ const L = {
     mistake: [
       "Yesterday I was go to the office.",
       "Yesterday I was at the office.",
-      "was/were হলো “ছিলাম/ছিল” — am/is/are-এর অতীত, তাই এর পরে জায়গা বা অবস্থা বসে (at the office, tired), verb (go) না। “অফিসে গিয়েছিলাম” বলতে লাগে verb-এর past form: I went to the office। সেটা কাল (Day 17–18) শিখবেন।",
+      "was/were হলো “ছিলাম/ছিল” — am/is/are-এর অতীত, তাই এর পরে জায়গা বা অবস্থা বসে (at the office, tired), verb (go) না। “অফিসে গিয়েছিলাম” বলতে লাগে verb-এর past form: I went to the office। সেটা পাঠ ১৭–১৮-তে শিখবেন।",
     ],
     pron: ["z-s", "was, is, has, his — শেষে z (মৌমাছির ভনভন), s নয়: “ওয়াজ”, “ওয়াস” নয়।", ["was", "is", "It was cold."]],
   },

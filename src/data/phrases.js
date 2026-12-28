@@ -267,7 +267,7 @@ const basePhraseGroups = [
     titleBn: "পড়াশোনা ও ক্লাস",
     phrases: [
       ["Can I ask a question?", "একটা প্রশ্ন করতে পারি?"],
-      ["I have a doubt.", "আমার একটা বিষয় বুঝতে সমস্যা হচ্ছে।"],
+      ["I have a question about this part.", "এই অংশটা নিয়ে আমার একটা প্রশ্ন আছে।"],
       ["Which page are we on?", "আমরা কোন পৃষ্ঠায় আছি?"],
       ["I didn't do my homework.", "আমি বাড়ির কাজ করিনি।"],
       ["When is the exam?", "পরীক্ষা কবে?"],

@@ -3,6 +3,7 @@
 
 import { byLevel } from "./levelOrder.js";
 import { moreStories } from "./readingMore.js";
+import { startStories } from "./readingStart.js";
 
 const baseStories = [
   {
@@ -294,7 +295,7 @@ const baseStories = [
     ],
   },
 
-  // ---------- B1: after the 45-day plan ----------
+  // ---------- B1 ----------
   {
     slug: "the-small-business",
     icon: "🧵",
@@ -597,4 +598,4 @@ const baseStories = [
   },
 ];
 
-export const stories = byLevel([...baseStories, ...moreStories]);
+export const stories = byLevel([...baseStories, ...moreStories, ...startStories]);

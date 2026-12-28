@@ -193,8 +193,8 @@ export const advancedGrammar = [
     tipBn: "\"I cut my hair\" মানে নিজের হাতে কেটেছেন। সেলুনে কাটালে বলুন \"I had my hair cut\" বা \"I got a haircut\"।",
     quiz: [
       { q: "I ___ my car washed every Friday.", options: ["have", "am", "do"], answer: 0, whyBn: "অন্যকে দিয়ে করানো: have + object + V3।" },
-      { q: "He is said ___ very rich.", options: ["that he is", "to be", "being"], answer: 1, whyBn: "subject + is said + to + V1।" },
-      { q: "The report ___ by tomorrow.", options: ["must finish", "must be finished", "must finished"], answer: 1, whyBn: "modal passive: must be + V3।" },
+      { q: "He is said ___ very rich.", options: ["that he is", "to be", "being"], answer: 1, whyBn: "\"তাঁকে নাকি খুব ধনী বলা হয়\": He is said + to be…" },
+      { q: "The report ___ by tomorrow.", options: ["must finish", "must be finished", "must finished"], answer: 1, whyBn: "\"শেষ করতেই হবে\" (কে করবে বলা নেই): must be + finished।" },
     ],
   },
   {
@@ -288,7 +288,7 @@ export const advancedGrammar = [
     tipBn: "এটা বক্তৃতা, লেখা আর জোর দেওয়ার জন্য। রোজকার আলাপে বেশি ব্যবহার করলে কৃত্রিম শোনায় — ভালো জায়গায় একবার বসান।",
     quiz: [
       { q: "Never ___ such a delicious meal.", options: ["I have eaten", "have I eaten", "I ate"], answer: 1, whyBn: "Never শুরুতে: auxiliary + subject।" },
-      { q: "Not only ___ late, but he also forgot the documents.", options: ["he was", "was he", "he were"], answer: 1, whyBn: "Not only + auxiliary + subject।" },
+      { q: "Not only ___ late, but he also forgot the documents.", options: ["he was", "was he", "he were"], answer: 1, whyBn: "Not only দিয়ে শুরু হলে প্রশ্নের মতো ক্রম: was he late।" },
       { q: "___ you need anything, just ask.", options: ["Should", "Would", "Were"], answer: 0, whyBn: "Should you … = If you … (আনুষ্ঠানিক)।" },
     ],
   },
@@ -320,7 +320,7 @@ export const advancedGrammar = [
     quiz: [
       { q: "___ my brother who found the keys.", options: ["It was", "What was", "There was"], answer: 0, whyBn: "ব্যক্তির ওপর জোর: It was … who।" },
       { q: "What I need ___ a good night's sleep.", options: ["are", "is", "it is"], answer: 1, whyBn: "What-clause একবচন ধরা হয়: is।" },
-      { q: "All I want ___ to go home.", options: ["is", "are", "it"], answer: 0, whyBn: "All (that) … is …।" },
+      { q: "All I want ___ to go home.", options: ["is", "are", "it"], answer: 0, whyBn: "All I want মানে \"আমি শুধু যা চাই\"; এটা একটাই জিনিস, তাই is।" },
     ],
   },
   {
@@ -380,8 +380,8 @@ export const advancedGrammar = [
     ],
     tipBn: "suggest-এর পরে object + to বসে না: \"He suggested me to go\" ভুল → \"He suggested (that) I go / He suggested going\"।",
     quiz: [
-      { q: "She denied ___ the email.", options: ["to send", "sending", "that send"], answer: 1, whyBn: "deny + V-ing।" },
-      { q: "They accused him ___ the money.", options: ["of stealing", "to steal", "for steal"], answer: 0, whyBn: "accuse sb of + V-ing।" },
+      { q: "She denied ___ the email.", options: ["to send", "sending", "that send"], answer: 1, whyBn: "deny (অস্বীকার করা)-এর পরে -ing: denied sending।" },
+      { q: "They accused him ___ the money.", options: ["of stealing", "to steal", "for steal"], answer: 0, whyBn: "accuse someone of + -ing: কাউকে কিছুর দায় দেওয়া।" },
       { q: "He suggested ___ a taxi.", options: ["me to take", "taking", "to taking"], answer: 1, whyBn: "suggest + V-ing (বা suggest that …)।" },
     ],
   },
@@ -413,7 +413,7 @@ export const advancedGrammar = [
     quiz: [
       { q: "Older people ___ prefer cash to cards.", options: ["tend to", "are tend to", "tending"], answer: 0, whyBn: "সাধারণ প্রবণতা: tend to + V1।" },
       { q: "Which sounds most careful?", options: ["This is wrong.", "This might not be the best idea.", "This is completely wrong."], answer: 1, whyBn: "might + not the best = নরম দ্বিমত।" },
-      { q: "It ___ that the meeting has been cancelled.", options: ["seems", "is seeming", "seem"], answer: 0, whyBn: "It seems that …।" },
+      { q: "It ___ that the meeting has been cancelled.", options: ["seems", "is seeming", "seem"], answer: 0, whyBn: "\"মনে হচ্ছে\" বলতে It seems that …; seem এখানে -ing হয় না।" },
     ],
   },
   {
@@ -442,7 +442,7 @@ export const advancedGrammar = [
     ],
     tipBn: "subjunctive-এ he/she হলেও s বসে না: \"that he take\" (takes নয়)। কথ্য ব্রিটিশ ইংরেজিতে \"that he should take\"-ও চলে।",
     quiz: [
-      { q: "It's time we ___ home.", options: ["go", "went", "will go"], answer: 1, whyBn: "It's time + past।" },
+      { q: "It's time we ___ home.", options: ["go", "went", "will go"], answer: 1, whyBn: "It's time-এর পরে past বসে, যদিও কথাটা এখনকার: It's time we went।" },
       { q: "I'd rather you ___ here.", options: ["don't park", "didn't park", "not park"], answer: 1, whyBn: "would rather + অন্য subject + past।" },
       { q: "It is essential that she ___ on time.", options: ["arrives", "arrive", "arrived"], answer: 1, whyBn: "আনুষ্ঠানিক that-clause: মূল রূপ।" },
     ],
@@ -473,9 +473,9 @@ export const advancedGrammar = [
     ],
     tipBn: "noun-এর পরের preposition মুখস্থ রাখুন: increase in, decrease in, demand for, reason for, solution to, effect on, access to।",
     quiz: [
-      { q: "Prices increased → There was an increase ___ prices.", options: ["of", "in", "on"], answer: 1, whyBn: "increase in।" },
-      { q: "The noun of \"fail\" is:", options: ["failing", "failure", "failness"], answer: 1, whyBn: "fail → failure।" },
-      { q: "We need a solution ___ this problem.", options: ["for", "to", "of"], answer: 1, whyBn: "solution to।" },
+      { q: "Prices increased → There was an increase ___ prices.", options: ["of", "in", "on"], answer: 1, whyBn: "কিসের বৃদ্ধি বলতে in: an increase in prices।" },
+      { q: "The noun of \"fail\" is:", options: ["failing", "failure", "failness"], answer: 1, whyBn: "fail (ব্যর্থ হওয়া) থেকে noun হলো failure (ব্যর্থতা)।" },
+      { q: "We need a solution ___ this problem.", options: ["at", "to", "on"], answer: 1, whyBn: "সমস্যার সমাধান = a solution to a problem।" },
     ],
   },
   {

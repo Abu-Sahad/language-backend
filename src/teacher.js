@@ -1,7 +1,7 @@
 // AI teacher: a live one-to-one voice class. The teacher explains in simple
 // Bangla, writes the pattern on a board, gives one small speaking task at a
 // time, checks each answer, corrects it on the spot and has the learner say
-// it again. Any plan day or grammar topic (up to C1) can be a class.
+// it again. Any lesson or grammar topic (up to C1) can be a class.
 //   GET  /api/teacher/lessons?userId=        classes to choose from
 //   POST /api/teacher/talk                   one turn of a class
 //   POST /api/teacher/end                    finish a class (XP, "done")
@@ -9,11 +9,14 @@
 
 import express from "express";
 import { aiEnabled, askAI, BANGLA, wordsOf } from "./chat.js";
+import { chapterOfLesson } from "./data/chapters.js";
+import { course } from "./data/course.js";
 import { days, weekOf } from "./data/curriculum.js";
 import { lessonFor } from "./data/dayLessons.js";
 import { TENSES } from "./data/tenseDrills.js";
 import { grammar } from "./data/grammar.js";
 import { conversations } from "./data/conversations.js";
+import { levels } from "./data/levels.js";
 import { levelStyle } from "./data/partners.js";
 import { scenarioById } from "./data/scenarios.js";
 import { sounds } from "./data/sounds.js";
@@ -57,7 +60,7 @@ function dayLesson(day) {
     return {
       id: `day-${day.day}`,
       kind: "day",
-      title: `Day ${day.day}: ${day.title}`,
+      title: `Lesson ${day.day}: ${day.title}`,
       titleBn: day.titleBn,
       level: levelOfDay(day.day),
       formula: [day.grammar?.formula, plus?.formula].filter(Boolean).join(" | "),
@@ -74,11 +77,11 @@ function dayLesson(day) {
   return {
     id: `day-${day.day}`,
     kind: "review",
-    title: `Day ${day.day}: Review class (Day ${from}–${to})`,
-    titleBn: `রিভিশন ক্লাস: দিন ${from}–${to}`,
+    title: `Lesson ${day.day}: Review class (Lessons ${from}–${to})`,
+    titleBn: `রিভিশন ক্লাস: পাঠ ${from}–${to}`,
     level: levelOfDay(day.day),
     formula: covered.map((d) => d.grammar?.formula).filter(Boolean).join(" | "),
-    explain: [`এই ক্লাসে দিন ${from}–${to}-এর সব নিয়ম মিলিয়ে অনুশীলন হবে: প্রতিটা নিয়ম এক লাইনে মনে করিয়ে দিয়ে মিশিয়ে প্রশ্ন।`],
+    explain: [`এই ক্লাসে পাঠ ${from}–${to}-এর সব নিয়ম মিলিয়ে অনুশীলন হবে: প্রতিটা নিয়ম এক লাইনে মনে করিয়ে দিয়ে মিশিয়ে প্রশ্ন।`],
     examples: covered.flatMap((d) => (d.grammar?.examples ?? []).slice(0, 1).map((e) => [e.en, e.bn])),
     tip: "",
     words: covered.flatMap((d) => d.words.slice(0, 2).map((w) => [w.en, w.bn])).slice(0, 12),
@@ -251,11 +254,11 @@ teacherRouter.get("/teacher/lessons", (req, res) => {
     doneAnswers: DONE_ANSWERS,
     days: days.map((d) => {
       const l = LESSONS.get(`day-${d.day}`);
-      return { id: l.id, day: d.day, kind: l.kind, title: l.title, titleBn: l.titleBn, level: l.level };
+      return { id: l.id, day: d.day, chapter: chapterOfLesson(d.day), kind: l.kind, title: l.title, titleBn: l.titleBn, level: l.level };
     }),
     grammar: grammar.map((g) => {
       const l = LESSONS.get(`g-${g.slug}`);
-      return { id: l.id, slug: g.slug, title: l.title, titleBn: l.titleBn, level: l.level, day: g.day ?? null };
+      return { id: l.id, slug: g.slug, chapter: g.chapter, title: l.title, titleBn: l.titleBn, level: l.level };
     }),
     notes: userId ? teacherNotes(userId).map(({ id, note }) => ({ id, note })) : null,
     check: { id: CHECK.id, title: CHECK.title, titleBn: CHECK.titleBn, level: CHECK.level, questions: CHECK.questions },
@@ -621,7 +624,7 @@ const ASK_SYSTEM = `You are ${TEACHER.name}, the friendly English teacher of Eng
 - Grammar question: explain when and why, in plain words, like to a beginner. Meaning of a word or sentence: the Bangla meaning and how it's used. "How do I say ... in English?": give the natural English for it (in "examples"), the way people really say it.
 - "examples": 1–3 natural English sentences with their Bangla meaning, matching the answer (empty if none fit).
 - If they show text from the page they are on, explain that text.
-- If they ask how to study or use the site: the daily session (/session) walks through revision, the AI teacher class (/teacher), the day's lesson, the mistakes notebook (/mistakes) and a call with an AI speaking partner (/partner); there is also a chatbot (/chat), a grammar library (/grammar), stories (/reading), a dictionary (/words) and a level test (/placement).
+- If they ask how to study or use the site: the course is ${course.length} chapters from zero to C1 (/levels), each with its own lessons, a test and book units to read alongside; the daily session (/session) walks through revision (/review), the new lessons of their chapter, a class with the AI teacher (/teacher), the mistakes notebook (/mistakes) and a call with an AI speaking partner (/partner). There is also a chatbot (/chat), a grammar library (/grammar), stories (/reading), a dictionary (/words), a list of books to follow (/books) and a short test that shows which chapter to start from (/placement).
 - Off-topic questions: answer very briefly and kindly, then bring them back to English.
 - Never invent facts about the learner.`;
 
@@ -640,7 +643,7 @@ teacherRouter.post("/teacher/ask", async (req, res) => {
   const scene = [
     page ? `The learner is on the page "${page}".` : "",
     selection ? `Text they selected on the page: "${selection}".` : "",
-    `Their level: ${["complete beginner", "A1", "A2", "A2–B1", "B1"][level]}.`,
+    `Their level: ${level === 0 ? "complete beginner" : levels[level].code}.`,
   ]
     .filter(Boolean)
     .join(" ");

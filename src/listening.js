@@ -75,8 +75,9 @@ function ability(answers, prior = 0, table = diff) {
 }
 
 function priorTheta(userId) {
-  const lvl = getUser(userId)?.testLevel;
-  return Number.isInteger(lvl) ? (TEST_THETA[lvl] ?? 0) : 0;
+  const user = getUser(userId);
+  // The level test's result; without one, the level of the chapter they are at.
+  return user ? (TEST_THETA[user.testLevel ?? user.path.level ?? TEST_THETA.length - 1] ?? 0) : 0;
 }
 
 /** Alternating MAP: learners' θ given b, then each question's b given θ. */

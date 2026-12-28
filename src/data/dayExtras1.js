@@ -58,7 +58,7 @@ export default {
       ["He ___ TV at night.", ["watch", "watchs", "watches"], 2, "ch দিয়ে শেষ হলে es: watches।"],
       ["My mother ___ dinner.", ["cook", "cooks", "is cook"], 1, "my mother = she → cooks।"],
     ],
-    tr: ["সে প্রতিদিন অফিসে যায়।", ["He goes to the office every day.", "She goes to the office every day.", "He goes to office every day.", "She goes to office every day."]],
+    tr: ["সে প্রতিদিন অফিসে যায়।", ["He goes to the office every day.", "She goes to the office every day."]],
     more: { sound: "z-s", pack: "daily-actions", chat: "daily-routine" },
   },
   5: {

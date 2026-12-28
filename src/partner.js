@@ -1,10 +1,13 @@
 // AI speaking partner: a voice-call-style conversation with a made-up friend
 // who shares their own life, asks back, remembers the learner between calls
-// and works the day's words and grammar into the talk.
+// and works the words and grammar of a lesson or chapter into the talk.
 
 import express from "express";
 import { aiEnabled, askAI, BANGLA, wordsOf } from "./chat.js";
+import { chapters } from "./data/chapters.js";
+import { wordsOfStep } from "./data/course.js";
 import { days } from "./data/curriculum.js";
+import { grammar } from "./data/grammar.js";
 import { levelStyle, partnerById, partners } from "./data/partners.js";
 import { scenarioById, scenarios } from "./data/scenarios.js";
 import {
@@ -98,13 +101,38 @@ Corrections: never point out mistakes in "reply". If the learner's latest messag
 Then "reply" = what you say next, in your role. "replyBn" = its Bangla meaning. "suggestions" = three things the learner could say next in this situation, at their level. "remember" = always empty. "wrapUp" = true only in the reply where you close the conversation (the last step).`;
 }
 
-/** What today's call is about: the learner's plan day, or free talk. */
-function themeFor(dayNumber) {
+const FREE = { day: null, chapter: null, title: "Free talk", titleBn: "যেকোনো বিষয়ে আড্ডা", focus: null, words: [], questions: [] };
+const grammarTitles = new Map(grammar.map((g) => [g.slug, g.title]));
+
+/** A chapter as a topic to talk about: its grammar, ten of its words and its speaking questions. */
+function chapterTheme(n) {
+  const c = chapters.find((x) => x.n === n);
+  if (!c) return FREE;
+  const lists = c.steps
+    .flatMap((s) => (s.kind === "plan" ? days.filter((d) => d.day >= s.days[0] && d.day <= s.days[1]).map((d) => d.words) : [wordsOfStep.get(`${s.kind}:${s.slug}`) ?? []]))
+    .filter((list) => list.length);
+  const words = [];
+  for (let i = 0; words.length < 10 && lists.some((l) => l[i * 2]); i++) for (const l of lists) if (l[i * 2]) words.push(l[i * 2].en.split(" / ")[0]);
+  return {
+    day: null,
+    chapter: c.n,
+    title: c.title,
+    titleBn: c.titleBn,
+    focus: c.steps.filter((s) => s.kind === "grammar").map((s) => grammarTitles.get(s.slug)).join(" · ") || null,
+    words: [...new Set(words)].slice(0, 10),
+    questions: c.talk.map(([en, bn]) => ({ en, bn })),
+  };
+}
+
+/** What a call is about: a full lesson, a chapter, or free talk. */
+function themeFor(dayNumber, chapterNumber) {
   const day = days.find((d) => d.day === dayNumber);
-  if (!day) return { day: null, title: "Free talk", titleBn: "যেকোনো বিষয়ে আড্ডা", focus: null, words: [] };
+  if (!day) return chapterTheme(chapterNumber);
   if (day.type === "lesson") {
     return {
       day: day.day,
+      chapter: null,
+      questions: [],
       title: day.title,
       titleBn: day.titleBn,
       focus: day.grammar?.formula ?? null,
@@ -115,18 +143,19 @@ function themeFor(dayNumber) {
   const [from, to] = day.reviewDays ?? [1, day.day - 1];
   const pool = days.filter((d) => d.type === "lesson" && d.day >= from && d.day <= to).flatMap((d) => d.words.map((w) => w.en));
   const words = pool.filter((_, i) => i % Math.max(1, Math.floor(pool.length / 10)) === 0).slice(0, 10);
-  return { day: day.day, title: `Review: Day ${from}–${to}`, titleBn: `রিভিশন: দিন ${from}–${to}`, focus: null, words };
+  return { day: day.day, chapter: null, questions: [], title: `Review: Lessons ${from}–${to}`, titleBn: `রিভিশন: পাঠ ${from.toLocaleString("bn-BD")}–${to.toLocaleString("bn-BD")}`, focus: null, words };
 }
 
 function sceneFor({ name, theme, memory, turn }) {
   const lines = [`The learner's name is ${name || "unknown (ask it)"}.`];
-  if (theme.day) {
+  if (theme.day || theme.chapter) {
     lines.push(
-      `Background: today the learner studied Day ${theme.day} of their course, "${theme.title}" (${theme.titleBn}).` +
+      `Background: the learner is studying ${theme.day ? `Lesson ${theme.day}` : `Chapter ${theme.chapter}`} of their course, "${theme.title}" (${theme.titleBn}).` +
         " At some point when it fits, chat a little about this everyday topic, the way friends would, and use its grammar yourself" +
         (theme.focus ? ` (${theme.focus})` : "") +
         "." +
         (theme.words.length ? ` Useful words: ${theme.words.join(", ")}; use one or two when they fit, never quiz the learner on them.` : "") +
+        (theme.questions.length ? ` Questions that fit the chapter, one at a time and in your own words: ${theme.questions.map((q) => q.en).join(" ")}` : "") +
         " The real conversation matters more than the lesson: always follow what the learner is talking about."
     );
   } else {
@@ -181,19 +210,20 @@ const learnerFor = (userId) => (typeof userId === "string" && userExists(userId)
 partnerRouter.get("/partners", (req, res) => {
   const userId = learnerFor(req.query.userId);
   const day = Number(req.query.day);
+  const chapter = Number(req.query.chapter);
   res.json({
     ai: aiEnabled,
     turns: CALL_TURNS,
     doneTurns: DONE_TURNS,
     partners: partners.map(({ id, name, icon, voice, age, titleBn, bioBn }) => ({ id, name, icon, voice, age, titleBn, bioBn })),
     scenarios: scenarios.map(({ id, icon, titleBn, goalBn, starters }) => ({ id, icon, titleBn, goalBn, starters })),
-    theme: themeFor(Number.isInteger(day) ? day : null),
+    theme: themeFor(day, chapter),
     memory: userId ? partnerMemory(userId).map(({ id, partner, fact }) => ({ id, partner, fact })) : null,
   });
 });
 
 /**
- * One turn of a call. Body: { partner, day, level, history, text | start, turn, userId?, memory? }.
+ * One turn of a call. Body: { partner, day | chapter, level, history, text | start, turn, userId?, memory? }.
  * Signed-in learners get memory kept on the server; guests send their own.
  */
 partnerRouter.post("/partner/talk", async (req, res) => {
@@ -203,7 +233,7 @@ partnerRouter.post("/partner/talk", async (req, res) => {
   if (!aiEnabled) throw new HttpError(503, "স্পিকিং পার্টনারের জন্য AI চালু থাকা লাগবে (backend/.env-এ GROQ_API_KEY দিন)");
   const userId = learnerFor(body.userId);
   const level = Math.max(0, Math.min(levelStyle.length - 1, Number.isInteger(body.level) ? body.level : 1));
-  const theme = themeFor(Number.isInteger(body.day) ? body.day : null);
+  const theme = themeFor(body.day, body.chapter);
   const memory = userId ? partnerMemory(userId).map((m) => m.fact) : cleanFacts(body.memory, 40);
   const name = userId ? getUser(userId)?.name : typeof body.name === "string" ? body.name.slice(0, 40) : "";
   const turn = Number.isInteger(body.turn) ? body.turn : 0;
@@ -278,14 +308,15 @@ partnerRouter.post("/partner/talk", async (req, res) => {
   res.json({ bot, remembered, xp });
 });
 
-/** Ends a call; a call with enough turns counts as that day's speaking practice. */
+/** Ends a call; one with enough turns counts as speaking practice for its lesson or chapter. */
 partnerRouter.post("/partner/end", (req, res) => {
   const body = req.body ?? {};
   const userId = learnerFor(body.userId);
   const turns = Number.isInteger(body.turns) ? body.turns : 0;
-  const day = days.find((d) => d.day === body.day);
+  const theme = themeFor(body.day, body.chapter);
+  const topic = theme.day ? `day-${theme.day}` : theme.chapter ? `chapter-${theme.chapter}` : null;
   const done = turns >= DONE_TURNS;
-  const xp = userId && done && day ? markDone(userId, "talk", `day-${day.day}`, turns, turns) : 0;
+  const xp = userId && done && topic ? markDone(userId, "talk", topic, turns, turns) : 0;
   res.json({ done, xp });
 });
 

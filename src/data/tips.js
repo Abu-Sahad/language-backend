@@ -2,6 +2,10 @@
 // mistakes Bangla speakers often make, pronunciation, tenses, ready
 // phrases for real situations and common questions.
 
+import { lastChapterOf } from "./chapters.js";
+
+const bn = (n) => n.toLocaleString("bn-BD");
+
 export const principles = [
   {
     icon: "🔁",
@@ -36,7 +40,7 @@ export const principles = [
     title: "নিজের জীবন নিয়ে লিখুন",
     en: "Make it personal",
     bodyBn:
-      "\"The cat is on the table\" না লিখে \"I go to office at 9\" লিখুন। নিজের জীবনের বাক্য সহজে মনে থাকে, আর কাজেও লাগে।",
+      "\"The cat is on the table\" না লিখে \"I go to the office at 9\" লিখুন। নিজের জীবনের বাক্য সহজে মনে থাকে, আর কাজেও লাগে।",
   },
   {
     icon: "📅",
@@ -49,8 +53,8 @@ export const principles = [
 
 export const mistakes = [
   { wrong: "I am agree.", right: "I agree.", whyBn: "agree নিজেই verb, তাই am লাগে না।" },
-  { wrong: "He go to office.", right: "He goes to office.", whyBn: "He / She / It-এর পরে present tense-এ verb-এর সাথে s/es বসে।" },
-  { wrong: "Yesterday I go to market.", right: "Yesterday I went to the market.", whyBn: "Yesterday মানেই অতীত — verb-এর past form লাগবে।" },
+  { wrong: "He go to the office.", right: "He goes to the office.", whyBn: "He / She / It-এর পরে present tense-এ verb-এর সাথে s/es বসে।" },
+  { wrong: "Yesterday I go to the market.", right: "Yesterday I went to the market.", whyBn: "Yesterday মানেই অতীত — verb-এর past form লাগবে।" },
   { wrong: "Myself Rahim.", right: "I am Rahim. / My name is Rahim.", whyBn: "পরিচয় দিতে myself দিয়ে শুরু করা ভুল।" },
   { wrong: "What is your good name?", right: "What is your name? / May I know your name?", whyBn: "\"good name\" ইংরেজিতে ব্যবহার হয় না।" },
   { wrong: "I am having a car.", right: "I have a car.", whyBn: "মালিকানা বোঝাতে have — continuous (having) না।" },
@@ -218,23 +222,23 @@ export const faq = [
   },
   {
     q: "একদিন পড়তে পারিনি। সব শেষ?",
-    a: "না। পরের দিন যেখানে ছিলেন সেখান থেকে শুরু করুন। প্রতি ৭ দিনে একটা রিভিশন দিন আছে — পিছিয়ে থাকা কাজ ওই দিন শেষ করবেন। শুধু পরপর দুই দিন বাদ দেবেন না।",
+    a: "না। এখানে দিন গোনার কিছু নেই: যেখানে ছিলেন, সেখান থেকেই আবার শুরু করুন। কয়েকটা পাঠ পরপর একটা রিভিশন পাঠ আছে, বাদ পড়া কাজ তখন শেষ করা যায়। শুধু পরপর দুই দিন বাদ দেবেন না।",
   },
   {
-    q: "৩ ঘণ্টা সময় নেই। কম সময়ে হবে?",
-    a: "হবে, তবে ধীরে। দিনে ১.৫ ঘণ্টা দিলে একটা দিনের পাঠ দুই দিনে শেষ করুন — ৯০ দিনে প্ল্যান শেষ হবে। কম সময়ে আগে শব্দ রিভিশন আর বলা, তারপর লেখা।",
+    q: "রোজ বেশি সময় পাই না। কম সময়ে হবে?",
+    a: "হবে। রোজ ৩০ মিনিটও কাজে লাগে; শুধু একেকটা অধ্যায় শেষ হতে বেশি দিন লাগবে, তাতে ক্ষতি নেই। সময় কম থাকলে আগে পুরোনো শব্দের রিভিশন আর মুখে বলা, তারপর নতুন পাঠ, সবশেষে লেখা।",
   },
   {
     q: "Grammar কতটা জানতে হবে?",
-    a: "কথা বলার জন্য খুব বেশি না। এই প্ল্যানের ৬–৭টা tense আর প্রশ্ন বানানোর নিয়ম জানলেই বেশিরভাগ কথা বলা যায়। নিয়ম মুখস্থের চেয়ে উদাহরণ বাক্য মুখস্থ বেশি কাজে দেয়।",
+    a: "কথা বলার জন্য খুব বেশি না। ৬–৭টা tense আর প্রশ্ন বানানোর নিয়ম জানলেই বেশিরভাগ কথা বলা যায়। নিয়ম মুখস্থের চেয়ে উদাহরণ বাক্য মুখস্থ বেশি কাজে দেয়।",
   },
   {
     q: "ইংরেজি সিনেমা দেখি, কিছুই বুঝি না।",
     a: "শুরুতে সিনেমা খুব কঠিন। আগে ধীরে বলা শেখার ভিডিও দেখুন, তারপর ইংরেজি সাবটাইটেলসহ ছোট ক্লিপ। একই ক্লিপ ৩–৪ বার দেখুন — প্রতিবার আরও বেশি বুঝবেন।",
   },
   {
-    q: "৪৫ দিনে কি আমি ফ্লুয়েন্ট হব?",
-    a: "সৎ উত্তর: না। ৪৫ দিনে আপনি নিজের বিষয়ে সহজ বাক্যে কথা বলতে, সহজ প্রশ্ন বুঝতে আর ছোট মেসেজ লিখতে পারবেন — মানে শূন্য থেকে কাজ চালানোর মতো (A2) লেভেল। ফ্লুয়েন্ট হতে আরও কয়েক মাস নিয়মিত অনুশীলন লাগে।",
+    q: "সব অধ্যায় শেষ করলে কি ফ্লুয়েন্ট হব?",
+    a: `সৎ উত্তর: নির্ভর করে কতটা মুখে বলছেন তার ওপর। A2 পর্যন্ত (অধ্যায় ${bn(lastChapterOf(2))}) শেষ করলে নিজের বিষয়ে সহজ বাক্যে কাজ চালাতে পারবেন, B1 শেষে (অধ্যায় ${bn(lastChapterOf(4))}) চেনা বিষয়ে স্বচ্ছন্দে কথা হবে। তাড়া নেই: অধ্যায় শেষ করাটা বড় কথা নয়, অধ্যায়ের বাক্যগুলো নিজের জীবনে বলাটাই বড়।`,
   },
   {
     q: "কার সাথে প্র্যাকটিস করব?",

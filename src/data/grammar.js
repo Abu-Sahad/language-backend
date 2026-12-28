@@ -1,9 +1,13 @@
 // Grammar library: every topic a beginner needs, explained in Bangla with
-// rules, examples and a three-question check. `day` links to the plan day
-// that practises it.
+// rules, examples and a three-question check. `day` links to the lesson
+// (curriculum.js) that practises it.
 
 import { advancedGrammar } from "./grammarAdvanced.js";
+import { chapterLevelOf, chapterOf, inCourseOrder } from "./chapters.js";
 import { coreGrammar } from "./grammarCore.js";
+import { moreGrammar } from "./grammarMore.js";
+import { startGrammar } from "./grammarStart.js";
+import { writingTopics } from "./grammarWriting.js";
 
 const baseGrammar = [
   {
@@ -29,7 +33,7 @@ const baseGrammar = [
     ],
     tipBn: "বাংলা বাক্য মাথায় এলে আগে verb খুঁজুন (খাই = eat), তারপর সেটাকে subject-এর ঠিক পরে বসান।",
     quiz: [
-      { q: "আমি ভাত খাই।", options: ["I rice eat.", "I eat rice.", "Eat I rice."], answer: 1, whyBn: "Subject (I) + Verb (eat) + Object (rice)।" },
+      { q: "আমি ভাত খাই।", options: ["I rice eat.", "I eat rice.", "Eat I rice."], answer: 1, whyBn: "আগে কে (I), তারপর কাজ (eat), শেষে কী (rice): I eat rice।" },
       { q: "সে চা পছন্দ করে।", options: ["She likes tea.", "She tea likes.", "Likes she tea."], answer: 0, whyBn: "verb (likes) subject-এর পরেই।" },
       { q: "কোন বাক্যটা ঠিক?", options: ["I today office go.", "I go office today to.", "I go to the office today."], answer: 2, whyBn: "জায়গা আর সময় শেষে।" },
     ],
@@ -131,6 +135,7 @@ const baseGrammar = [
       "I / You / We / They + have; He / She / It + has।",
       "না বলতে: I don't have, He doesn't have (doesn't-এর পরে has না, have)।",
       "প্রশ্ন: Do you have…? Does she have…?",
+      "ব্রিটিশদের কথায় have got-ও শুনবেন, মানে একই: I've got two brothers. Have you got a pen?",
     ],
     rules: [
       ["I / you / we / they + have", "I have two children."],
@@ -147,7 +152,7 @@ const baseGrammar = [
     quiz: [
       { q: "He ___ a new phone.", options: ["have", "has", "is"], answer: 1, whyBn: "He-এর সাথে has।" },
       { q: "Does she ___ a car?", options: ["has", "have", "having"], answer: 1, whyBn: "does থাকলে have।" },
-      { q: "আমার দুই ভাই আছে।", options: ["I have two brothers.", "I has two brothers.", "I am two brothers."], answer: 0, whyBn: "I + have।" },
+      { q: "আমার দুই ভাই আছে।", options: ["I have two brothers.", "I has two brothers.", "I am two brothers."], answer: 0, whyBn: "\"আমার আছে\" মানে I have। has বসে he / she / it-এর সাথে।" },
     ],
   },
   {
@@ -190,6 +195,7 @@ const baseGrammar = [
       "a — consonant ধ্বনির আগে: a book, a car, a university (ইউ ধ্বনি)।",
       "an — vowel ধ্বনির আগে (a, e, i, o, u শব্দ): an apple, an egg, an hour (h চুপ)।",
       "the — যেটা দুজনেই চিনি বা একটাই আছে: the sun, the office (আমাদের অফিস), the book I gave you।",
+      "সাধারণভাবে বললে the বসে না: I like music. Children love mangoes. নির্দিষ্ট কোনোটা হলে the: I like the music in that film।",
     ],
     rules: [
       ["a + consonant ধ্বনি", "a pen, a job, a uniform"],
@@ -219,6 +225,7 @@ const baseGrammar = [
       "সাধারণ নিয়ম: book → books, car → cars।",
       "-s, -sh, -ch, -x শেষে es: bus → buses, box → boxes। consonant + y → ies: city → cities।",
       "কিছু অনিয়মিত: man → men, woman → women, child → children, person → people, foot → feet, tooth → teeth।",
+      "কিছু জিনিস সবসময় বহুবচন: trousers, jeans, scissors, glasses (চশমা): These jeans are new. একটা বোঝাতে a pair of: a pair of scissors।",
     ],
     rules: [
       ["noun + s", "two pens, five days"],
@@ -234,7 +241,7 @@ const baseGrammar = [
     tipBn: "water, rice, money, information, advice — এগুলো গোনা যায় না, তাই s হয় না: much money, some information।",
     quiz: [
       { q: "one child, two ___", options: ["childs", "children", "childes"], answer: 1, whyBn: "অনিয়মিত বহুবচন।" },
-      { q: "one city, three ___", options: ["citys", "cities", "cityes"], answer: 1, whyBn: "consonant + y → ies।" },
+      { q: "one city, three ___", options: ["citys", "cities", "cityes"], answer: 1, whyBn: "y-এর আগে consonant থাকলে y উঠে গিয়ে ies হয়: city → cities।" },
       { q: "কোনটা ঠিক?", options: ["many informations", "much information", "many information"], answer: 1, whyBn: "information গোনা যায় না।" },
     ],
   },
@@ -262,7 +269,7 @@ const baseGrammar = [
     ],
     tipBn: "Who নিজেই subject হলে do লাগে না: Who wants tea? (Who does want tea? ভুল)।",
     quiz: [
-      { q: "আপনি কোথায় থাকেন?", options: ["Where you live?", "Where do you live?", "Where you do live?"], answer: 1, whyBn: "Wh + do + subject + verb।" },
+      { q: "আপনি কোথায় থাকেন?", options: ["Where you live?", "Where do you live?", "Where you do live?"], answer: 1, whyBn: "প্রশ্নের ক্রম: প্রশ্নের শব্দ (Where) + do + কে (you) + কাজ (live)।" },
       { q: "___ is your birthday?", options: ["When", "Who", "Why"], answer: 0, whyBn: "কখন = When।" },
       { q: "সে কী কাজ করে?", options: ["What does she do?", "What she does?", "What do she do?"], answer: 0, whyBn: "she-এর সাথে does, তারপর verb (do)।" },
     ],
@@ -409,8 +416,8 @@ const baseGrammar = [
     tipBn: "will-এর পরে কখনো to না: I will go (I will to go ভুল)।",
     quiz: [
       { q: "Look at the clouds! It ___ rain.", options: ["is going to", "will to", "going"], answer: 0, whyBn: "প্রমাণ দেখে অনুমান — going to।" },
-      { q: "আমি তোমাকে পরে কল করব।", options: ["I will call you later.", "I will to call you later.", "I call you later will."], answer: 0, whyBn: "will + verb।" },
-      { q: "will not-এর short form?", options: ["willn't", "won't", "wont'"], answer: 1, whyBn: "won't।" },
+      { q: "আমি তোমাকে পরে কল করব।", options: ["I will call you later.", "I will to call you later.", "I call you later will."], answer: 0, whyBn: "will-এর পরে verb-এর মূল রূপ, মাঝে to বসে না: will call।" },
+      { q: "will not-এর short form?", options: ["willn't", "won't", "wont'"], answer: 1, whyBn: "will not ছোট হয়ে won't। বানানটা আলাদা করে মনে রাখুন।" },
     ],
   },
   {
@@ -438,7 +445,7 @@ const baseGrammar = [
     tipBn: "more আর -er একসাথে না: more taller ভুল — শুধু taller।",
     quiz: [
       { q: "A car is ___ than a bicycle.", options: ["fast", "faster", "more faster"], answer: 1, whyBn: "ছোট adjective + er।" },
-      { q: "She is ___ student in the class.", options: ["the best", "the better", "the goodest"], answer: 0, whyBn: "good → the best।" },
+      { q: "She is ___ student in the class.", options: ["the best", "the better", "the goodest"], answer: 0, whyBn: "\"সবচেয়ে ভালো\" হলো the best: good → better → the best।" },
       { q: "Gold is ___ than silver.", options: ["expensiver", "more expensive", "most expensive"], answer: 1, whyBn: "বড় adjective — more।" },
     ],
   },
@@ -466,9 +473,9 @@ const baseGrammar = [
     ],
     tipBn: "নির্দিষ্ট অতীত সময় (yesterday, in 2020) থাকলে present perfect না, past simple: I saw him yesterday।",
     quiz: [
-      { q: "I ___ my homework already.", options: ["have finished", "has finished", "finished have"], answer: 0, whyBn: "I + have + V3।" },
+      { q: "I ___ my homework already.", options: ["have finished", "has finished", "finished have"], answer: 0, whyBn: "I-এর সাথে have + verb-এর তৃতীয় রূপ: have finished।" },
       { q: "She has worked here ___ five years.", options: ["since", "for", "from"], answer: 1, whyBn: "সময়কাল — for।" },
-      { q: "কোনটা ঠিক?", options: ["I have seen him yesterday.", "I saw him yesterday.", "I seen him yesterday."], answer: 1, whyBn: "yesterday — past simple।" },
+      { q: "কোনটা ঠিক?", options: ["I have seen him yesterday.", "I saw him yesterday.", "I seen him yesterday."], answer: 1, whyBn: "yesterday বললে সময়টা শেষ হয়ে গেছে, তাই past simple: I saw।" },
     ],
   },
   {
@@ -496,7 +503,7 @@ const baseGrammar = [
     quiz: [
       { q: "If it ___ tomorrow, we will stay home.", options: ["will rain", "rains", "rained"], answer: 1, whyBn: "If-অংশে present।" },
       { q: "If you study, you ___ pass.", options: ["will", "would to", "are"], answer: 0, whyBn: "ফলাফল-অংশে will।" },
-      { q: "সময় পেলে আমি আসব।", options: ["If I get time, I will come.", "If I will get time, I come.", "I come if I will get time."], answer: 0, whyBn: "If + present, will + verb।" },
+      { q: "সময় পেলে আমি আসব।", options: ["If I get time, I will come.", "If I will get time, I come.", "I come if I will get time."], answer: 0, whyBn: "if-এর অংশে present, আসল কথায় will: If I get time, I will come।" },
     ],
   },
   {
@@ -539,6 +546,7 @@ const baseGrammar = [
       "Uncountable noun গোনা যায় না: water, rice, milk, money, information, advice। এদের plural হয় না, a/an বসে না; বসে much, a little।",
       "some সাধারণত হ্যাঁ-বাক্যে, any না-বাক্যে আর প্রশ্নে: I have some money. I don't have any money. Do you have any money?",
       "a lot of দুই ধরনের সাথেই চলে: a lot of books, a lot of water।",
+      "যা গোনা যায় না, তা মাপা যায়: a glass of water, a cup of tea, a piece of bread, a kilo of rice, a bottle of oil।",
     ],
     rules: [
       ["many + countable (প্রশ্ন/না-বাক্যে)", "How many books do you have?"],
@@ -557,7 +565,7 @@ const baseGrammar = [
     quiz: [
       { q: "How ___ rice do you want?", options: ["many", "much", "a few"], answer: 1, whyBn: "rice গোনা যায় না — much।" },
       { q: "I don't have ___ money.", options: ["some", "any", "many"], answer: 1, whyBn: "না-বাক্যে any।" },
-      { q: "কোনটা ঠিক?", options: ["Can you give me an advice?", "Can you give me some advices?", "Can you give me some advice?"], answer: 2, whyBn: "advice uncountable — some advice।" },
+      { q: "কোনটা ঠিক?", options: ["Can you give me an advice?", "Can you give me some advices?", "Can you give me some advice?"], answer: 2, whyBn: "advice গোনা যায় না, তাই an advice বা advices হয় না: some advice।" },
     ],
   },
   {
@@ -645,13 +653,13 @@ const baseGrammar = [
     ],
     tipBn: "Passive-এ verb সবসময় V3 রূপে: was write না, was written। be-verb বাদ দেবেন না: \"The road built\" ভুল, \"The road was built\" ঠিক।",
     quiz: [
-      { q: "This bridge ___ in 1998.", options: ["built", "was built", "was build"], answer: 1, whyBn: "past passive: was + V3 (built)।" },
-      { q: "Tea ___ in Sylhet.", options: ["is grown", "grows by", "is grow"], answer: 0, whyBn: "present passive: is + V3।" },
-      { q: "আপনাকে শুক্রবার বেতন দেওয়া হবে।", options: ["You will pay on Friday.", "You will be paid on Friday.", "You are paid on Friday will."], answer: 1, whyBn: "future passive: will be + V3।" },
+      { q: "This bridge ___ in 1998.", options: ["built", "was built", "was build"], answer: 1, whyBn: "সেতু নিজে বানায় না, বানানো হয়; সময়টা অতীত, তাই was + built।" },
+      { q: "Tea ___ in Sylhet.", options: ["is grown", "grows by", "is grow"], answer: 0, whyBn: "চা চাষ করা হয় (সবসময়ের কথা), তাই is + grown।" },
+      { q: "আপনাকে শুক্রবার বেতন দেওয়া হবে।", options: ["You will pay on Friday.", "You will be paid on Friday.", "You are paid on Friday will."], answer: 1, whyBn: "\"দেওয়া হবে\" মানে ভবিষ্যতের passive: will be + paid।" },
     ],
   },
 
-  // ---------- Level 4 (B1): after the 45-day plan ----------
+  // ---------- Level 4 (B1) ----------
   {
     slug: "present-perfect-continuous",
     title: "Present perfect continuous (have been working)",
@@ -680,7 +688,7 @@ const baseGrammar = [
     quiz: [
       { q: "আমি সকাল থেকে পড়ছি।", options: ["I am studying since morning.", "I have been studying since morning.", "I study from morning."], answer: 1, whyBn: "চলমান + \"থেকে\" = have been + -ing + since।" },
       { q: "She ___ here for ten years.", options: ["has been working", "is working", "have been working"], answer: 0, whyBn: "she-এর সাথে has been।" },
-      { q: "How long ___ you been waiting?", options: ["are", "did", "have"], answer: 2, whyBn: "How long have you been …?" },
+      { q: "How long ___ you been waiting?", options: ["are", "did", "have"], answer: 2, whyBn: "\"কতক্ষণ ধরে\" জিজ্ঞেস করতে: How long have you been …?" },
     ],
   },
   {
@@ -710,9 +718,9 @@ const baseGrammar = [
     ],
     tipBn: "\"He said me\" ভুল। বলুন \"He told me\" অথবা \"He said to me\"। আর reported প্রশ্নে প্রশ্নের ক্রম থাকে না: \"He asked where I lived\", \"where did I live\" না।",
     quiz: [
-      { q: "\"I am hungry,\" Rina said. → Rina said that she ___ hungry.", options: ["is", "was", "were"], answer: 1, whyBn: "am → was।" },
+      { q: "\"I am hungry,\" Rina said. → Rina said that she ___ hungry.", options: ["is", "was", "were"], answer: 1, whyBn: "said-এর পরে কথাটা এক ধাপ পেছনে যায়: am → was।" },
       { q: "কোনটা ঠিক?", options: ["He said me the news.", "He told me the news.", "He told to me the news."], answer: 1, whyBn: "tell + কাকে (me)।" },
-      { q: "\"I will help you.\" → He said he ___ help me.", options: ["will", "would", "can"], answer: 1, whyBn: "will → would।" },
+      { q: "\"I will help you.\" → He said he ___ help me.", options: ["will", "would", "can"], answer: 1, whyBn: "অন্যের কথা জানাতে will হয়ে যায় would।" },
     ],
   },
   {
@@ -743,7 +751,7 @@ const baseGrammar = [
     quiz: [
       { q: "If I ___ a car, I would drive to work.", options: ["have", "had", "would have"], answer: 1, whyBn: "If-এর অংশে past simple।" },
       { q: "If I were you, I ___ see a doctor.", options: ["will", "would", "am"], answer: 1, whyBn: "কল্পনা: would + verb।" },
-      { q: "টাকা থাকলে আমি একটা বাড়ি কিনতাম।", options: ["If I have money, I buy a house.", "If I had money, I would buy a house.", "If I would have money, I bought a house."], answer: 1, whyBn: "If + had, would + buy।" },
+      { q: "টাকা থাকলে আমি একটা বাড়ি কিনতাম।", options: ["If I have money, I buy a house.", "If I had money, I would buy a house.", "If I would have money, I bought a house."], answer: 1, whyBn: "এখনকার কল্পনা: if-এর অংশে past (had), আসল কথায় would + buy।" },
     ],
   },
   {
@@ -803,9 +811,9 @@ const baseGrammar = [
     ],
     tipBn: "\"I am interested to learn\" না বলে বলুন \"I am interested in learning\"। আর \"I want learn\" ভুল, \"I want to learn\" ঠিক।",
     quiz: [
-      { q: "I enjoy ___ cricket.", options: ["to watch", "watching", "watch"], answer: 1, whyBn: "enjoy + -ing।" },
-      { q: "She wants ___ a doctor.", options: ["to become", "becoming", "become"], answer: 0, whyBn: "want + to + verb।" },
-      { q: "Thank you for ___ me.", options: ["help", "to help", "helping"], answer: 2, whyBn: "preposition (for) + -ing।" },
+      { q: "I enjoy ___ cricket.", options: ["to watch", "watching", "watch"], answer: 1, whyBn: "enjoy-এর পরে সবসময় -ing: enjoy watching।" },
+      { q: "She wants ___ a doctor.", options: ["to become", "becoming", "become"], answer: 0, whyBn: "want-এর পরে to + মূল রূপ: wants to become।" },
+      { q: "Thank you for ___ me.", options: ["help", "to help", "helping"], answer: 2, whyBn: "for-এর মতো preposition-এর পরে -ing: for helping।" },
     ],
   },
   {
@@ -820,6 +828,7 @@ const baseGrammar = [
       "বাক্য হ্যাঁ-বাচক হলে tag না-বাচক: You are tired, aren't you? বাক্য না-বাচক হলে tag হ্যাঁ-বাচক: You aren't tired, are you?",
       "বাক্যে be/can/will/have থাকলে সেটাই tag-এ ফিরে আসে। সাধারণ verb হলে do/does/did: You live here, don't you? He went home, didn't he?",
       "I am-এর tag হলো aren't I: I'm late, aren't I?",
+      "কারও কথা শুনে আগ্রহ দেখাতে ছোট পাল্টা প্রশ্ন, এখানে কিছু উল্টায় না: \"I bought a car.\" \"Did you?\" · \"She's a pilot.\" \"Is she?\"",
     ],
     rules: [
       ["positive বাক্য, + negative tag?", "She can swim, can't she?"],
@@ -834,7 +843,7 @@ const baseGrammar = [
     ],
     tipBn: "সব বাক্যে \"…, no?\" বা \"…, isn't it?\" বলা একটা সাধারণ ভুল। verb মিলিয়ে বানাতে না পারলে \"…, right?\" বলুন, এটা সব জায়গায় চলে।",
     quiz: [
-      { q: "You are a student, ___?", options: ["isn't it", "aren't you", "are you"], answer: 1, whyBn: "are → aren't you।" },
+      { q: "You are a student, ___?", options: ["isn't it", "aren't you", "are you"], answer: 1, whyBn: "বাক্যে you are, তাই লেজে উল্টোটা: aren't you?" },
       { q: "He didn't call, ___?", options: ["did he", "didn't he", "does he"], answer: 0, whyBn: "negative বাক্য → positive tag।" },
       { q: "They live in Rangpur, ___?", options: ["aren't they", "don't they", "isn't it"], answer: 1, whyBn: "সাধারণ verb (live) → don't।" },
     ],
@@ -897,25 +906,17 @@ const baseGrammar = [
     tipBn: "enough-এর জায়গা মনে রাখুন: adjective-এর পরে (good enough), কিন্তু noun-এর আগে (enough time)। \"enough good\" ভুল।",
     quiz: [
       { q: "The box is ___ heavy to lift.", options: ["very", "too", "enough"], answer: 1, whyBn: "সমস্যা বোঝাতে too + adjective + to।" },
-      { q: "Is he ___ to drive?", options: ["enough old", "old enough", "too old enough"], answer: 1, whyBn: "adjective + enough।" },
-      { q: "It was ___ beautiful day.", options: ["so", "such a", "too"], answer: 1, whyBn: "such a + adjective + noun।" },
+      { q: "Is he ___ to drive?", options: ["enough old", "old enough", "too old enough"], answer: 1, whyBn: "enough বসে adjective-এর পরে: old enough।" },
+      { q: "It was ___ beautiful day.", options: ["so", "such a", "too"], answer: 1, whyBn: "সাথে noun (day) আছে, তাই such a beautiful day। শুধু adjective হলে so beautiful।" },
     ],
   },
 ];
 
-/** The base topics with the core beginner topics (grammarCore.js) slotted in after the topic each follows. */
-function withCore(base) {
-  const out = [...base];
-  for (const { after, ...topic } of coreGrammar) {
-    const at = out.findIndex((g) => g.slug === after);
-    if (at < 0) throw new Error(`grammarCore: ${topic.slug} follows unknown topic ${after}`);
-    out.splice(at + 1, 0, topic);
-  }
-  return out;
-}
-
-/** Plan topics in the order the 45 days teach them (stable, so same-day topics keep their order); B1 topics after. */
-const byPlanDay = (list) => [...list].sort((a, b) => (a.day ?? 99) - (b.day ?? 99));
-
-// Zero → B1 topics in plan order, then the B2 and C1 topics.
-export const grammar = [...byPlanDay(withCore(baseGrammar)), ...advancedGrammar];
+// Every topic in the order the chapters teach it (chapters.js). `level` is the
+// CEFR level of that chapter where a topic doesn't name its own.
+const CEFR = ["A1", "A1", "A2", "B1", "B1", "B2", "C1"];
+export const grammar = inCourseOrder("grammar", [...baseGrammar, ...coreGrammar, ...advancedGrammar, ...moreGrammar, ...startGrammar, ...writingTopics]).map((g) => ({
+  ...g,
+  level: g.level ?? CEFR[chapterLevelOf("grammar", g.slug)],
+  chapter: chapterOf("grammar", g.slug),
+}));
