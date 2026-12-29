@@ -275,7 +275,7 @@ partnerRouter.post("/partner/talk", async (req, res) => {
         );
   } catch (err) {
     console.warn("Partner AI failed:", err?.message ?? err);
-    throw new HttpError(502, `${p.name} এই মুহূর্তে উত্তর দিতে পারছে না — লাইনটা কেটে গেছে। একটু পরে আবার বলুন।`);
+    throw new HttpError(502, `${p.name} এই মুহূর্তে উত্তর দিতে পারছে না: লাইনটা কেটে গেছে। একটু পরে আবার বলুন।`);
   }
 
   const bot = {

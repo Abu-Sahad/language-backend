@@ -53,7 +53,7 @@ const baseLevels = [
       { q: "She is ___ engineer.", options: ["a", "an", "the"], answer: 1 },
       { q: "\"How much is this shirt?\" মানে:", options: ["শার্টটা কার?", "শার্টটার দাম কত?", "কতগুলো শার্ট?"], answer: 1 },
       { q: "সঠিক বাক্য কোনটা?", options: ["He don't eat fish.", "He doesn't eats fish.", "He doesn't eat fish."], answer: 2 },
-      { q: "\"___ do you live?\" — \"In Khulna.\"", options: ["What", "Where", "When"], answer: 1 },
+      { q: "\"___ do you live?\" \"In Khulna.\"", options: ["What", "Where", "When"], answer: 1 },
       { q: "\"expensive\" মানে:", options: ["সস্তা", "দামি", "নতুন"], answer: 1 },
     ],
   },
@@ -154,7 +154,7 @@ const baseLevels = [
       { q: "My manager, ___ is very strict, praised my report.", options: ["that", "who", "which"], answer: 1 },
       { q: "___ the heavy rain, the match continued.", options: ["Although", "Despite", "Even though"], answer: 1 },
       { q: "\"We need to ___ a decision today.\"", options: ["do", "make", "take up"], answer: 1 },
-      { q: "\"Don't ___ the meeting again — we need an answer.\" (= পিছিয়ে দেওয়া)", options: ["put off", "put on", "take off"], answer: 0 },
+      { q: "\"Don't ___ the meeting again: we need an answer.\" (= পিছিয়ে দেওয়া)", options: ["put off", "put on", "take off"], answer: 0 },
     ],
   },
   {

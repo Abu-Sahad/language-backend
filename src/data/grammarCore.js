@@ -216,7 +216,7 @@ export const coreGrammar = [
     quiz: [
       { q: "\"কী হয়েছে?\"", options: ["What did happen?", "What happened?", "What happen?"], answer: 1, whyBn: "What এখানে কর্তা, তাই did লাগে না: What happened?" },
       { q: "\"তুমি কাকে দেখলে?\"", options: ["Who saw you?", "Who did you see?", "Who you saw?"], answer: 1, whyBn: "Who এখানে কর্ম, তাই did + subject + verb।" },
-      { q: "___ the window? — Rafi broke it.", options: ["Who broke", "Who did break", "Who did broke"], answer: 0, whyBn: "উত্তরে Rafi কর্তা, তাই Who broke …?" },
+      { q: "___ the window? Rafi broke it.", options: ["Who broke", "Who did break", "Who did broke"], answer: 0, whyBn: "উত্তরে Rafi কর্তা, তাই Who broke …?" },
     ],
   },
   {
@@ -246,7 +246,7 @@ export const coreGrammar = [
     quiz: [
       { q: "রেস্টুরেন্টে ভদ্রভাবে:", options: ["I want rice.", "I'd like some rice, please.", "Give rice."], answer: 1, whyBn: "ভদ্রভাবে চাওয়া: I'd like …, please।" },
       { q: "I'd like ___ a room for tonight.", options: ["book", "to book", "booking"], answer: 1, whyBn: "I'd like-এর পরে কাজের কথা এলে to বসে: I'd like to book…" },
-      { q: "\"Would you like some cake?\" — ভদ্র উত্তর:", options: ["Yes, I like.", "Yes, please.", "Yes, I would like it cake."], answer: 1, whyBn: "অফারের উত্তর: Yes, please / No, thank you।" },
+      { q: "\"Would you like some cake?\" ভদ্র উত্তর:", options: ["Yes, I like.", "Yes, please.", "Yes, I would like it cake."], answer: 1, whyBn: "অফারের উত্তর: Yes, please / No, thank you।" },
     ],
   },
   {
@@ -261,22 +261,22 @@ export const coreGrammar = [
       "অন্যের না-কথায় \"আমিও না\": Neither + do/am/can… + I (I don't eat beef. → Neither do I.)। কথ্য: Me neither।",
     ],
     rules: [
-      ["Do/Does…? → Yes, I do / No, he doesn't", "Do you drive? — Yes, I do."],
-      ["Are/Is…? → Yes, I am / No, it isn't", "Is it far? — No, it isn't."],
-      ["হ্যাঁ-কথায়: So + aux + I", "I'm hungry. — So am I."],
-      ["না-কথায়: Neither + aux + I", "I can't swim. — Neither can I."],
+      ["Do/Does…? → Yes, I do / No, he doesn't", "Do you drive? Yes, I do."],
+      ["Are/Is…? → Yes, I am / No, it isn't", "Is it far? No, it isn't."],
+      ["হ্যাঁ-কথায়: So + aux + I", "I'm hungry. So am I."],
+      ["না-কথায়: Neither + aux + I", "I can't swim. Neither can I."],
     ],
     examples: [
-      ["Are you married? — Yes, I am.", "আপনি কি বিবাহিত? — জি, হ্যাঁ।"],
-      ["I live in Mirpur. — So do I!", "আমি মিরপুরে থাকি। — আমিও!"],
-      ["I didn't sleep well. — Neither did I.", "আমার ঘুম ভালো হয়নি। — আমারও না।"],
-      ["I love cricket. — Me too.", "আমি ক্রিকেট ভালোবাসি। — আমিও।"],
+      ["Are you married? Yes, I am.", "আপনি কি বিবাহিত? জি, হ্যাঁ।"],
+      ["I live in Mirpur. So do I!", "আমি মিরপুরে থাকি। আমিও!"],
+      ["I didn't sleep well. Neither did I.", "আমার ঘুম ভালো হয়নি। আমারও না।"],
+      ["I love cricket. Me too.", "আমি ক্রিকেট ভালোবাসি। আমিও।"],
     ],
-    tipBn: "না-কথার পরে \"Me too\" বলবেন না: \"I don't like coffee.\" — \"Me neither.\" আর শুধু \"Yes\" বা \"No\" কাটাকাটা শোনায়, Yes, I do / No, I don't বেশি স্বাভাবিক।",
+    tipBn: "না-কথার পরে \"Me too\" বলবেন না: \"I don't like coffee.\" \"Me neither.\" আর শুধু \"Yes\" বা \"No\" কাটাকাটা শোনায়, Yes, I do / No, I don't বেশি স্বাভাবিক।",
     quiz: [
-      { q: "\"Do you work here?\" — ___", options: ["Yes, I work.", "Yes, I do.", "Yes, I am."], answer: 1, whyBn: "Do-প্রশ্নের ছোট উত্তর: Yes, I do।" },
-      { q: "I'm tired. — ___", options: ["So am I.", "So do I.", "Neither am I."], answer: 0, whyBn: "am-এর কথা, হ্যাঁ-বাক্য: So am I।" },
-      { q: "I don't like spicy food. — ___", options: ["Me too.", "So do I.", "Neither do I."], answer: 2, whyBn: "না-কথায় আমিও না: Neither do I (বা Me neither)।" },
+      { q: "\"Do you work here?\" ___", options: ["Yes, I work.", "Yes, I do.", "Yes, I am."], answer: 1, whyBn: "Do-প্রশ্নের ছোট উত্তর: Yes, I do।" },
+      { q: "I'm tired. ___", options: ["So am I.", "So do I.", "Neither am I."], answer: 0, whyBn: "am-এর কথা, হ্যাঁ-বাক্য: So am I।" },
+      { q: "I don't like spicy food. ___", options: ["Me too.", "So do I.", "Neither do I."], answer: 2, whyBn: "না-কথায় আমিও না: Neither do I (বা Me neither)।" },
     ],
   },
   {

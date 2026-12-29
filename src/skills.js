@@ -52,6 +52,7 @@ import { speakingEvidence } from "./speaking.js";
 import { grammar } from "./data/grammar.js";
 import { chapterLevelOf } from "./data/chapters.js";
 import { levels } from "./data/levels.js";
+import { lessons } from "./data/lessons/index.js";
 import { practice } from "./data/practice.js";
 import { CATEGORIES, CATEGORY, classifyEdits, TENSE_SKILL, tensesUsed, toks } from "./analysis.js";
 
@@ -79,6 +80,9 @@ for (const g of grammar) {
   (practice[g.slug] ?? []).forEach(([q, options, answer, whyBn], k) =>
     addItem({ id: `p-${g.slug}-${k}`, skill: g.slug, q, options, answer, whyBn, origin: "book" })
   );
+  for (const e of lessons.get(g.slug)?.exercises ?? []) {
+    if (e.item) addItem({ id: e.item, skill: g.slug, q: e.bn ? `${e.q} (${e.bn})` : e.q, options: e.options, answer: e.answer, whyBn: e.whyBn, origin: "lesson" });
+  }
 }
 let aiLoaded = false;
 function loadAiItems() {
@@ -650,7 +654,7 @@ skillsRouter.post("/users/:id/practice/report", (req, res) => {
 skillsRouter.get("/skills/model", (_req, res) => {
   ensureFitted();
   loadAiItems();
-  const origins = { quiz: 0, book: 0, ai: 0 };
+  const origins = { quiz: 0, lesson: 0, book: 0, ai: 0 };
   for (const i of BANK.values()) origins[i.origin]++;
   res.json({
     method: "Bayesian Knowledge Tracing with forgetting; T and S fitted by maximum likelihood",
@@ -732,9 +736,13 @@ export function checkSkills() {
   }
   const thin = SKILLS.filter((s) => BY_SKILL.get(s.slug).length < 6).map((s) => s.slug);
   if (thin.length) throw new Error(`practice: too few questions for ${thin.join(", ")}`);
+  const unwritten = SKILLS.filter((s) => !lessons.has(s.slug)).map((s) => s.slug);
+  if (unwritten.length) throw new Error(`lessons: no full lesson for ${unwritten.join(", ")}`);
+  for (const slug of lessons.keys()) if (!SKILL.has(slug)) throw new Error(`lessons: unknown grammar topic ${slug}`);
   const qs = new Map();
   for (const i of BANK.values()) {
-    const key = `${i.skill}|${i.q.toLowerCase()}|${i.options.join("|").toLowerCase()}`;
+    // The same gap sentence twice in a topic is the same question, whatever the options.
+    const key = `${i.skill}|${i.q.toLowerCase().replace(/ \([^()]*\)$/, "")}|${i.q.includes("___") ? "" : [...i.options].sort().join("|").toLowerCase()}`;
     if (qs.has(key)) throw new Error(`practice: duplicate question ${i.id} = ${qs.get(key)}`);
     qs.set(key, i.id);
   }

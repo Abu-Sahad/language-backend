@@ -38,7 +38,7 @@ const L = {
       ["Where are you from?", "আপনি কোথা থেকে এসেছেন?"],
       ["What do you do?", "আপনি কী করেন?"],
     ],
-    mistake: ["I Karim. I from Cumilla.", "I am Karim. I am from Cumilla.", "বাংলায় “আমি করিম” — মাঝে কোনো ক্রিয়া নেই। ইংরেজিতে am/is/are বাদ দেওয়া যায় না।"],
+    mistake: ["I Karim. I from Cumilla.", "I am Karim. I am from Cumilla.", "বাংলায় “আমি করিম”, মাঝে কোনো ক্রিয়া নেই। ইংরেজিতে am/is/are বাদ দেওয়া যায় না।"],
     pron: [null, "কথায় ছোট রূপটাই স্বাভাবিক: I am → I'm, she is → she's, they are → they're। প্রথম দিন থেকেই এভাবে বলুন।", ["I'm Karim.", "She's a teacher.", "They're busy."]],
   },
   2: {
@@ -130,7 +130,7 @@ const L = {
       ["I'm a bit late today.", "আজ একটু দেরি হয়ে গেছে।"],
     ],
     mistake: ["He work in a bank.", "He works in a bank.", "he/she/it-এর পরে verb-এ s ভুলে যাওয়া সবচেয়ে সাধারণ ভুল। বাংলায় “করি/করে” আলাদা বলেই মনে রাখি, ইংরেজিতে s-টাই সেই কাজ করে।"],
-    pron: ["s-endings", "works, goes, watches — শেষের s/es স্পষ্ট শোনা যেতে হবে: works (স), goes (জ), watches (ইজ)।", ["He works.", "She goes to school.", "He watches TV."]],
+    pron: ["s-endings", "works, goes, watches: শেষের s/es স্পষ্ট শোনা যেতে হবে: works (স), goes (জ), watches (ইজ)।", ["He works.", "She goes to school.", "He watches TV."]],
   },
   5: {
     canDo: "সকাল থেকে রাত পর্যন্ত নিজের রুটিন বলতে আর অন্যের রুটিন জিজ্ঞেস করতে পারবেন।",
@@ -197,7 +197,7 @@ const L = {
       ["Make yourself at home.", "নিজের বাসার মতো থাকুন।"],
     ],
     mistake: ["In my room have a fan.", "There is a fan in my room.", "বাংলার “আছে” দেখে have বসিয়ে ফেলি। কোথাও কিছু আছে বোঝাতে There is (একটা) / There are (অনেক)।"],
-    pron: ["w-v", "window, welcome-এর w: ঠোঁট গোল করে “উ” থেকে শুরু — উইন্ডো। দাঁত ঠোঁটে লাগবে না (সেটা v)।", ["window", "welcome", "There is a window."]],
+    pron: ["w-v", "window, welcome-এর w: ঠোঁট গোল করে “উ” থেকে শুরু, উইন্ডো। দাঁত ঠোঁটে লাগবে না (সেটা v)।", ["window", "welcome", "There is a window."]],
   },
   9: {
     canDo: "What, Where, When দিয়ে প্রশ্ন করতে আর রেস্টুরেন্টে ভদ্রভাবে খাবার চাইতে পারবেন।",
@@ -230,7 +230,7 @@ const L = {
       ["The bill, please.", "বিলটা দিন, প্লিজ।"],
     ],
     mistake: ["Where you live?", "Where do you live?", "Wh-প্রশ্নে do/does বাদ পড়ে যায়। ক্রম মনে রাখুন: Wh-word + do/does + subject + verb।"],
-    pron: ["v-b", "vegetables-এর v: ওপরের দাঁত নিচের ঠোঁটে ছুঁয়ে আওয়াজ — বাংলার ভ নয়, ব-ও নয়।", ["vegetables", "very", "I'd like some vegetables."]],
+    pron: ["v-b", "vegetables-এর v: ওপরের দাঁত নিচের ঠোঁটে ছুঁয়ে আওয়াজ, বাংলার ভ নয়, ব-ও নয়।", ["vegetables", "very", "I'd like some vegetables."]],
   },
   10: {
     canDo: "অফিসে এই মুহূর্তে কে কী করছে বলতে আর জিজ্ঞেস করতে পারবেন।",
@@ -359,9 +359,9 @@ const L = {
     mistake: [
       "How much price of this shirt?",
       "How much is this shirt? (বা What is the price of this shirt?)",
-      "How much নিজেই “দাম কত” — সাথে price লাগে না। price বলতে চাইলে What is the price of…?",
+      "How much নিজেই “দাম কত”: সাথে price লাগে না। price বলতে চাইলে What is the price of…?",
     ],
-    pron: ["i-ee", "this (ছোট ই) আর these (লম্বা ঈ) আলাদা। ভুল ই বললে একটা না অনেকগুলো — বোঝা যায় না।", ["this", "these", "this shirt, these shirts"]],
+    pron: ["i-ee", "this (ছোট ই) আর these (লম্বা ঈ) আলাদা। ভুল ই বললে একটা না অনেকগুলো: বোঝা যায় না।", ["this", "these", "this shirt, these shirts"]],
   },
   16: {
     canDo: "গতকাল কোথায় ছিলেন আর আবহাওয়া কেমন ছিল বলতে পারবেন।",
@@ -385,9 +385,9 @@ const L = {
     mistake: [
       "Yesterday I was go to the office.",
       "Yesterday I was at the office.",
-      "was/were হলো “ছিলাম/ছিল” — am/is/are-এর অতীত, তাই এর পরে জায়গা বা অবস্থা বসে (at the office, tired), verb (go) না। “অফিসে গিয়েছিলাম” বলতে লাগে verb-এর past form: I went to the office। সেটা পাঠ ১৭–১৮-তে শিখবেন।",
+      "was/were হলো “ছিলাম/ছিল”: am/is/are-এর অতীত, তাই এর পরে জায়গা বা অবস্থা বসে (at the office, tired), verb (go) না। “অফিসে গিয়েছিলাম” বলতে লাগে verb-এর past form: I went to the office। সেটা পাঠ ১৭–১৮-তে শিখবেন।",
     ],
-    pron: ["z-s", "was, is, has, his — শেষে z (মৌমাছির ভনভন), s নয়: “ওয়াজ”, “ওয়াস” নয়।", ["was", "is", "It was cold."]],
+    pron: ["z-s", "was, is, has, his: শেষে z (মৌমাছির ভনভন), s নয়: “ওয়াজ”, “ওয়াস” নয়।", ["was", "is", "It was cold."]],
   },
   17: {
     canDo: "কীভাবে যাতায়াত করেছেন আর পথে কী হয়েছিল অতীত কালে বলতে পারবেন।",
@@ -519,7 +519,7 @@ const L = {
       ["Maybe next year.", "হয়তো আগামী বছর।"],
       ["I hope so!", "আশা করি তাই!"],
     ],
-    mistake: ["I will going to Chattogram tomorrow.", "I will go to Chattogram tomorrow.", "will-এর পরে verb-এর মূল রূপ বসে — will going, will goes হয় না।"],
+    mistake: ["I will going to Chattogram tomorrow.", "I will go to Chattogram tomorrow.", "will-এর পরে verb-এর মূল রূপ বসে: will going, will goes হয় না।"],
     pron: [null, "কথায় I will → I'll (“আইল”), you will → you'll, it will → it'll। ছোট রূপ বেশি স্বাভাবিক শোনায়।", ["I'll call you later.", "It'll rain today.", "You'll be fine."]],
   },
   24: {
@@ -553,7 +553,7 @@ const L = {
       ["Not really.", "তেমন না।"],
     ],
     mistake: ["I enjoy to watch cricket.", "I enjoy watching cricket.", "enjoy, finish, mind-এর পরে সবসময় -ing। বাংলার “দেখতে ভালোবাসি” থেকে to বসিয়ে ফেলা খুব সাধারণ ভুল।"],
-    pron: ["u-a", "fun, love, much, Sunday-এর u (cup-এর মতো): ছোট খোলা “আ”, বাংলার “অ” নয় — “ফান”, “লাভ”।", ["fun", "love", "much", "It's fun."]],
+    pron: ["u-a", "fun, love, much, Sunday-এর u (cup-এর মতো): ছোট খোলা “আ”, বাংলার “অ” নয়, “ফান”, “লাভ”।", ["fun", "love", "much", "It's fun."]],
   },
   25: {
     canDo: "কোনো বিষয়ে কারণসহ নিজের মতামত দিতে আর একমত বা দ্বিমত জানাতে পারবেন।",
@@ -645,7 +645,7 @@ const L = {
       ["It's not as good as…", "এটা …এর মতো ভালো না।"],
     ],
     mistake: ["Dhaka is more bigger than Sylhet.", "Dhaka is bigger than Sylhet.", "-er আর more একসাথে বসে না। ছোট শব্দে -er (bigger), বড় শব্দে more (more expensive)।"],
-    pron: ["th-this", "than দুর্বলভাবে বলা হয় — “দ্‌ন”: bigger than = “বিগার দ্‌ন”। জোর পড়ে তুলনার শব্দে: BIGger than।", ["bigger than", "quieter than", "more expensive than"]],
+    pron: ["th-this", "than দুর্বলভাবে বলা হয়: “দ্‌ন”: bigger than = “বিগার দ্‌ন”। জোর পড়ে তুলনার শব্দে: BIGger than।", ["bigger than", "quieter than", "more expensive than"]],
   },
   30: {
     canDo: "এতদিনের সব grammar মিলিয়ে ২ মিনিট গুছিয়ে নিজের পরিচয় দিতে পারবেন।",
@@ -666,7 +666,7 @@ const L = {
       ["Any questions?", "কোনো প্রশ্ন আছে?"],
       ["Thank you for listening.", "শোনার জন্য ধন্যবাদ।"],
     ],
-    mistake: ["Myself Karim.", "My name is Karim. (বা I'm Karim.)", "“Myself Karim” এই অঞ্চলে খুব শোনা যায়, কিন্তু ইংরেজিতে ভুল। Let me introduce myself. I'm Karim. — এভাবে বলুন।"],
+    mistake: ["Myself Karim.", "My name is Karim. (বা I'm Karim.)", "“Myself Karim” এই অঞ্চলে খুব শোনা যায়, কিন্তু ইংরেজিতে ভুল। Let me introduce myself. I'm Karim. এভাবে বলুন।"],
     pron: [null, "পরিচয়ের মূল তথ্যে (নাম, জেলা, কাজ) জোর দিন আর প্রতিটা বাক্যের পরে একটু থামুন। তাড়াহুড়ো করলে নার্ভাস শোনায়।", ["I'm originally from Rangpur.", "I'm responsible for sales."]],
   },
   31: {
@@ -678,7 +678,7 @@ const L = {
         ["Nadia", "Yes, I've been to India and Nepal.", "হ্যাঁ, ভারত আর নেপাল গিয়েছি।"],
         ["Rafi", "Wow! I've never been on a plane.", "বাহ! আমি কখনো বিমানে চড়িনি।"],
         ["Nadia", "Really? Have you been to Sajek?", "সত্যি? সাজেক গিয়েছ?"],
-        ["Rafi", "Not yet, but it's on my list. I've seen photos — it's amazing.", "এখনো না, তবে তালিকায় আছে। ছবি দেখেছি — অসাধারণ।"],
+        ["Rafi", "Not yet, but it's on my list. I've seen photos, and it's amazing.", "এখনো না, তবে তালিকায় আছে। ছবি দেখেছি: অসাধারণ।"],
         ["Nadia", "You should go. The hills are beautiful.", "যাওয়া উচিত। পাহাড়গুলো খুব সুন্দর।"],
       ],
     ],
@@ -701,7 +701,7 @@ const L = {
         ["Karim", "Oh! Have you changed your job?", "ও! চাকরি বদলেছ?"],
         ["Tanvir", "Yes. I joined a new company last year, and I got a promotion in May.", "হ্যাঁ। গত বছর নতুন কোম্পানিতে যোগ দিয়েছি, আর মে মাসে পদোন্নতি পেয়েছি।"],
         ["Karim", "Congratulations! How long have you lived there?", "অভিনন্দন! ওখানে কতদিন ধরে আছ?"],
-        ["Tanvir", "Since 2019 — about five years now. Time flies!", "২০১৯ থেকে — প্রায় পাঁচ বছর হলো। সময় কত দ্রুত যায়!"],
+        ["Tanvir", "Since 2019, so about five years now. Time flies!", "২০১৯ থেকে: প্রায় পাঁচ বছর হলো। সময় কত দ্রুত যায়!"],
       ],
     ],
     phrases: [
@@ -713,7 +713,7 @@ const L = {
     mistake: [
       "I have joined this company in 2020.",
       "I joined this company in 2020.",
-      "in 2020, last year, yesterday — কখন তা বললে past simple। আর since 5 years নয়: for 5 years (সময়কাল), since 2019 (শুরুর সময়)।",
+      "in 2020, last year, yesterday: কখন তা বললে past simple। আর since 5 years নয়: for 5 years (সময়কাল), since 2019 (শুরুর সময়)।",
     ],
     pron: [null, "have/has সাধারণত দুর্বল: I've lived here since 2018 (“আইভ লিভড…”)। জোর পড়ে মূল তথ্যে: since TWENTY-EIGHTEEN।", ["I've lived here since 2018.", "How long have you worked here?"]],
   },
@@ -758,7 +758,7 @@ const L = {
       ["To be honest,…", "সত্যি বলতে…"],
       ["Anyway,…", "যাই হোক…"],
     ],
-    mistake: ["Although it was raining, but I went to the office.", "Although it was raining, I went to the office.", "বাংলায় “যদিও… তবুও” জোড়ায় বলি, কিন্তু ইংরেজিতে although আর but একসাথে বসে না — যেকোনো একটা।"],
+    mistake: ["Although it was raining, but I went to the office.", "Although it was raining, I went to the office.", "বাংলায় “যদিও… তবুও” জোড়ায় বলি, কিন্তু ইংরেজিতে although আর but একসাথে বসে না, যেকোনো একটা।"],
     pron: [null, "connector-এর পরে একটু থামুন আর সুর বদলান: I was tired; however, ‖ I finished the work।", ["I was tired; however, I finished it.", "Although it was late, I called him."]],
   },
   36: {
@@ -780,7 +780,7 @@ const L = {
       ["Let's see.", "দেখা যাক।"],
       ["That's fine with me.", "আমার আপত্তি নেই।"],
     ],
-    mistake: ["If it will rain, I will stay home.", "If it rains, I will stay home.", "if-এর অংশে ভবিষ্যতের কথা হলেও will বসে না — present simple বসে। will বসে ফলাফলের অংশে।"],
+    mistake: ["If it will rain, I will stay home.", "If it rains, I will stay home.", "if-এর অংশে ভবিষ্যতের কথা হলেও will বসে না: present simple বসে। will বসে ফলাফলের অংশে।"],
     pron: [null, "If-অংশের শেষে সুর একটু ওপরে রেখে থামুন, তারপর ফলাফল: If it rains↗, ‖ I'll stay home↘।", ["If it rains, I'll stay home.", "If you need help, call me."]],
   },
   37: {
@@ -802,7 +802,7 @@ const L = {
       ["Don't give up!", "হাল ছেড়ো না!"],
       ["Calm down.", "শান্ত হও।"],
     ],
-    mistake: ["Please open the fan.", "Please turn on the fan.", "বাংলায় “ফ্যান/লাইট ছাড়ো, খোলো” — তাই open the fan বলে ফেলি। যন্ত্র চালু বা বন্ধ: turn on / turn off (বা switch on / off)।"],
+    mistake: ["Please open the fan.", "Please turn on the fan.", "বাংলায় “ফ্যান/লাইট ছাড়ো, খোলো”, তাই open the fan বলে ফেলি। যন্ত্র চালু বা বন্ধ: turn on / turn off (বা switch on / off)।"],
     pron: [null, "phrasal verb-এ জোর পড়ে ছোট শব্দটায় আর দুটো জুড়ে যায়: turn ON (“টার্নন”), pick UP (“পিকাপ”), give UP।", ["Turn it on.", "Pick it up.", "Don't give up."]],
   },
   38: {
@@ -910,7 +910,7 @@ const L = {
       "I graduated in 2020.",
       "“complete my graduation” এই অঞ্চলে চলে, কিন্তু স্বাভাবিক ইংরেজি: I graduated from … in 2020। আর নির্দিষ্ট সাল থাকায় past simple (have নয়)।",
     ],
-    pron: ["th-think", "strength, think, thank you-এর th: জিভ দাঁতের মাঝে রেখে বাতাস ছাড়ুন — “ত” বা “থ” নয়।", ["strength", "think", "Thank you for your time."]],
+    pron: ["th-think", "strength, think, thank you-এর th: জিভ দাঁতের মাঝে রেখে বাতাস ছাড়ুন, “ত” বা “থ” নয়।", ["strength", "think", "Thank you for your time."]],
   },
   43: {
     canDo: "জীবনের একটা ঘটনা শুরু-মাঝ-শেষ মেনে গল্পের মতো বলতে আর ছোটবেলার অভ্যাস used to দিয়ে বলতে পারবেন।",
@@ -918,7 +918,7 @@ const L = {
       titleBn: "used to (আগে করতাম, এখন আর না)",
       formula: "Subject + used to + verb  ·  didn't use to + verb",
       explainBn:
-        "আগে নিয়মিত করতেন কিন্তু এখন আর করেন না — এটা বলতে used to: I used to play cricket every afternoon। না-বাচকে didn't use to (d ছাড়া)। গল্পের শুরুতে পটভূমি দিতে খুব কাজে লাগে।",
+        "আগে নিয়মিত করতেন কিন্তু এখন আর করেন না। এটা বলতে used to: I used to play cricket every afternoon। না-বাচকে didn't use to (d ছাড়া)। গল্পের শুরুতে পটভূমি দিতে খুব কাজে লাগে।",
       examples: [
         ["I used to live in a village.", "আমি আগে গ্রামে থাকতাম।"],
         ["We used to swim in the river.", "আমরা নদীতে সাঁতার কাটতাম।"],
@@ -943,7 +943,7 @@ const L = {
       ["I'll never forget that day.", "সেই দিনটা কখনো ভুলব না।"],
     ],
     mistake: ["I am used to play cricket in my childhood.", "I used to play cricket when I was a child.", "অতীতের অভ্যাস: used to + verb (am লাগে না)। “in my childhood”-এর চেয়ে when I was a child বেশি স্বাভাবিক।"],
-    pron: [null, "used to-এর উচ্চারণ “ইউস্‌টু” — s, z নয়; দুটো শব্দ জুড়ে বলুন।", ["I used to live there.", "We used to play cricket."]],
+    pron: [null, "used to-এর উচ্চারণ “ইউস্‌টু”: s, z নয়; দুটো শব্দ জুড়ে বলুন।", ["I used to live there.", "We used to play cricket."]],
   },
   44: {
     canDo: "ভাবার সময় Well…, Let me think… বলে আটকে না গিয়ে স্বাভাবিক সুরে কথা চালিয়ে যেতে পারবেন।",

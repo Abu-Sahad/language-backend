@@ -42,7 +42,7 @@ import { wordDaysRouter } from "./wordDays.js";
 import { checkDayExtras, dayExtrasFor } from "./data/dayExtras.js";
 import { exampleOf } from "./data/examples.js";
 import { chapterOfLesson, chapters } from "./data/chapters.js";
-import { course, listOfWord, wordsOfStep } from "./data/course.js";
+import { course, listOfWord, placeOf, wordsOfStep } from "./data/course.js";
 import { sounds } from "./data/sounds.js";
 import { wordPacks } from "./data/wordPacks.js";
 import { chatTopics } from "./data/chatTopics.js";
@@ -180,11 +180,11 @@ function resolveMore({ sound, pack, chat: topic } = {}) {
   const out = [];
   if (sound) {
     const x = soundById.get(sound);
-    out.push({ kind: "sounds", slug: x.id, icon: "🎙️", label: `উচ্চারণ: ${x.title}`, labelBn: x.titleBn, href: `/sounds/${x.id}`, minutes: 10 });
+    out.push({ kind: "sounds", slug: x.id, icon: "🎙️", label: `উচ্চারণ: ${x.title}`, labelBn: x.titleBn, href: placeOf("sounds", x.id).href, minutes: 10 });
   }
   if (pack) {
     const x = packById.get(pack);
-    out.push({ kind: "words", slug: x.id, icon: x.icon, label: `শব্দের প্যাক: ${x.titleBn}`, labelBn: `${bn(x.words.length)}টা নতুন শব্দ`, href: `/vocab/${x.id}`, minutes: 15 });
+    out.push({ kind: "words", slug: x.id, icon: x.icon, label: `শব্দের প্যাক: ${x.titleBn}`, labelBn: `${bn(x.words.length)}টা নতুন শব্দ`, href: placeOf("words", x.id).href, minutes: 15 });
   }
   if (topic) {
     const x = chatById.get(topic);
@@ -315,7 +315,7 @@ app.post("/api/users/:id/deck", (req, res) => {
   const id = requireUser(req.params.id);
   const chapter = course.find((c) => c.n === req.body?.chapter);
   if (!chapter) throw new HttpError(400, `chapter: 1–${course.length}`);
-  const words = chapter.steps.flatMap((s) => (s.kind === "plan" ? wordsForDays(...s.days) : (wordsOfStep.get(`${s.kind}:${s.slug}`) ?? [])));
+  const words = chapter.steps.flatMap((s) => (s.kind === "plan" ? wordsForDays(Number(s.slug), Number(s.slug)) : (wordsOfStep.get(`${s.kind}:${s.slug}`) ?? [])));
   const added = addWordsToDeck(id, words);
   res.json({ added, due: dueNow(id), deck: deckSummary(id), memory: memorySummary(id) });
 });

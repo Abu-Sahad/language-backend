@@ -32,6 +32,7 @@ import {
   today,
 } from "./db.js";
 import { HttpError, requireUser } from "./http.js";
+import { placeOf } from "./data/course.js";
 import { days as courseDays } from "./data/curriculum.js";
 import { TENSES, tenseById } from "./data/tenseDrills.js";
 import { CATEGORIES, CATEGORY, cefr, classifyEdits, dayMeasures, ema, fitLine, priorities, scores, TENSE_SKILL, tensesUsed, toks } from "./analysis.js";
@@ -183,8 +184,8 @@ function makePlan(days, date, userId) {
       .map((t) => ({ said: t.text, corrected: t.corrected }));
     const per10 = Math.round(p.rate * 10 * 10) / 10;
     const trendBn = p.trend > 0.25 ? " আগের সপ্তাহের চেয়ে বাড়ছে।" : p.trend < -0.25 ? " আগের চেয়ে কমছে, ভালো লক্ষণ।" : "";
-    const links = [{ href: `/grammar/${c.grammar}`, label: "নিয়মটা দেখুন" }];
-    if (p.id === "tense" || p.id === "aux" || p.id === "agree" || p.id === "be") links.push({ href: `/lesson/${tday}`, label: `Tense অনুশীলন (পাঠ ${bnNum(tday)})` });
+    const links = [{ href: placeOf("grammar", c.grammar).href, label: "নিয়মটা দেখুন" }];
+    if (p.id === "tense" || p.id === "aux" || p.id === "agree" || p.id === "be") links.push({ href: placeOf("plan", tday).href, label: `Tense অনুশীলন (পাঠ ${bnNum(tday)})` });
     links.push({ href: "/mistakes", label: "ভুলের খাতা" });
     focus.push({
       id: p.id,
@@ -233,7 +234,7 @@ function makePlan(days, date, userId) {
       ruleBn: "উত্তরের সাথে একটা কারণ বা তথ্য জুড়ুন: because, and, but, when, so। যেমন: I like tea → I like tea because it keeps me fresh in the morning.",
       drills: short.map((t) => ({ said: t.text, corrected: `${t.text.replace(/[.!?]+$/, "")} because …` })),
       targetBn: `আজ গড় উত্তর ${bnNum(Math.round(Math.min(12, mlu3 + 2)))} শব্দ`,
-      links: [{ href: "/grammar/connectors", label: "because / but / so" }],
+      links: [{ href: placeOf("grammar", "connectors").href, label: "because / but / so" }],
     });
   }
   const overused = (m?.overused ?? []).slice(0, 2);
@@ -279,8 +280,8 @@ function makePlan(days, date, userId) {
         nameBn: pick.nameBn,
         formula: pick.formula,
         useBn: pick.useBn,
-        textBn: `শেষ কয়েক দিনে ${pick.name} (${pick.nameBn}) একবারও বলেননি। আজ এটা দিয়ে নিজের জীবনের ৩টা বাক্য বলুন — ${pick.useBn}।`,
-        href: `/lesson/${pick.day}`,
+        textBn: `শেষ কয়েক দিনে ${pick.name} (${pick.nameBn}) একবারও বলেননি। আজ এটা দিয়ে নিজের জীবনের ৩টা বাক্য বলুন: ${pick.useBn}।`,
+        href: placeOf("plan", pick.day).href,
       }
     : null;
 

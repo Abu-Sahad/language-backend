@@ -5,10 +5,11 @@ import express from "express";
 import * as basics from "./data/basics.js";
 import { bankTopics } from "./data/bank/index.js";
 import { conversations } from "./data/conversations.js";
-import { course, resolveStep, roadmap, summaryOf, wordsOfStep } from "./data/course.js";
+import { course, placeOf, roadmap, summaryOf, wordsOfStep } from "./data/course.js";
 import { days } from "./data/curriculum.js";
 import { exampleOf } from "./data/examples.js";
 import { grammar } from "./data/grammar.js";
+import { lessons } from "./data/lessons/index.js";
 import { placement, recommend } from "./data/placement.js";
 import { stories } from "./data/reading.js";
 import { listening } from "./data/listening.js";
@@ -20,7 +21,7 @@ import { sounds } from "./data/sounds.js";
 import { wordPacks } from "./data/wordPacks.js";
 import { levels, PASS_MARK } from "./data/levels.js";
 import { bookMap } from "./data/bookMap.js";
-import { chapterLevelOf, chapterOf, chapterOfLesson, chapters } from "./data/chapters.js";
+import { chapterLevelOf, chapterOfLesson, chapters } from "./data/chapters.js";
 import { chapterTests } from "./data/chapterTests.js";
 import { warmUps } from "./data/chapterWarmUps.js";
 import { referenceById, references } from "./data/references.js";
@@ -79,6 +80,7 @@ for (const [name, { items, summary }] of Object.entries(collections)) {
     if (i < 0) throw new HttpError(404, "পাওয়া যায়নি (not found)");
     res.json({
       ...items[i],
+      ...(name === "grammar" ? { lesson: lessons.get(items[i].slug) ?? null } : {}),
       prev: i > 0 ? summary(items[i - 1]) : null,
       next: i < items.length - 1 ? summary(items[i + 1]) : null,
     });
@@ -154,10 +156,7 @@ const starterBooks = Object.entries(bookMap).map(([id, { units, rows }]) => {
     units,
     rows: rows.map((r) => ({
       units: r.label,
-      lessons: r.lessons.map((l) => {
-        const [kind, slug] = l.split(":");
-        return { ...resolveStep({ kind, slug }), chapter: chapterOf(kind, slug) };
-      }),
+      lessons: r.lessons.map((l) => placeOf(...l.split(":"))),
     })),
   };
 });
@@ -282,6 +281,8 @@ const doneKinds = {
   phrases: new Set(phraseGroups.map((g) => g.id)),
   level: new Set(levels.map((l) => String(l.id))),
   chapter: new Set(chapters.map((c) => String(c.n))),
+  /** The talking and writing page of a chapter. */
+  speak: new Set(chapters.map((c) => String(c.n))),
   exercise: new Set(days.map((d) => `day-${d.day}`)),
 };
 

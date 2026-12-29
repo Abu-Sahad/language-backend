@@ -10,7 +10,7 @@
 import express from "express";
 import { aiEnabled, askAI, BANGLA, wordsOf } from "./chat.js";
 import { chapterOfLesson } from "./data/chapters.js";
-import { course } from "./data/course.js";
+import { course, placeOf } from "./data/course.js";
 import { days, weekOf } from "./data/curriculum.js";
 import { lessonFor } from "./data/dayLessons.js";
 import { TENSES } from "./data/tenseDrills.js";
@@ -66,7 +66,7 @@ function dayLesson(day) {
       formula: [day.grammar?.formula, plus?.formula].filter(Boolean).join(" | "),
       explain: [day.grammar?.explainBn, plus ? `${plus.titleBn}: ${plus.explainBn}` : ""].filter(Boolean),
       examples: [...(day.grammar?.examples ?? []), ...(plus?.examples ?? []).slice(0, 2)].map((e) => [e.en, e.bn]),
-      tip: x ? `সাধারণ ভুল: "${x.mistake.wrong}" ❌ → "${x.mistake.right}" ✅ — ${x.mistake.whyBn}` : "",
+      tip: x ? `সাধারণ ভুল: "${x.mistake.wrong}" → "${x.mistake.right}"। ${x.mistake.whyBn}` : "",
       words: day.words.map((w) => [w.en, w.bn]),
       tenses: tensesBy(day.day),
     };
@@ -512,10 +512,10 @@ export function weeklyPlan(report, focus, userId) {
     : null;
   if (weak) {
     const t = lessonOf.get(weak.sound);
-    items.push({ kind: "sound", id: t.lesson, titleBn: `উচ্চারণ: ${t.label}`, whyBn: `AI যাচাইয়ে ${Math.round((weak.misses / weak.tries) * 100)}% বার এই ধ্বনি ঠিক শোনা যায়নি`, href: `/sounds/${t.lesson}` });
+    items.push({ kind: "sound", id: t.lesson, titleBn: `উচ্চারণ: ${t.label}`, whyBn: `AI যাচাইয়ে ${Math.round((weak.misses / weak.tries) * 100)}% বার এই ধ্বনি ঠিক শোনা যায়নি`, href: placeOf("sounds", t.lesson).href });
   } else {
     const snd = sounds.find((x) => !has("sounds", x.id));
-    if (snd) items.push({ kind: "sound", id: snd.id, titleBn: `উচ্চারণ: ${snd.titleBn}`, whyBn: "বাংলাভাষীদের কঠিন একটা ধ্বনি", href: `/sounds/${snd.id}` });
+    if (snd) items.push({ kind: "sound", id: snd.id, titleBn: `উচ্চারণ: ${snd.titleBn}`, whyBn: "বাংলাভাষীদের কঠিন একটা ধ্বনি", href: placeOf("sounds", snd.id).href });
   }
 
   const pool = rank >= 3 ? [...conversations].reverse() : conversations;
@@ -526,7 +526,7 @@ export function weeklyPlan(report, focus, userId) {
       id: conv.slug,
       titleBn: `শ্যাডোয়িং: ${conv.titleBn}`,
       whyBn: report.scores.fluency <= 3 ? "শুনে একই সুরে বলা সাবলীলতা সবচেয়ে দ্রুত বাড়ায়" : "শোনা আর বলা একসাথে পাকা করা",
-      href: `/conversations/${conv.slug}#shadow`,
+      href: `${placeOf("conversation", conv.slug).href}#shadow`,
     });
   }
   return items;

@@ -16,13 +16,13 @@ const baseChatTopics = [
     level: "A1",
     bot: "Maya",
     roleBn: "নতুন বন্ধু",
-    descBn: "নাম, বাসা, কাজ, পরিবার — নিজের কথা ইংরেজিতে বলা শিখুন।",
+    descBn: "নাম, বাসা, কাজ, পরিবার, নিজের কথা ইংরেজিতে বলা শিখুন।",
     steps: [
       {
         ask: "Hi! I'm Maya. What's your name?",
         bn: "হাই! আমি মায়া। তোমার নাম কী?",
         suggestions: ["My name is Rahim.", "I'm Nadia.", "Hi Maya, my name is Karim."],
-        react: ["Nice to meet you, {name}! 😊"],
+        react: ["Nice to meet you, {name}!"],
       },
       {
         ask: "Where are you from?",
@@ -52,10 +52,10 @@ const baseChatTopics = [
         ask: "Why are you learning English?",
         bn: "তুমি কেন ইংরেজি শিখছ?",
         suggestions: ["I want a better job.", "I want to go abroad.", "English is important for my studies."],
-        react: ["That's a great reason. Keep going — you are doing well!"],
+        react: ["That's a great reason. Keep going, you are doing well!"],
       },
     ],
-    closing: { en: "It was really nice talking to you, {name}! See you again soon. 👋", bn: "তোমার সাথে কথা বলে খুব ভালো লাগল! আবার দেখা হবে।" },
+    closing: { en: "It was really nice talking to you, {name}! See you again soon.", bn: "তোমার সাথে কথা বলে খুব ভালো লাগল! আবার দেখা হবে।" },
   },
   {
     id: "daily-routine",
@@ -110,7 +110,7 @@ const baseChatTopics = [
         tense: "present",
       },
     ],
-    closing: { en: "Great job! You described your whole day in English. 🎉", bn: "দারুণ! পুরো দিনের কথা ইংরেজিতে বললে।" },
+    closing: { en: "Great job! You described your whole day in English.", bn: "দারুণ! পুরো দিনের কথা ইংরেজিতে বললে।" },
   },
   {
     id: "food",
@@ -154,7 +154,7 @@ const baseChatTopics = [
         react: ["Ha ha, I understand."],
       },
     ],
-    closing: { en: "Now I'm hungry! 😄 Thanks for the chat.", bn: "এখন আমারই খিদে পেয়ে গেল! কথার জন্য ধন্যবাদ।" },
+    closing: { en: "Now I'm hungry! Thanks for the chat.", bn: "এখন আমারই খিদে পেয়ে গেল! কথার জন্য ধন্যবাদ।" },
   },
   {
     id: "shop",
@@ -163,7 +163,7 @@ const baseChatTopics = [
     titleBn: "অভিনয়: কাপড়ের দোকান",
     level: "A1",
     bot: "Shopkeeper",
-    roleBn: "দোকানদার — আপনি ক্রেতা",
+    roleBn: "দোকানদার, আর আপনি ক্রেতা",
     descBn: "দোকানে কিছু কেনা, সাইজ-রঙ জিজ্ঞেস করা আর দামাদামি।",
     steps: [
       {
@@ -191,13 +191,13 @@ const baseChatTopics = [
         react: ["Hmm… OK, for you, 1,200 taka. Final price!"],
       },
       {
-        ask: "How would you like to pay — cash or card?",
-        bn: "কীভাবে দেবেন — নগদ না কার্ডে?",
+        ask: "How would you like to pay, cash or card?",
+        bn: "কীভাবে দেবেন: নগদ না কার্ডে?",
         suggestions: ["I'll pay in cash.", "Can I pay by card?", "Can I pay with bKash?"],
         react: ["No problem. Here is your receipt."],
       },
     ],
-    closing: { en: "Thank you for shopping with us! Have a nice day. 🛍️", bn: "আমাদের দোকান থেকে কেনার জন্য ধন্যবাদ! দিনটা ভালো কাটুক।" },
+    closing: { en: "Thank you for shopping with us! Have a nice day.", bn: "আমাদের দোকান থেকে কেনার জন্য ধন্যবাদ! দিনটা ভালো কাটুক।" },
   },
   {
     id: "restaurant",
@@ -206,7 +206,7 @@ const baseChatTopics = [
     titleBn: "অভিনয়: রেস্টুরেন্টে",
     level: "A1",
     bot: "Waiter",
-    roleBn: "ওয়েটার — আপনি কাস্টমার",
+    roleBn: "ওয়েটার, আর আপনি কাস্টমার",
     descBn: "টেবিল চাওয়া, খাবার অর্ডার আর বিল দেওয়া।",
     steps: [
       {
@@ -237,10 +237,10 @@ const baseChatTopics = [
         ask: "Would you like some dessert?",
         bn: "মিষ্টি কিছু নেবেন?",
         suggestions: ["No, thanks. Can I have the bill, please?", "Yes, one firni, please.", "I'm full, thank you."],
-        react: ["Sure. Here is your bill — 850 taka."],
+        react: ["Sure. Here is your bill: 850 taka."],
       },
     ],
-    closing: { en: "Thank you! Please come again. 😊", bn: "ধন্যবাদ! আবার আসবেন।" },
+    closing: { en: "Thank you! Please come again.", bn: "ধন্যবাদ! আবার আসবেন।" },
   },
   {
     id: "doctor",
@@ -249,7 +249,7 @@ const baseChatTopics = [
     titleBn: "অভিনয়: ডাক্তারের কাছে",
     level: "A2",
     bot: "Doctor",
-    roleBn: "ডাক্তার — আপনি রোগী",
+    roleBn: "ডাক্তার, আর আপনি রোগী",
     descBn: "অসুখের কথা বলা, কবে থেকে, আর ওষুধের নিয়ম জানা।",
     steps: [
       {
@@ -284,7 +284,7 @@ const baseChatTopics = [
         react: ["Take it for five days, drink a lot of water and get some rest."],
       },
     ],
-    closing: { en: "Get well soon! Come back if you don't feel better. 🙂", bn: "তাড়াতাড়ি সুস্থ হয়ে উঠুন! ভালো না লাগলে আবার আসবেন।" },
+    closing: { en: "Get well soon! Come back if you don't feel better.", bn: "তাড়াতাড়ি সুস্থ হয়ে উঠুন! ভালো না লাগলে আবার আসবেন।" },
   },
   {
     id: "last-weekend",
@@ -294,7 +294,7 @@ const baseChatTopics = [
     level: "A2",
     bot: "Maya",
     roleBn: "বন্ধু",
-    descBn: "Past simple অনুশীলন — went, ate, saw…",
+    descBn: "Past simple অনুশীলন: went, ate, saw…",
     steps: [
       {
         ask: "Hi! What did you do last Friday?",
@@ -332,7 +332,7 @@ const baseChatTopics = [
         tense: "past",
       },
     ],
-    closing: { en: "Great! You used the past tense very well. 👏", bn: "দারুণ! Past tense খুব ভালো ব্যবহার করলে।" },
+    closing: { en: "Great! You used the past tense very well.", bn: "দারুণ! Past tense খুব ভালো ব্যবহার করলে।" },
   },
   {
     id: "future-plans",
@@ -378,7 +378,7 @@ const baseChatTopics = [
         tense: "future",
       },
     ],
-    closing: { en: "I believe your dreams will come true! 🌟", bn: "আমি বিশ্বাস করি তোমার স্বপ্ন পূরণ হবে!" },
+    closing: { en: "I believe your dreams will come true!", bn: "আমি বিশ্বাস করি তোমার স্বপ্ন পূরণ হবে!" },
   },
   {
     id: "hometown",
@@ -421,7 +421,7 @@ const baseChatTopics = [
         react: ["Thank you so much for your help!"],
       },
     ],
-    closing: { en: "You are a great guide! Thanks a lot. 🌍", bn: "তুমি দারুণ গাইড! অনেক ধন্যবাদ।" },
+    closing: { en: "You are a great guide! Thanks a lot.", bn: "তুমি দারুণ গাইড! অনেক ধন্যবাদ।" },
   },
   {
     id: "job-interview",
@@ -430,7 +430,7 @@ const baseChatTopics = [
     titleBn: "অভিনয়: চাকরির ইন্টারভিউ",
     level: "A2",
     bot: "Interviewer",
-    roleBn: "ইন্টারভিউয়ার — আপনি প্রার্থী",
+    roleBn: "ইন্টারভিউয়ার, আর আপনি প্রার্থী",
     descBn: "ইন্টারভিউর সাধারণ প্রশ্নের উত্তর অনুশীলন।",
     steps: [
       {
@@ -464,7 +464,7 @@ const baseChatTopics = [
         react: ["Good question. We will call you next week."],
       },
     ],
-    closing: { en: "Thank you for coming. Good luck! 🍀", bn: "আসার জন্য ধন্যবাদ। শুভকামনা!" },
+    closing: { en: "Thank you for coming. Good luck!", bn: "আসার জন্য ধন্যবাদ। শুভকামনা!" },
   },
   {
     id: "phone-call",
@@ -473,7 +473,7 @@ const baseChatTopics = [
     titleBn: "অভিনয়: ফোনে কথা",
     level: "A2",
     bot: "Receptionist",
-    roleBn: "অফিসের রিসেপশনিস্ট — আপনি কলার",
+    roleBn: "অফিসের রিসেপশনিস্ট, আর আপনি কলার",
     descBn: "ফোনে কাউকে চাওয়া, মেসেজ রাখা আর অ্যাপয়েন্টমেন্ট নেওয়া।",
     steps: [
       {
@@ -507,7 +507,7 @@ const baseChatTopics = [
         react: ["You're welcome."],
       },
     ],
-    closing: { en: "Thank you for calling. Have a good day! ☎️", bn: "কল করার জন্য ধন্যবাদ। দিনটা ভালো কাটুক!" },
+    closing: { en: "Thank you for calling. Have a good day!", bn: "কল করার জন্য ধন্যবাদ। দিনটা ভালো কাটুক!" },
   },
   {
     id: "hobbies",
@@ -546,12 +546,12 @@ const baseChatTopics = [
       },
       {
         ask: "Which is better, reading books or watching videos? Why?",
-        bn: "কোনটা ভালো — বই পড়া না ভিডিও দেখা? কেন?",
+        bn: "কোনটা ভালো: বই পড়া না ভিডিও দেখা? কেন?",
         suggestions: ["I think reading is better because it helps me think.", "Videos are better because they are easy to understand.", "Both are good."],
         react: ["Interesting opinion!"],
       },
     ],
-    closing: { en: "I enjoyed talking about hobbies with you! 🎉", bn: "তোমার সাথে শখ নিয়ে কথা বলে ভালো লাগল!" },
+    closing: { en: "I enjoyed talking about hobbies with you!", bn: "তোমার সাথে শখ নিয়ে কথা বলে ভালো লাগল!" },
   },
 ];
 
@@ -559,4 +559,4 @@ export const chatTopics = byLevel([...baseChatTopics, ...moreChatTopics]);
 
 /** Pools of friendly reactions when a step has no fitting line. */
 export const acks = ["I see.", "OK!", "Great!", "Nice!", "Got it.", "Interesting!", "Good!"];
-export const praise = ["Great sentence! 👍", "Perfect! ✅", "Well said! 🌟", "Excellent English! 👏", "Very good! 💯"];
+export const praise = ["Great sentence!", "Perfect!", "Well said!", "Excellent English!", "Very good!"];

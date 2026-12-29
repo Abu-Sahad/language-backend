@@ -17,6 +17,7 @@
 // GET /users/:id/today-plan
 
 import express from "express";
+import { placeOf } from "./data/course.js";
 import { dueWords, mistakes, workSince } from "./db.js";
 import { localMidnight, returnChance, studyTime } from "./engagement.js";
 import { requireUser } from "./http.js";
@@ -57,7 +58,7 @@ function candidates(id, work) {
       id: "words",
       icon: "🔁",
       title: `${bn(count)}টা শব্দ রিভিশন`,
-      whyBn: `স্মৃতির মডেল বলছে এগুলো এখন গড়ে ${bn(avg)}% মনে আছে — আজ না দেখলে অনেকগুলো ভুলে যাবেন।`,
+      whyBn: `স্মৃতির মডেল বলছে এগুলো এখন গড়ে ${bn(avg)}% মনে আছে: আজ না দেখলে অনেকগুলো ভুলে যাবেন।`,
       href: "/review",
       minutes: Math.max(2, Math.round(count * 0.25)),
       value: saved,
@@ -79,7 +80,7 @@ function candidates(id, work) {
       title: `${bn(count)}টা নিজের ভুল ঠিক করে বলা`,
       whyBn: due.length
         ? `${bn(due.length)}টা আগের সংশোধন ফিরে দেখার সময় হয়েছে (মডেলের হিসাবে যেগুলো ভুলে যাচ্ছেন সেগুলো আগে)।`
-        : `কথা বলার সময় ${bn(fresh.length)}টা বাক্য সংশোধন হয়েছিল — ঠিকটা নিজে একবার বললে মনে থাকে।`,
+        : `কথা বলার সময় ${bn(fresh.length)}টা বাক্য সংশোধন হয়েছিল: ঠিকটা নিজে একবার বললে মনে থাকে।`,
       href: "/mistakes",
       minutes: count,
       value: Math.min(value, 5),
@@ -114,8 +115,8 @@ function candidates(id, work) {
       title: done ? "শুনে বোঝা: আজকেরটা শেষ" : `শুনে বোঝা: ${f.title}`,
       whyBn: done
         ? `আপনার শোনার লেভেল এখন ${f.ability.level}। চাইলে আরেকটা: "${f.title}" (প্রায় ${bn(f.predicted)}% পারবেন)।`
-        : `আপনার শোনার লেভেল এখন ${f.ability.level}; এটাতে মডেলের হিসাবে প্রায় ${bn(f.predicted)}% পারবেন — শেখার জন্য ঠিক মাপের।`,
-      href: `/listening/${f.id}`,
+        : `আপনার শোনার লেভেল এখন ${f.ability.level}; এটাতে মডেলের হিসাবে প্রায় ${bn(f.predicted)}% পারবেন: শেখার জন্য ঠিক মাপের।`,
+      href: placeOf("listening", f.id).href,
       minutes: 4,
       value: f.ability.answered < 15 ? 2.6 : 1.8,
       done,
@@ -130,8 +131,8 @@ function candidates(id, work) {
       id: "sounds",
       icon: "👄",
       title: `উচ্চারণ: ${s.label}`,
-      whyBn: `উচ্চারণের মডেলে আয়ত্ত ${bn(s.mastery)}%${s.words.length ? ` — ${s.words.slice(0, 3).join(", ")}-এ ভুল হয়েছে` : ""}।`,
-      href: s.lesson ? `/sounds/${s.lesson}` : "/sounds",
+      whyBn: `উচ্চারণের মডেলে আয়ত্ত ${bn(s.mastery)}%${s.words.length ? `, যেমন ${s.words.slice(0, 3).join(", ")}-এ ভুল হয়েছে` : ""}।`,
+      href: s.lesson ? placeOf("sounds", s.lesson).href : "/sounds",
       minutes: 3,
       value: (1 - s.mastery / 100) * 2.5,
       done: work.sounds >= 10,
@@ -148,10 +149,10 @@ function candidates(id, work) {
       icon: "🗣️",
       title: "শিক্ষকের ক্লাসে ১০ মিনিট কথা",
       whyBn: !a.ready
-        ? `ML বিশ্লেষণ শুরু করতে আরও ${bn(a.need)}টা উত্তর লাগবে — মুখে বলাটাই আসল অনুশীলন।`
+        ? `ML বিশ্লেষণ শুরু করতে আরও ${bn(a.need)}টা উত্তর লাগবে: মুখে বলাটাই আসল অনুশীলন।`
         : lever
           ? `${a.next.level}-তে যেতে মডেলের প্রথম লক্ষ্য: ${lever.bn} ${lever.from} → ${lever.to}${lever.unit && lever.unit !== "%" ? ` ${lever.unit}` : lever.unit}।`
-          : `আপনার লেভেল ${a.level.code} — ধরে রাখতে রোজ একটু কথা বলুন।`,
+          : `আপনার লেভেল ${a.level.code}: ধরে রাখতে রোজ একটু কথা বলুন।`,
       href: "/teacher",
       minutes: 10,
       value: 4 + (a.window?.turns < 10 ? 1 : 0),

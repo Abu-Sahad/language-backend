@@ -355,7 +355,7 @@ const baseConversations = [
       ["A", "Fair enough. The thing is, the supplier has raised their prices by twelve percent.", "ঠিক আছে। আসল কথা হলো, সরবরাহকারী দাম বারো শতাংশ বাড়িয়ে দিয়েছে।"],
       ["B", "That's significant. Has anyone looked into alternative suppliers?", "এটা উল্লেখযোগ্য। কেউ কি বিকল্প সরবরাহকারী খুঁজে দেখেছেন?"],
       ["A", "Not yet. To be honest, we've been focused on the delay.", "এখনো না। সত্যি বলতে, আমরা দেরির ব্যাপারটাতেই মনোযোগ দিচ্ছিলাম।"],
-      ["B", "Understandable. Could you take that on and report back next week? Now, going back to the delay, what exactly is holding things up?", "বোঝা যায়। আপনি কি সেটার দায়িত্ব নিয়ে আগামী সপ্তাহে জানাতে পারবেন? এখন দেরির প্রসঙ্গে ফিরি — ঠিক কী কারণে কাজ আটকে আছে?"],
+      ["B", "Understandable. Could you take that on and report back next week? Now, going back to the delay, what exactly is holding things up?", "বোঝা যায়। আপনি কি সেটার দায়িত্ব নিয়ে আগামী সপ্তাহে জানাতে পারবেন? এখন দেরির প্রসঙ্গে ফিরি: ঠিক কী কারণে কাজ আটকে আছে?"],
       ["A", "Mainly the customs clearance. Some of the equipment has been stuck at the port for ten days.", "মূলত কাস্টমস ছাড়পত্র। কিছু যন্ত্রপাতি দশ দিন ধরে বন্দরে আটকে আছে।"],
       ["B", "Okay. Let's agree on two actions, then: I'll call the clearing agent today, and you'll update the client by Wednesday. Does that work for everyone?", "ঠিক আছে। তাহলে দুটো পদক্ষেপে একমত হই: আমি আজ ক্লিয়ারিং এজেন্টকে ফোন করব, আর আপনি বুধবারের মধ্যে ক্লায়েন্টকে জানাবেন। সবার জন্য কি এটা চলবে?"],
     ],
@@ -411,7 +411,7 @@ const baseConversations = [
     roles: { A: "Interviewer", B: "You" },
     lines: [
       ["A", "Tell me about a time when something went wrong at work. How did you handle it?", "এমন একটা সময়ের কথা বলুন যখন কাজে কিছু ভুল হয়েছিল। আপনি কীভাবে সামলেছিলেন?"],
-      ["B", "Last year I sent a price list to a customer with an old discount still on it, which would have cost us quite a lot.", "গত বছর আমি এক গ্রাহককে একটা দামের তালিকা পাঠিয়েছিলাম যাতে পুরনো ছাড় রয়ে গিয়েছিল — এতে আমাদের বেশ ক্ষতি হতে পারত।"],
+      ["B", "Last year I sent a price list to a customer with an old discount still on it, which would have cost us quite a lot.", "গত বছর আমি এক গ্রাহককে একটা দামের তালিকা পাঠিয়েছিলাম যাতে পুরনো ছাড় রয়ে গিয়েছিল: এতে আমাদের বেশ ক্ষতি হতে পারত।"],
       ["A", "What did you do when you noticed?", "টের পাওয়ার পর কী করলেন?"],
       ["B", "I told my manager straight away rather than trying to hide it, and then I called the customer myself to explain.", "লুকানোর চেষ্টা না করে সঙ্গে সঙ্গে ম্যানেজারকে জানালাম, তারপর নিজে গ্রাহককে ফোন করে ব্যাখ্যা করলাম।"],
       ["A", "How did the customer react?", "গ্রাহক কী প্রতিক্রিয়া দেখালেন?"],
@@ -437,7 +437,7 @@ const baseConversations = [
       ["A", "Hmm. I hadn't thought of it like that. Do you think she was upset?", "হুম। এভাবে ভাবিনি। তোমার কি মনে হয় ও কষ্ট পেয়েছে?"],
       ["B", "She didn't say so, but she was quieter than usual afterwards. Perhaps next time you could jot your points down and raise them once she's finished?", "বলেনি, তবে পরে স্বাভাবিকের চেয়ে চুপচাপ ছিল। হয়তো পরের বার তোমার কথাগুলো লিখে রেখে ওর শেষ হলে তুলতে পারো?"],
       ["A", "That's fair. I might have a quick word with her too, just to clear the air.", "ঠিক বলেছ। ব্যাপারটা হালকা করতে ওর সাথে আমিও একটু কথা বলে নিতে পারি।"],
-      ["B", "I think she'd appreciate that. And thanks for taking it so well — I wasn't sure how you'd react.", "মনে হয় ও খুশি হবে। আর এত ভালোভাবে নেওয়ার জন্য ধন্যবাদ — তুমি কী প্রতিক্রিয়া দেখাবে, নিশ্চিত ছিলাম না।"],
+      ["B", "I think she'd appreciate that. And thanks for taking it so well. I wasn't sure how you'd react.", "মনে হয় ও খুশি হবে। আর এত ভালোভাবে নেওয়ার জন্য ধন্যবাদ। তুমি কী প্রতিক্রিয়া দেখাবে, নিশ্চিত ছিলাম না।"],
     ],
   },
 ];

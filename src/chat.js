@@ -27,7 +27,7 @@ const FREE_TOPIC = {
   level: "A1–B1",
   bot: "Maya",
   roleBn: "AI ইংরেজি শিক্ষক",
-  descBn: "যা ইচ্ছা জিজ্ঞেস করুন বা গল্প করুন — AI উত্তর দেবে আর ভুল ঠিক করে দেবে।",
+  descBn: "যা ইচ্ছা জিজ্ঞেস করুন বা গল্প করুন: AI উত্তর দেবে আর ভুল ঠিক করে দেবে।",
   aiOnly: true,
   steps: [
     {
@@ -131,10 +131,10 @@ function tenseTip(step, text) {
   const ws = words(text);
   if (ws.length < 3 || !step.tense) return null;
   if (step.tense === "past" && !ws.some((w) => pastForms.has(w) || (/ed$/.test(w) && w.length > 3))) {
-    return `এটা অতীতের প্রশ্ন — past tense-এ উত্তর দিন। যেমন: "${step.suggestions[0]}"`;
+    return `এটা অতীতের প্রশ্ন: past tense-এ উত্তর দিন। যেমন: "${step.suggestions[0]}"`;
   }
   if (step.tense === "future" && !/\b(will|'ll|going to|gonna|want|plan|hope|would like)\b/i.test(text)) {
-    return `এটা ভবিষ্যতের প্রশ্ন — will / going to ব্যবহার করুন। যেমন: "${step.suggestions[0]}"`;
+    return `এটা ভবিষ্যতের প্রশ্ন: will / going to ব্যবহার করুন। যেমন: "${step.suggestions[0]}"`;
   }
   return null;
 }
@@ -209,7 +209,7 @@ function guidedReply(topic, text, state) {
     }
     return {
       bot: {
-        text: "We finished this topic! 🎉 Type \"again\" to practise it once more, or choose another topic.",
+        text: "We finished this topic! Type \"again\" to practise it once more, or choose another topic.",
         bn: "এই বিষয় শেষ! আবার করতে \"again\" লিখুন, অথবা অন্য বিষয় বেছে নিন।",
         suggestions: ["again"],
         feedback: [],
@@ -226,13 +226,13 @@ function guidedReply(topic, text, state) {
     const { phrases, words: found } = translateBangla(text);
     const lines = [...found, ...phrases];
     if (!lines.length) {
-      return stay("Please try in English — even a few words are fine! 🙂 Tap a sample answer below if you need help.", {
-        tips: ["ইংরেজিতে লেখার চেষ্টা করুন — ভুল হলে সমস্যা নেই, আমি ঠিক করে দেব। নিচের নমুনা উত্তরে চাপ দিলেও হবে।"],
+      return stay("Please try in English. Even a few words are fine! Tap a sample answer below if you need help.", {
+        tips: ["ইংরেজিতে লেখার চেষ্টা করুন, ভুল হলে সমস্যা নেই, আমি ঠিক করে দেব। নিচের নমুনা উত্তরে চাপ দিলেও হবে।"],
       });
     }
     return stay("Here's how you can say it in English. Now try writing it yourself!", {
       lookup: lines,
-      tips: ["নিচের ইংরেজি বাক্যগুলো দেখে নিজে টাইপ করুন — কপি না করে লিখলে মনে থাকবে।"],
+      tips: ["নিচের ইংরেজি বাক্যগুলো দেখে নিজে টাইপ করুন, কপি না করে লিখলে মনে থাকবে।"],
     });
   }
 
@@ -249,7 +249,7 @@ function guidedReply(topic, text, state) {
 
   // 3. Commands and small talk.
   if (/^(help|\?|what can you do\??)$/.test(lower)) {
-    return stay("I ask you questions — you answer in English. I'll check your grammar. You can also type: \"what does … mean?\", \"skip\", \"repeat\", or write in Bangla to get the English.", {
+    return stay("I ask you questions and you answer in English. I'll check your grammar. You can also type: \"what does … mean?\", \"skip\", \"repeat\", or write in Bangla to get the English.", {
       tips: ["আমি প্রশ্ন করব, আপনি ইংরেজিতে উত্তর দেবেন। শব্দের মানে জানতে লিখুন: what does happy mean? প্রশ্ন বাদ দিতে: skip, আবার শুনতে: repeat, আর বাংলায় লিখলে ইংরেজি বাক্য দেখিয়ে দেব।"],
     });
   }
@@ -265,8 +265,8 @@ function guidedReply(topic, text, state) {
   if (/^(skip|next|pass)$/.test(lower)) {
     return advance(topic, step, facts, state, "OK, let's skip that one.", text, { skipped: true });
   }
-  if (/^(hi|hello|hey|hii+|salam|assalamu ?alaikum)[!. ]*$/.test(lower)) return stay("Hello! 😊");
-  if (/^(thanks|thank you|thank you so much|ok|okay|ok thanks)[!. ]*$/.test(lower)) return stay("You're welcome! 😊");
+  if (/^(hi|hello|hey|hii+|salam|assalamu ?alaikum)[!. ]*$/.test(lower)) return stay("Hello!");
+  if (/^(thanks|thank you|thank you so much|ok|okay|ok thanks)[!. ]*$/.test(lower)) return stay("You're welcome!");
   if (/^(how are you|how are you\?|and you\??|what('s| is) your name\??)$/.test(lower)) {
     return stay(/name/.test(lower) ? `My name is ${topic.bot}.` : "I'm great, thanks for asking!");
   }

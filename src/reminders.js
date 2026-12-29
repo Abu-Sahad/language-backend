@@ -59,13 +59,13 @@ function messageFor(user) {
   }
   if (back?.risk === "high" && back.gap >= 2) {
     return {
-      title: `💙 ${user.name}, আপনার জন্য ৫ মিনিটের প্ল্যান`,
-      body: `${bn(back.gap)} দিন হলো। আজ শুধু ছোট্ট একটা কাজ — আজকের ML প্ল্যানের প্রথমটা। এক দিনও শূন্য না রাখাটাই আসল।`,
+      title: `${user.name}, আপনার জন্য ৫ মিনিটের প্ল্যান`,
+      body: `${bn(back.gap)} দিন হলো। আজ শুধু ছোট্ট একটা কাজ: আজকের ML প্ল্যানের প্রথমটা। এক দিনও শূন্য না রাখাটাই আসল।`,
       url: "/session",
       tag: "daily-reminder",
     };
   }
-  const title = s.streak > 1 ? `🔥 ${bn(s.streak)} দিনের streak ভাঙবেন না!` : "📚 আজকের ইংরেজি বাকি আছে";
+  const title = s.streak > 1 ? `${bn(s.streak)} দিনের streak ভাঙবেন না!` : "আজকের ইংরেজি বাকি আছে";
   const bits = [];
   if (s.wordsDue) bits.push(`${bn(s.wordsDue)}টা শব্দ রিভিশন`);
   if (s.mistakesOpen) bits.push(`${bn(s.mistakesOpen)}টা ভুল ঠিক করা`);
@@ -153,7 +153,7 @@ remindersRouter.post("/users/:id/push/test", async (req, res) => {
   const sub = pushSubsFor(id).find((x) => x.endpoint === endpoint);
   if (!sub) throw new HttpError(404, "এই ব্রাউজারে রিমাইন্ডার চালু নেই");
   vapid();
-  const ok = await send(sub, { title: "✅ রিমাইন্ডার চালু আছে", body: `${getUser(id).name}, প্রতিদিন ঠিক সময়ে এভাবেই মনে করিয়ে দেব।`, url: "/session", tag: "test" });
+  const ok = await send(sub, { title: "রিমাইন্ডার চালু আছে", body: `${getUser(id).name}, প্রতিদিন ঠিক সময়ে এভাবেই মনে করিয়ে দেব।`, url: "/session", tag: "test" });
   if (!ok) throw new HttpError(502, "নোটিফিকেশন পাঠানো গেল না। ব্রাউজারের অনুমতি দেখুন।");
   res.json({ ok });
 });

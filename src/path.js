@@ -3,14 +3,15 @@
 // (users.start_chapter); the rest is worked out from what is finished, on
 // every profile read, and sent as `path`.
 //
-// A day is about 30 minutes of new lessons, mixed: a rule, some words, then
-// something to hear, read or say. The chapter's test comes when its lessons
-// are done, the level-up test after the level's last chapter.
+// A day is about 30 minutes of new lessons: the next pages of the chapter, in
+// their order, which already mixes rules, words and things to hear and say
+// (course.js). The chapter's test comes when its lessons are done, the level-up
+// test after the level's last chapter.
 //   PUT /api/users/:id/chapter   { n }   start (or go on) from this chapter
 
 import express from "express";
 import { chapterOfLesson, firstChapterOf, lastChapterOf } from "./data/chapters.js";
-import { course } from "./data/course.js";
+import { course, MINUTES } from "./data/course.js";
 import { days } from "./data/curriculum.js";
 import { levels } from "./data/levels.js";
 import { recommend } from "./data/placement.js";
@@ -26,32 +27,15 @@ const bn = (n) => n.toLocaleString("bn-BD");
 /** Minutes of new lessons a day; a little more is fine when a lesson doesn't fit exactly. */
 const DAY = 30;
 const EXTRA = 5;
-/** What each piece takes. A full lesson: 10 for its words, 20 for the rest. */
-const MINUTES = { basics: 10, grammar: 10, plan: 30, words: 10, phrases: 5, sounds: 5, reading: 6, listening: 5, conversation: 6, chapter: 5, level: 10 };
-/** A day takes from these in turn: rules, words, input. */
-const LANE = { basics: 0, grammar: 0, plan: 0, words: 1, phrases: 1, sounds: 2, reading: 2, listening: 2, conversation: 2 };
 /** New words stick when there are few of them: one word pack and at most two word lessons a day. */
 const isVocabulary = (u) => u.kind === "words" || u.kind === "basics";
 
-const unit = (kind, slug, chapter, label, labelBn, href, more = {}) => ({ id: `${kind}:${slug}`, kind, slug: String(slug), chapter, label, labelBn, href, minutes: MINUTES[kind], ...more });
+const unit = (kind, slug, chapter, label, labelBn, href, minutes, more = {}) => ({ id: `${kind}:${slug}`, kind, slug: String(slug), chapter, label, labelBn, href, minutes, ...more });
 
-/** Chapter number → everything in it that the site can tick off, a range of full lessons one by one. */
-const units = new Map(
-  course.map((c) => [
-    c.n,
-    c.steps
-      .filter((s) => s.kind in LANE)
-      .flatMap((s) => {
-        if (s.kind !== "plan") return [unit(s.kind, s.slug, c.n, s.label, s.labelBn ?? null, s.href)];
-        const [from, to] = s.days;
-        return days
-          .filter((d) => d.day >= from && d.day <= to)
-          .map((d) => unit("plan", d.day, c.n, `Lesson ${d.day}: ${d.title}`, d.titleBn, `/lesson/${d.day}`, { lesson: d.day }));
-      }),
-  ])
-);
-const chapterTest = (c) => unit("chapter", c.n, c.n, `Chapter ${c.n} test`, `অধ্যায় ${bn(c.n)}-এর টেস্ট`, `/chapter/${c.n}#test`);
-const levelTest = (c) => unit("level", c.level, c.n, `${levels[c.level].code} level-up test`, `${levels[c.level].code} লেভেল-আপ টেস্ট`, `/levels/${c.level}`);
+/** Chapter number → its lessons, in the order of its pages. */
+const units = new Map(course.map((c) => [c.n, c.steps.map((s) => unit(s.kind, s.slug, c.n, s.label, s.labelBn, s.href, s.minutes, s.kind === "plan" ? { lesson: Number(s.slug) } : {}))]));
+const chapterTest = (c) => unit("chapter", c.n, c.n, `Chapter ${c.n} test`, `অধ্যায় ${bn(c.n)}-এর টেস্ট`, `/chapter/${c.n}/test`, 5);
+const levelTest = (c) => unit("level", c.level, c.n, `${levels[c.level].code} level-up test`, `${levels[c.level].code} লেভেল-আপ টেস্ট`, `/levels/${c.level}`, 10);
 const closesLevel = (c) => c.n === lastChapterOf(c.level);
 
 /** Everything a learner has finished, as "kind:slug". */
@@ -97,12 +81,10 @@ function positionOf(start, done) {
 function todaysUnits(start, done, today) {
   const before = (id) => done.has(id) && !today.has(id);
   const plan = [];
-  const turns = [0, 0, 0];
   let minutes = 0;
   const take = (u) => {
     plan.push(u);
     minutes += u.minutes;
-    if (u.kind in LANE) turns[LANE[u.kind]]++;
   };
   const vocabulary = () => plan.filter(isVocabulary);
   const fits = (u) =>
@@ -117,8 +99,7 @@ function todaysUnits(start, done, today) {
       const passed = done.has(test.id);
       const open = units.get(c.n).filter((u) => !before(u.id) && !(passed && !done.has(u.id)));
       for (;;) {
-        // The kind that had the fewest turns today; within it, the chapter's own order.
-        const next = open.filter(fits).sort((x, y) => turns[LANE[x.kind]] - turns[LANE[y.kind]])[0];
+        const next = open.find(fits);
         if (!next) break;
         open.splice(open.indexOf(next), 1);
         take(next);
@@ -149,7 +130,7 @@ function todaysUnits(start, done, today) {
   return [...others, ...plan].map((u) => ({ ...u, done: done.has(u.id) }));
 }
 
-const classIdOf = (u) => (u.kind === "plan" ? `day-${u.lesson}` : u.kind === "grammar" ? `g-${u.slug}` : null);
+const classIdOf = (u) => (u.kind === "plan" ? `day-${u.slug}` : u.kind === "grammar" ? `g-${u.slug}` : null);
 
 /** The AI teacher's class for today: a topic of today's lessons, or on a day without one the latest topic not yet practised aloud. */
 function todaysClass(list, chapter, start, done, today) {
@@ -172,7 +153,7 @@ function todaysCall(list, chapter, done, today) {
   const lesson = list.find((u) => u.kind === "plan");
   if (lesson) return { href: `/partner?day=${lesson.lesson}`, labelBn: lesson.labelBn, optional: false };
   const ending = list.some((u) => u.id === `chapter:${chapter.n}`);
-  const role = ending ? chapter.steps.find((s) => s.kind === "scenario" && (!done.has(`scenario:${s.slug}`) || today.has(`scenario:${s.slug}`))) : null;
+  const role = ending ? chapter.live.find((s) => s.kind === "scenario" && (!done.has(`scenario:${s.slug}`) || today.has(`scenario:${s.slug}`))) : null;
   if (role) return { href: role.href, labelBn: role.labelBn, optional: false };
   // Letters, numbers, first words: a phone call can wait.
   const early = chapter.level === 0 && !units.get(chapter.n).some(classIdOf);

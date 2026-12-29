@@ -501,7 +501,7 @@ export function getUser(id) {
     };
   }
 
-  const done = { wordday: [], grammar: [], reading: [], conversation: [], basics: [], sounds: [], words: [], phrases: [], level: [], exercise: [], talk: [], class: [], scenario: [], chapter: [], listening: [] };
+  const done = { wordday: [], grammar: [], reading: [], conversation: [], basics: [], sounds: [], words: [], phrases: [], level: [], exercise: [], talk: [], class: [], scenario: [], chapter: [], speak: [], listening: [] };
   for (const d of db.prepare("SELECT kind, slug FROM library_done WHERE user_id = ?").all(id)) done[d.kind]?.push(d.slug);
   done.listening = db.prepare("SELECT DISTINCT item FROM listening_answers WHERE user_id = ?").all(id).map((r) => r.item);
 

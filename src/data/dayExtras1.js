@@ -27,7 +27,7 @@ export default {
     q: [
       ["He ___ not at home.", ["am", "is", "are"], 1, "he + is + not।"],
       ["___ you busy now?", ["Is", "Am", "Are"], 2, "you-এর প্রশ্নে Are আগে বসে।"],
-      ["\"Is she your sister?\" — \"Yes, she ___.\"", ["is", "are", "does"], 0, "ছোট উত্তর: Yes, she is।"],
+      ["\"Is she your sister?\" \"Yes, she ___.\"", ["is", "are", "does"], 0, "ছোট উত্তর: Yes, she is।"],
       ["কোনটা ঠিক?", ["I not am tired.", "I am not tired.", "I am tired not."], 1, "not বসে am-এর পরে।"],
     ],
     tr: ["আপনি কি ব্যস্ত?", ["Are you busy?"]],
@@ -42,7 +42,7 @@ export default {
       ["She ___ two sons.", ["have", "has", "is"], 1, "she-এর সাথে has।"],
       ["They ___ a big house.", ["has", "have", "are"], 1, "they-এর সাথে have।"],
       ["My brother ___ a motorbike.", ["have", "has", "having"], 1, "একজন মানুষ (he) → has।"],
-      ["\"আমার দুই বোন আছে\" — কোনটা?", ["I have two sisters.", "I has two sisters.", "My two sisters have."], 0, "I + have।"],
+      ["\"আমার দুই বোন আছে\": কোনটা?", ["I have two sisters.", "I has two sisters.", "My two sisters have."], 0, "I + have।"],
     ],
     tr: ["তার একটা গাড়ি আছে।", ["He has a car.", "She has a car."]],
     more: { sound: "w-v", pack: "daily-actions", chat: "about-you" },

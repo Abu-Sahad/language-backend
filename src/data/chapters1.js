@@ -8,7 +8,7 @@ export const chaptersPart1 = [
     sceneBn: "ফোনে একজন বললেন, \"Could you spell your name, please?\" আপনি জানেন নামটা কী, কিন্তু অক্ষরগুলো মুখে আসছে না। এই অধ্যায়ের পরে আসবে।",
     goalBn: "A–Z চেনা, নিজের নাম বানান করে বলা, আর অক্ষর দেখে শব্দ পড়তে শুরু করা।",
     canDo: ["২৬টা অক্ষরের নাম বলতে পারি।", "নিজের নাম বানান করে বলতে পারি।", "f-p, v-b আলাদা করে উচ্চারণ করতে পারি।"],
-    steps: "sounds:mouth-warm-up basics:alphabet basics:phonics-rules sounds:f-p sounds:v-b sounds:puff-ptk",
+    steps: "basics:alphabet sounds:mouth-warm-up basics:phonics-rules sounds:f-p sounds:v-b sounds:puff-ptk",
     frames: [
       f("My name starts with {0}.", "আমার নাম {0} দিয়ে শুরু।", "S=S|R=R|M=M|N=N"),
       f("How do you spell \"{0}\"?", "\"{0}\" বানান কী?", "phone=phone|rice=rice|Friday=Friday|pen=pen"),

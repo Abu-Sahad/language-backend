@@ -7,6 +7,7 @@
 import { chatTopics } from "./chatTopics.js";
 import { conversations } from "./conversations.js";
 import { LEVEL_RANK } from "./levelOrder.js";
+import * as basics from "./basics.js";
 import { checkBank } from "./bank/index.js";
 import { bookMap } from "./bookMap.js";
 import { chapterOf, chapters } from "./chapters.js";
@@ -85,6 +86,10 @@ export function checkContent() {
     }
     const stray = [...packExamples.get(p.id).keys()].find((en) => !p.words.some((w) => w.en === en));
     if (stray) throw new Error(`word pack ${p.id}: an example for "${stray}", which is not in the pack`);
+  }
+  for (const g of basics.groups) {
+    if (!filled(g.introBn) || !filled(g.taskBn)) throw new Error(`basics ${g.id}: needs an intro and a task`);
+    for (const w of g.words) if (w.length !== 3 || !w.every(filled)) throw new Error(`basics ${g.id}: "${w[0]}" needs a meaning and a sentence`);
   }
   for (const v of verbs) if (!hasWord(v.example, v.present) || !hasWord(v.pastExample, v.past)) throw new Error(`verb "${v.present}": both forms need a sentence with them`);
   for (const id of packExamples.keys()) if (!ids.words.has(id)) throw new Error(`examples for an unknown word pack "${id}"`);

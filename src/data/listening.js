@@ -32,7 +32,7 @@ const baseListening = [
       ["A", "Oh, my daughter is six too! They can play together.", "ও, আমার মেয়েরও ছয়! ওরা একসাথে খেলতে পারবে।"],
     ],
     questions: [
-      { q: "What is this conversation about?", options: ["Two neighbours meet for the first time", "A man buys a flat", "Two friends go to school"], answer: 0, whyBn: "করিম নতুন এসেছে, নাদিয়া তাকে স্বাগত জানাচ্ছে — প্রথম পরিচয়।" },
+      { q: "What is this conversation about?", options: ["Two neighbours meet for the first time", "A man buys a flat", "Two friends go to school"], answer: 0, whyBn: "করিম নতুন এসেছে, নাদিয়া তাকে স্বাগত জানাচ্ছে: প্রথম পরিচয়।" },
       { q: "Which flat does Karim live in?", options: ["Flat two", "Flat four", "Flat six"], answer: 1, whyBn: "করিম বলে “I live in flat number four.” দুই নম্বরে থাকে নাদিয়া।" },
       { q: "Who does Karim live with?", options: ["Alone", "His parents", "His wife and son"], answer: 2, whyBn: "“I live with my wife and my son.”" },
     ],
@@ -54,8 +54,8 @@ const baseListening = [
       ["B", "Here you are. Thank you!", "এই নিন। ধন্যবাদ!"],
     ],
     questions: [
-      { q: "Where are they?", options: ["At a bank", "At a café", "At a school"], answer: 1, whyBn: "চা আর স্যান্ডউইচ অর্ডার হচ্ছে, ওয়েটার আছে — ক্যাফে।" },
-      { q: "How does Rina want her tea?", options: ["With milk and sugar", "With milk, no sugar", "Black, with sugar"], answer: 1, whyBn: "“With milk, no sugar.” — দুধ দিয়ে, চিনি ছাড়া।" },
+      { q: "Where are they?", options: ["At a bank", "At a café", "At a school"], answer: 1, whyBn: "চা আর স্যান্ডউইচ অর্ডার হচ্ছে, ওয়েটার আছে: ক্যাফে।" },
+      { q: "How does Rina want her tea?", options: ["With milk and sugar", "With milk, no sugar", "Black, with sugar"], answer: 1, whyBn: "“With milk, no sugar.” দুধ দিয়ে, চিনি ছাড়া।" },
       { q: "How much does she pay?", options: ["240 taka", "200 taka", "140 taka"], answer: 0, whyBn: "“two hundred and forty” = ২৪০।" },
     ],
   },
@@ -76,7 +76,7 @@ const baseListening = [
       ["A", "After dinner, I watch the news and go to bed at eleven.", "রাতের খাবারের পর খবর দেখি আর এগারোটায় ঘুমাই।"],
     ],
     questions: [
-      { q: "What is Tanvir talking about?", options: ["His holiday", "His daily routine", "His new job"], answer: 1, whyBn: "উঠা, নাস্তা, কাজে যাওয়া, ঘুম — প্রতিদিনের রুটিন।" },
+      { q: "What is Tanvir talking about?", options: ["His holiday", "His daily routine", "His new job"], answer: 1, whyBn: "উঠা, নাস্তা, কাজে যাওয়া, ঘুম: প্রতিদিনের রুটিন।" },
       { q: "How does he go to work?", options: ["By bus", "On foot", "By train"], answer: 0, whyBn: "“I go to work by bus.”" },
       { q: "What time does he go to bed?", options: ["At seven", "At six", "At eleven"], answer: 2, whyBn: "“go to bed at eleven.” সাতটা হলো বাসায় ফেরার সময়।" },
     ],
@@ -103,7 +103,7 @@ const baseListening = [
     questions: [
       { q: "Why is Hasan calling?", options: ["To book an appointment", "To buy medicine", "To ask about a job"], answer: 0, whyBn: "ডাক্তার দেখানোর সময় (appointment) নিতে ফোন করেছে।" },
       { q: "Why can't he go tomorrow morning?", options: ["The doctor is away", "He is at work", "He is too ill"], answer: 1, whyBn: "“I'm at work in the morning.”" },
-      { q: "When is his appointment?", options: ["Today at six", "Tomorrow at six thirty in the evening", "Tomorrow at ten"], answer: 1, whyBn: "“six thirty tomorrow evening” — কাল সন্ধ্যা সাড়ে ছয়টা।" },
+      { q: "When is his appointment?", options: ["Today at six", "Tomorrow at six thirty in the evening", "Tomorrow at ten"], answer: 1, whyBn: "“six thirty tomorrow evening”: কাল সন্ধ্যা সাড়ে ছয়টা।" },
     ],
   },
   {
@@ -173,9 +173,9 @@ const baseListening = [
       ["A", "That's a good idea. If they say yes, I think I'll accept.", "ভালো বুদ্ধি। রাজি হলে মনে হয় নিয়ে নেব।"],
     ],
     questions: [
-      { q: "What is Arif's main problem?", options: ["The new job pays less", "The new office is far from home", "He doesn't like his boss"], answer: 1, whyBn: "বেতন বেশি, কিন্তু অফিস উত্তরায় — মিরপুর থেকে দূরে, জ্যামে দুই ঘণ্টা।" },
+      { q: "What is Arif's main problem?", options: ["The new job pays less", "The new office is far from home", "He doesn't like his boss"], answer: 1, whyBn: "বেতন বেশি, কিন্তু অফিস উত্তরায়: মিরপুর থেকে দূরে, জ্যামে দুই ঘণ্টা।" },
       { q: "How much more would he earn?", options: ["About ten percent", "About twenty percent", "Double"], answer: 1, whyBn: "“about twenty percent more.”" },
-      { q: "What will he probably do?", options: ["Refuse the offer at once", "Accept if he can work from home some days", "Move to Uttara"], answer: 1, whyBn: "“If they say yes, I think I'll accept.” — বাসা থেকে কাজের সুযোগ পেলে নেবে।" },
+      { q: "What will he probably do?", options: ["Refuse the offer at once", "Accept if he can work from home some days", "Move to Uttara"], answer: 1, whyBn: "“If they say yes, I think I'll accept.” বাসা থেকে কাজের সুযোগ পেলে নেবে।" },
     ],
   },
   {
@@ -196,7 +196,7 @@ const baseListening = [
       ["A", "And parents should follow the same rule themselves.", "আর মা-বাবাকেও নিজেরা একই নিয়ম মানতে হবে।"],
     ],
     questions: [
-      { q: "What is the programme mainly about?", options: ["Children's use of phones", "Cheap mobile phones", "Children's school results"], answer: 0, whyBn: "“children and mobile phones” — শিশুদের মোবাইল ব্যবহার।" },
+      { q: "What is the programme mainly about?", options: ["Children's use of phones", "Cheap mobile phones", "Children's school results"], answer: 0, whyBn: "“children and mobile phones”: শিশুদের মোবাইল ব্যবহার।" },
       { q: "What problem do doctors mention?", options: ["Bad marks at school", "Sleep and eye problems", "Too much money spent"], answer: 1, whyBn: "“affect their sleep and their eyes.”" },
       { q: "What do the experts suggest?", options: ["Taking phones away completely", "No phones at meals or before bed", "Buying children their own phones"], answer: 1, whyBn: "পুরো কেড়ে নিলে ঝগড়া হয়; তাই খাওয়ার সময় আর ঘুমের আগের এক ঘণ্টা ফোন নয়।" },
     ],
@@ -218,7 +218,7 @@ const baseListening = [
       ["A", "We are sorry for the delay.", "দেরির জন্য আমরা দুঃখিত।"],
     ],
     questions: [
-      { q: "What is the announcement about?", options: ["A cancelled train", "A delayed train", "A new train service"], answer: 1, whyBn: "“has been delayed” — ট্রেন বাতিল নয়, দেরিতে ছাড়বে।" },
+      { q: "What is the announcement about?", options: ["A cancelled train", "A delayed train", "A new train service"], answer: 1, whyBn: "“has been delayed”: ট্রেন বাতিল নয়, দেরিতে ছাড়বে।" },
       { q: "What time will the train leave now?", options: ["3:15", "4:15", "4:45"], answer: 2, whyBn: "“four forty-five” = ৪:৪৫। ৩:১৫ ছিল আগের সময়।" },
       { q: "Where should passengers go?", options: ["Platform two", "Platform five", "The ticket office"], answer: 1, whyBn: "“platform five, not platform two.”" },
     ],
@@ -245,7 +245,7 @@ const baseListening = [
     questions: [
       { q: "What does Farhana's company do?", options: ["It sells farming equipment", "It links farmers with restaurants", "It runs restaurants"], answer: 1, whyBn: "কৃষকদের সরাসরি রেস্তোরাঁর সাথে যুক্ত করে (connects … directly)।" },
       { q: "Why won't restaurants simply skip the app, according to Farhana?", options: ["The app is cheaper", "The app handles delivery and quality checks", "The farmers refuse to talk to them"], answer: 1, whyBn: "“We handle delivery and quality checks, which neither side wants to deal with.”" },
-      { q: "What would the investment mainly pay for?", options: ["More staff", "Advertising", "Refrigerated vans"], answer: 2, whyBn: "“Mainly buy two refrigerated vans” — গরমে সবজি নষ্ট হওয়া ঠেকাতে।" },
+      { q: "What would the investment mainly pay for?", options: ["More staff", "Advertising", "Refrigerated vans"], answer: 2, whyBn: "“Mainly buy two refrigerated vans”: গরমে সবজি নষ্ট হওয়া ঠেকাতে।" },
     ],
   },
   {
@@ -288,7 +288,7 @@ const baseListening = [
     questions: [
       { q: "Why is Mr Haque calling?", options: ["To order a washing machine", "His order is very late", "The machine is broken"], answer: 1, whyBn: "সাত দিনে আসার কথা, তিন সপ্তাহেও আসেনি।" },
       { q: "What went wrong, according to the agent?", options: ["The address was wrong", "The item was out of stock and he wasn't told", "The payment failed"], answer: 1, whyBn: "“the item was out of stock and nobody informed you.”" },
-      { q: "What does Mr Haque choose?", options: ["A full refund today", "A better model by Thursday", "To cancel and order elsewhere"], answer: 1, whyBn: "“The better model, then.” — শর্ত: বৃহস্পতিবারের মধ্যে না এলে টাকা ফেরত।" },
+      { q: "What does Mr Haque choose?", options: ["A full refund today", "A better model by Thursday", "To cancel and order elsewhere"], answer: 1, whyBn: "“The better model, then.” শর্ত: বৃহস্পতিবারের মধ্যে না এলে টাকা ফেরত।" },
     ],
   },
 
@@ -305,13 +305,13 @@ const baseListening = [
       ["A", "Most students assume that rereading their notes is the best way to prepare for an exam. The research suggests otherwise.", "বেশির ভাগ ছাত্র ধরে নেয়, পরীক্ষার প্রস্তুতির সবচেয়ে ভালো উপায় নোট বারবার পড়া। গবেষণা অন্য কথা বলে।"],
       ["A", "Rereading feels productive precisely because the material becomes familiar, but familiarity is not the same as being able to recall it.", "বারবার পড়া কাজের মনে হয় ঠিক এ কারণেই যে বিষয়টা চেনা লাগে, কিন্তু চেনা লাগা আর মনে করতে পারা এক জিনিস নয়।"],
       ["A", "What consistently outperforms it is retrieval practice: closing the book and forcing yourself to bring the information back.", "যা বারবার এর চেয়ে ভালো ফল দেয় তা হলো ‘রিট্রিভাল প্র্যাকটিস’: বই বন্ধ করে জোর করে তথ্যটা মনে ফিরিয়ে আনা।"],
-      ["A", "It is effortful, and students often rate it as less useful, even when their test scores show the opposite.", "এটা পরিশ্রমের, আর ছাত্ররা প্রায়ই একে কম কাজের মনে করে — এমনকি যখন তাদের পরীক্ষার নম্বর উল্টোটা দেখায়।"],
-      ["A", "Combine that with spacing — returning to the material after increasing gaps — and the effect is considerably stronger.", "এর সাথে ‘স্পেসিং’ যোগ করুন — ক্রমে বাড়তে থাকা বিরতিতে বিষয়টায় ফিরে আসা — তাহলে প্রভাব অনেক বেশি জোরালো হয়।"],
+      ["A", "It is effortful, and students often rate it as less useful, even when their test scores show the opposite.", "এটা পরিশ্রমের, আর ছাত্ররা প্রায়ই একে কম কাজের মনে করে, এমনকি যখন তাদের পরীক্ষার নম্বর উল্টোটা দেখায়।"],
+      ["A", "Combine that with spacing, which means returning to the material after increasing gaps, and the effect is considerably stronger.", "এর সাথে ‘স্পেসিং’ যোগ করুন, ক্রমে বাড়তে থাকা বিরতিতে বিষয়টায় ফিরে আসা, তাহলে প্রভাব অনেক বেশি জোরালো হয়।"],
       ["A", "In other words, if learning feels slightly uncomfortable, that may well be a sign that it's working.", "অন্যভাবে বললে, শেখাটা যদি একটু অস্বস্তিকর লাগে, সেটা হয়তো কাজ করার লক্ষণ।"],
     ],
     questions: [
       { q: "What is the lecturer's main argument?", options: ["Rereading notes is the best method", "Testing yourself works better than rereading", "Exams are not a good measure of learning"], answer: 1, whyBn: "রিডিংয়ের চেয়ে বই বন্ধ করে মনে করার চেষ্টা (retrieval practice) ভালো কাজ করে।" },
-      { q: "Why does rereading feel effective?", options: ["Because the material becomes familiar", "Because it takes a long time", "Because teachers recommend it"], answer: 0, whyBn: "“feels productive precisely because the material becomes familiar” — কিন্তু চেনা লাগা ≠ মনে করতে পারা।" },
+      { q: "Why does rereading feel effective?", options: ["Because the material becomes familiar", "Because it takes a long time", "Because teachers recommend it"], answer: 0, whyBn: "“feels productive precisely because the material becomes familiar”, কিন্তু চেনা লাগা ≠ মনে করতে পারা।" },
       { q: "What does the lecturer say about discomfort while learning?", options: ["It means you should stop", "It may show that learning is working", "It only happens to weak students"], answer: 1, whyBn: "“that may well be a sign that it's working.”" },
     ],
   },
@@ -332,7 +332,7 @@ const baseListening = [
       ["B", "Then let's pilot it on one corridor first and see whether the numbers hold up before we commit the whole budget.", "তাহলে আগে একটা রুটে পরীক্ষামূলক চালাই, পুরো বাজেট দেওয়ার আগে দেখি হিসাব টেকে কিনা।"],
     ],
     questions: [
-      { q: "What do the two speakers finally agree on?", options: ["Building another flyover", "Testing bus lanes on one route first", "Banning private cars"], answer: 1, whyBn: "শেষে কাউন্সিলর বলেন একটা রুটে পরীক্ষামূলক (pilot) চালানো হোক — তাতে দুজনেই এগোতে পারেন।" },
+      { q: "What do the two speakers finally agree on?", options: ["Building another flyover", "Testing bus lanes on one route first", "Banning private cars"], answer: 1, whyBn: "শেষে কাউন্সিলর বলেন একটা রুটে পরীক্ষামূলক (pilot) চালানো হোক, তাতে দুজনেই এগোতে পারেন।" },
       { q: "What is the councillor's main doubt about bus lanes?", options: ["They are too expensive", "The rules may not be enforced", "Nobody uses buses"], answer: 1, whyBn: "“Bus lanes only work if they're enforced … our record on enforcement isn't encouraging.”" },
       { q: "\"I'll grant you that\" means…", options: ["I disagree completely", "I accept that point", "I will give you money"], answer: 1, whyBn: "“I'll grant you that” = ওই কথাটা মানছি (তবে…)।" },
     ],
@@ -349,13 +349,13 @@ const baseListening = [
       ["A", "Dr Sen, burnout is usually described as working too many hours. Is that how you see it?", "ড. সেন, বার্নআউটকে সাধারণত অতিরিক্ত ঘণ্টা কাজ বলা হয়। আপনিও কি তাই দেখেন?"],
       ["B", "Not quite. Long hours matter, but the strongest predictors in our studies were a lack of control and a sense that effort goes unrecognised.", "পুরোপুরি না। দীর্ঘ সময় কাজ গুরুত্বপূর্ণ, তবে আমাদের গবেষণায় সবচেয়ে বড় পূর্বাভাসক ছিল নিয়ন্ত্রণের অভাব আর পরিশ্রমের স্বীকৃতি না পাওয়ার অনুভূতি।"],
       ["A", "So someone working fifty hours a week could be fine, while someone working thirty might not be?", "তাহলে সপ্তাহে পঞ্চাশ ঘণ্টা কাজ করা কেউ ঠিক থাকতে পারেন, আর ত্রিশ ঘণ্টার কেউ নাও পারেন?"],
-      ["B", "Quite possibly, if the first person chooses how they work and the second is constantly micromanaged.", "খুবই সম্ভব — যদি প্রথমজন নিজে ঠিক করেন কীভাবে কাজ করবেন, আর দ্বিতীয়জনকে সারাক্ষণ খুঁটিনাটি তদারকিতে রাখা হয়।"],
+      ["B", "Quite possibly, if the first person chooses how they work and the second is constantly micromanaged.", "খুবই সম্ভব, যদি প্রথমজন নিজে ঠিক করেন কীভাবে কাজ করবেন, আর দ্বিতীয়জনকে সারাক্ষণ খুঁটিনাটি তদারকিতে রাখা হয়।"],
       ["A", "Which suggests holidays alone won't solve it.", "তার মানে শুধু ছুটি দিয়ে এর সমাধান হবে না।"],
       ["B", "Exactly. People come back rested, but if nothing about the job has changed, the benefit disappears within weeks.", "ঠিক তাই। মানুষ বিশ্রাম নিয়ে ফেরেন, কিন্তু কাজের কিছুই না বদলালে কয়েক সপ্তাহেই সেই লাভ মিলিয়ে যায়।"],
     ],
     questions: [
-      { q: "What is Dr Sen's main point?", options: ["Burnout is only about long hours", "Control and recognition matter more than hours alone", "Holidays cure burnout"], answer: 1, whyBn: "সবচেয়ে বড় কারণ নিয়ন্ত্রণের অভাব আর স্বীকৃতি না পাওয়া — শুধু ঘণ্টা নয়।" },
-      { q: "Why might someone working thirty hours burn out?", options: ["They are constantly micromanaged", "They earn too little", "They work at night"], answer: 0, whyBn: "“the second is constantly micromanaged” — নিয়ন্ত্রণ নেই।" },
+      { q: "What is Dr Sen's main point?", options: ["Burnout is only about long hours", "Control and recognition matter more than hours alone", "Holidays cure burnout"], answer: 1, whyBn: "সবচেয়ে বড় কারণ নিয়ন্ত্রণের অভাব আর স্বীকৃতি না পাওয়া, শুধু ঘণ্টা নয়।" },
+      { q: "Why might someone working thirty hours burn out?", options: ["They are constantly micromanaged", "They earn too little", "They work at night"], answer: 0, whyBn: "“the second is constantly micromanaged”: নিয়ন্ত্রণ নেই।" },
       { q: "What happens after a holiday if the job stays the same?", options: ["The benefit lasts for a year", "The benefit disappears within weeks", "People quit immediately"], answer: 1, whyBn: "“the benefit disappears within weeks.”" },
     ],
   },

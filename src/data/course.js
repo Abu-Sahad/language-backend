@@ -1,6 +1,7 @@
-// The course as the site shows it: every chapter with its steps turned into
-// links, and the roadmap of levels with their chapters. A step that points at
-// something that doesn't exist stops the server.
+// The course as the site shows it: every chapter with its lessons in study
+// order, each a numbered page of the chapter (/chapter/6/3), then what there is
+// to say and write (/chapter/6/speak) and the test (/chapter/6/test). A step
+// that points at something that doesn't exist stops the server.
 
 import * as basics from "./basics.js";
 import { chapters } from "./chapters.js";
@@ -16,81 +17,123 @@ import { scenarioById } from "./scenarios.js";
 import { sounds } from "./sounds.js";
 import { wordPacks } from "./wordPacks.js";
 
-const basicsLabels = {
-  alphabet: ["A–Z বর্ণমালা", "/basics#alphabet"],
-  "phonics-rules": ["উচ্চারণের নিয়ম (Phonics)", "/basics#phonics"],
-  numbers: ["সংখ্যা", "/basics#numbers"],
-  time: ["দিন, মাস ও সময়", "/basics#time"],
-  ...Object.fromEntries(basics.groups.map((g) => [g.id, [`রোজকার শব্দ: ${g.title}`, `/basics#w-${g.id}`]])),
-};
-const bn = (n) => n.toLocaleString("bn-BD");
-const freeChat = { id: "free", title: "Free talk", titleBn: "যেকোনো বিষয়ে কথা (AI)" };
+/** Minutes a lesson takes. A full lesson ("plan"): 10 for its words, 20 for the rest. */
+export const MINUTES = { basics: 10, grammar: 15, plan: 30, words: 10, phrases: 5, sounds: 5, reading: 6, listening: 5, conversation: 6 };
 
-/** Turns a chapter step into a link with a label; throws on a broken reference. */
-export function resolveStep(step) {
-  const find = (list, key, slug) => {
-    const item = list.find((x) => x[key] === slug);
-    if (!item) throw new Error(`chapters: unknown ${step.kind} "${slug}"`);
-    return item;
-  };
-  switch (step.kind) {
-    case "basics": {
-      const entry = basicsLabels[step.slug];
-      if (!entry) throw new Error(`chapters: unknown basics "${step.slug}"`);
-      return { kind: "basics", slug: step.slug, label: entry[0], href: entry[1] };
-    }
-    case "grammar": {
-      const g = find(grammar, "slug", step.slug);
-      return { kind: "grammar", slug: g.slug, label: g.title, labelBn: g.titleBn, href: `/grammar/${g.slug}` };
-    }
-    case "reading": {
-      const r = find(stories, "slug", step.slug);
-      return { kind: "reading", slug: r.slug, label: r.title, labelBn: r.titleBn, href: `/reading/${r.slug}` };
-    }
-    case "conversation": {
-      const c = find(conversations, "slug", step.slug);
-      return { kind: "conversation", slug: c.slug, label: c.title, labelBn: c.titleBn, href: `/conversations/${c.slug}` };
-    }
-    case "sounds": {
-      const s = find(sounds, "id", step.slug);
-      return { kind: "sounds", slug: s.id, label: s.title, labelBn: s.titleBn, href: `/sounds/${s.id}` };
-    }
-    case "words": {
-      const p = find(wordPacks, "id", step.slug);
-      return { kind: "words", slug: p.id, label: p.title, labelBn: `${p.titleBn} (${bn(p.words.length)}টা শব্দ)`, href: `/vocab/${p.id}` };
-    }
-    case "listening": {
-      const x = find(listening, "id", step.slug);
-      return { kind: "listening", slug: x.id, label: x.title, labelBn: x.titleBn, href: `/listening/${x.id}` };
-    }
-    case "phrases": {
-      const p = find(phraseGroups, "id", step.slug);
-      return { kind: "phrases", slug: p.id, label: p.title, labelBn: `${p.titleBn} (${bn(p.phrases.length)}টা বাক্য)`, href: `/phrases#pg-${p.id}` };
-    }
-    case "scenario": {
-      const s = scenarioById.get(step.slug);
-      if (!s) throw new Error(`chapters: unknown scenario "${step.slug}"`);
-      return { kind: "scenario", slug: s.id, label: "Role-play (AI)", labelBn: s.titleBn, href: `/partner?scenario=${s.id}` };
-    }
-    case "chat": {
-      const t = step.slug === "free" ? freeChat : find(chatTopics, "id", step.slug);
-      return { kind: "chat", slug: t.id, label: t.title, labelBn: t.titleBn, href: `/chat?topic=${t.id}` };
-    }
-    case "plan": {
-      const [from, to] = step.days;
-      const label = from === to ? `Lesson ${from}: ${days[from - 1].title}` : `Lessons ${from}–${to}`;
-      const labelBn = from === to ? days[from - 1].titleBn : `পাঠ ${from.toLocaleString("bn-BD")}–${to.toLocaleString("bn-BD")}: শব্দ, বাক্য, অনুশীলন`;
-      return { kind: "plan", days: step.days, label, labelBn, href: `/lesson/${from}` };
-    }
-    case "page":
-      return { kind: "page", label: step.label, labelBn: step.labelBn, href: step.href };
-    default:
-      throw new Error(`chapters: unknown step kind "${step.kind}"`);
-  }
+// ---------- Names ----------
+
+const BASICS = {
+  alphabet: ["The letters A–Z", "A–Z বর্ণমালা"],
+  "phonics-rules": ["Letters that work together", "অক্ষর জোড়া লাগলে কেমন শোনায়"],
+  numbers: ["Numbers", "সংখ্যা"],
+  time: ["Days, months and the clock", "দিন, মাস আর ঘড়ির সময়"],
+};
+const BASICS_EN = {
+  greetings: "Greetings and good manners",
+  survival: "Words to get by",
+  family: "Family",
+  colors: "Colours",
+  shopping: "At a shop",
+  jobs: "Jobs",
+  actions: "Everyday verbs",
+  home: "Things at home",
+  food: "Food",
+  places: "Places",
+  body: "The body",
+  adjectives: "Describing words",
+};
+for (const g of basics.groups) {
+  if (!BASICS_EN[g.id]) throw new Error(`course: no English name for basics "${g.id}"`);
+  BASICS[g.id] = [BASICS_EN[g.id], g.title];
 }
 
-/** The chapters in order, each step a link. */
-export const course = chapters.map((c) => ({ ...c, steps: c.steps.map(resolveStep) }));
+const named = (key, list) => {
+  const found = new Map(list.map((x) => [x[key], [x.title, x.titleBn]]));
+  return (slug) => found.get(slug);
+};
+/** [English, Bangla] name of a lesson, by kind. */
+const NAMES = {
+  basics: (slug) => BASICS[slug],
+  grammar: named("slug", grammar),
+  reading: named("slug", stories),
+  conversation: named("slug", conversations),
+  listening: named("id", listening),
+  sounds: named("id", sounds),
+  words: named("id", wordPacks),
+  phrases: named("id", phraseGroups),
+  chat: named("id", [{ id: "free", title: "Free talk", titleBn: "যেকোনো বিষয়ে কথা" }, ...chatTopics]),
+  scenario: (slug) => (scenarioById.has(slug) ? ["Role-play", scenarioById.get(slug).titleBn] : undefined),
+};
+function namesOf({ kind, slug }) {
+  const names = NAMES[kind]?.(slug);
+  if (!names) throw new Error(`chapters: unknown ${kind} "${slug}"`);
+  return { label: names[0], labelBn: names[1] };
+}
+const lesson = (s) => ({ kind: s.kind, slug: s.slug, ...namesOf(s), minutes: MINUTES[s.kind] });
+/** A full lesson: talk, rule, words and practice of one of the 45. `review`: it brings back the ones before it. */
+const fullLesson = (d) => ({ kind: "plan", slug: String(d.day), label: d.title, labelBn: d.titleBn, minutes: MINUTES.plan, ...(d.type === "lesson" ? {} : { review: true }) });
+
+// ---------- The order inside a chapter ----------
+
+const TALK = new Set(["chat", "scenario", "page"]);
+const topicDay = new Map(grammar.map((g) => [g.slug, g.day]));
+
+/** Takes from the lists in turn until all are empty. */
+function inTurn(...lists) {
+  const out = [];
+  for (let i = 0; lists.some((l) => i < l.length); i++) for (const l of lists) if (i < l.length) out.push(l[i]);
+  return out;
+}
+
+/**
+ * A rule, then words or a sound, then the next rule…; after them the stories
+ * and talks that use it all, and last the review lesson if there is one. A full
+ * lesson comes right after the rules it practises. A chapter with fewer than
+ * two rules keeps the order it is written in.
+ */
+function inStudyOrder(steps) {
+  const of = (...kinds) => steps.filter((s) => kinds.includes(s.kind)).map(lesson);
+  const [from, to] = steps.find((s) => s.kind === "plan")?.days ?? [1, 0];
+  const full = days.slice(from - 1, to);
+  const plain = full.filter((d) => d.type === "lesson");
+  const waiting = of("grammar");
+  if (waiting.length + full.length < 2) return steps.map((s) => (s.kind === "plan" ? fullLesson(full[0]) : lesson(s)));
+
+  const rules = [];
+  plain.forEach((d, i) => {
+    const own = waiting.findLastIndex((t) => topicDay.get(t.slug) === d.day);
+    // A lesson without a rule of its own: one of the rules no later lesson waits for goes before it.
+    const free = waiting.length > 0 && !plain.slice(i + 1).some((x) => topicDay.get(waiting[0].slug) === x.day);
+    rules.push(...waiting.splice(0, own >= 0 ? own + 1 : free ? 1 : 0), fullLesson(d));
+  });
+  rules.push(...waiting);
+
+  const side = inTurn(of("words"), of("sounds", "phrases"));
+  const out = [];
+  rules.forEach((r, i) => {
+    out.push(r, ...side.slice(Math.round((i * side.length) / rules.length), Math.round(((i + 1) * side.length) / rules.length)));
+  });
+  return [...out, ...inTurn(of("reading"), of("listening"), of("conversation")), ...full.filter((d) => d.type !== "lesson").map(fullLesson)];
+}
+
+/** What a chapter has besides its lessons: talks with the AI, a role-play, a page to use. */
+const liveLink = (s) =>
+  s.kind === "page" ? { kind: "page", label: s.label, labelBn: s.labelBn, href: s.href } : { kind: s.kind, slug: s.slug, ...namesOf(s), href: s.kind === "chat" ? `/chat?topic=${s.slug}` : `/partner?scenario=${s.slug}` };
+
+/** The chapters in order; `steps` are the lessons, each with its page, `live` the talks with the AI. */
+export const course = chapters.map((c) => ({
+  ...c,
+  steps: inStudyOrder(c.steps.filter((s) => !TALK.has(s.kind))).map((s, i) => ({ ...s, href: `/chapter/${c.n}/${i + 1}` })),
+  live: c.steps.filter((s) => TALK.has(s.kind)).map(liveLink),
+}));
+
+const places = new Map(course.flatMap((c) => c.steps.map((s) => [`${s.kind}:${s.slug}`, { ...s, chapter: c.n }])));
+/** A lesson with its chapter and its page: ("grammar", "be-verb"), ("plan", 4). */
+export function placeOf(kind, slug) {
+  const place = places.get(`${kind}:${slug}`);
+  if (!place) throw new Error(`course: no lesson ${kind}:${slug}`);
+  return place;
+}
 
 /** What lists and neighbours need of a chapter. */
 export const summaryOf = (c) => ({ n: c.n, level: c.level, icon: c.icon, title: c.title, titleBn: c.titleBn, goalBn: c.goalBn });
@@ -101,6 +144,8 @@ export const roadmap = levels.map(({ steps: _steps, chapters: _chapters, ...l })
   chapters: course.filter((c) => c.level === l.id).map((c) => ({ ...summaryOf(c), steps: c.steps })),
   passMark: PASS_MARK,
 }));
+
+// ---------- Words ----------
 
 /** "big / small" = "বড় / ছোট" are two words to learn; "Hello / Hi" = "হ্যালো" is one word with two forms. */
 const pairs = (list) =>

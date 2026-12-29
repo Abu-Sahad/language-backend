@@ -4,6 +4,7 @@
 // time (its "turn"). Nothing is graded; a wrong answer links to the lesson.
 
 import { chapters } from "./chapters.js";
+import { placeOf } from "./course.js";
 import { grammar } from "./grammar.js";
 import { practice } from "./practice.js";
 import { wordPacks } from "./wordPacks.js";
@@ -29,7 +30,7 @@ function questionsOf(c) {
       const k = practice[slug].length - back;
       if (k < 0) continue;
       const [q, options, answer, whyBn] = practice[slug][k];
-      out.push({ item: `p-${slug}-${k}`, q, options, answer, whyBn, from: { href: `/grammar/${slug}`, label: topicOf.get(slug).title } });
+      out.push({ item: `p-${slug}-${k}`, q, options, answer, whyBn, from: { href: placeOf("grammar", slug).href, label: topicOf.get(slug).title } });
     }
   }
   return out;

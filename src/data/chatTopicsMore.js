@@ -10,7 +10,7 @@ export const moreChatTopics = [
     level: "A1",
     bot: "Maya",
     roleBn: "বন্ধু",
-    descBn: "পরিবারের মানুষ, তাদের কাজ আর একসাথে কী করেন — সহজ present simple-এ।",
+    descBn: "পরিবারের মানুষ, তাদের কাজ আর একসাথে কী করেন, সহজ present simple-এ।",
     steps: [
       {
         ask: "Hi! Tell me about your family. Who do you live with?",
@@ -43,10 +43,10 @@ export const moreChatTopics = [
         ask: "Who is your favourite person in your family? Why?",
         bn: "পরিবারে তোমার সবচেয়ে প্রিয় কে? কেন?",
         suggestions: ["My mother, because she is very kind.", "My grandfather. He tells funny stories.", "My little sister, because she makes me laugh."],
-        react: ["How sweet! 😊"],
+        react: ["How sweet!"],
       },
     ],
-    closing: { en: "You have a wonderful family. Thanks for sharing! 👋", bn: "তোমার পরিবার চমৎকার। শেয়ার করার জন্য ধন্যবাদ!" },
+    closing: { en: "You have a wonderful family. Thanks for sharing!", bn: "তোমার পরিবার চমৎকার। শেয়ার করার জন্য ধন্যবাদ!" },
   },
   {
     id: "weather-seasons",
@@ -62,7 +62,7 @@ export const moreChatTopics = [
         ask: "Hi! I'm Tom. How is the weather today where you are?",
         bn: "হাই! আমি টম। তোমার ওখানে আজ আবহাওয়া কেমন?",
         suggestions: ["It is very hot today.", "It's raining now.", "It is cloudy and cool."],
-        react: ["Here in Canada it's very cold! ❄️"],
+        react: ["Here in Canada it's very cold!"],
       },
       {
         ask: "How many seasons do you have in Bangladesh?",
@@ -90,7 +90,7 @@ export const moreChatTopics = [
         react: ["I understand!"],
       },
     ],
-    closing: { en: "Thanks! Now I know about the six seasons. ☀️🌧️", bn: "ধন্যবাদ! এখন ছয় ঋতুর কথা জানলাম।" },
+    closing: { en: "Thanks! Now I know about the six seasons.", bn: "ধন্যবাদ! এখন ছয় ঋতুর কথা জানলাম।" },
   },
   {
     id: "a-trip",
@@ -100,7 +100,7 @@ export const moreChatTopics = [
     level: "A2",
     bot: "Maya",
     roleBn: "বন্ধু",
-    descBn: "কোথায় গিয়েছিলেন, কার সাথে, কী দেখেছেন — past tense অনুশীলন।",
+    descBn: "কোথায় গিয়েছিলেন, কার সাথে, কী দেখেছেন: past tense অনুশীলন।",
     steps: [
       {
         ask: "Tell me about a trip you took. Where did you go?",
@@ -138,7 +138,7 @@ export const moreChatTopics = [
         tense: "past",
       },
     ],
-    closing: { en: "What a great trip! Your past tense was really good. ✈️", bn: "দারুণ ভ্রমণ! তোমার past tense খুব ভালো ছিল।" },
+    closing: { en: "What a great trip! Your past tense was really good.", bn: "দারুণ ভ্রমণ! তোমার past tense খুব ভালো ছিল।" },
   },
   {
     id: "healthy-habits",
@@ -148,7 +148,7 @@ export const moreChatTopics = [
     level: "A2",
     bot: "Dr Nila",
     roleBn: "ডাক্তার বন্ধু",
-    descBn: "খাওয়া, ঘুম, ব্যায়াম — কত ঘন ঘন কী করেন (how often)।",
+    descBn: "খাওয়া, ঘুম, ব্যায়াম: কত ঘন ঘন কী করেন (how often)।",
     steps: [
       {
         ask: "Hello! I'm Dr Nila. How many hours do you usually sleep?",
@@ -186,7 +186,7 @@ export const moreChatTopics = [
         tense: "future",
       },
     ],
-    closing: { en: "Small habits make a big difference. Take care! 💚", bn: "ছোট অভ্যাসই বড় পার্থক্য আনে। ভালো থেকো!" },
+    closing: { en: "Small habits make a big difference. Take care!", bn: "ছোট অভ্যাসই বড় পার্থক্য আনে। ভালো থেকো!" },
   },
   {
     id: "online-learning-debate",
@@ -196,7 +196,7 @@ export const moreChatTopics = [
     level: "B1",
     bot: "Sam",
     roleBn: "আলোচনার সঙ্গী",
-    descBn: "নিজের মত দিন, কারণ বলুন, উল্টো যুক্তিও মানুন — B1-এর মূল দক্ষতা।",
+    descBn: "নিজের মত দিন, কারণ বলুন, উল্টো যুক্তিও মানুন: B1-এর মূল দক্ষতা।",
     steps: [
       {
         ask: "Hi, I'm Sam. Some people say online classes are better than classroom lessons. What do you think?",
@@ -214,7 +214,7 @@ export const moreChatTopics = [
         ask: "But what about the other side? Is there anything good about the option you didn't choose?",
         bn: "কিন্তু উল্টো দিক? যেটা বেছে নাওনি তার কি কোনো ভালো দিক আছে?",
         suggestions: ["To be fair, online classes are flexible.", "I admit that classrooms help you make friends.", "On the other hand, online lessons can be recorded."],
-        react: ["Good — seeing both sides makes your argument stronger."],
+        react: ["Good. Seeing both sides makes your argument stronger."],
       },
       {
         ask: "Have you ever taken an online course? How was it?",
@@ -229,7 +229,7 @@ export const moreChatTopics = [
         react: ["That's a sensible plan!"],
       },
     ],
-    closing: { en: "Great discussion! You gave clear opinions with reasons. 👏", bn: "দারুণ আলোচনা! তুমি কারণসহ পরিষ্কার মতামত দিয়েছ।" },
+    closing: { en: "Great discussion! You gave clear opinions with reasons.", bn: "দারুণ আলোচনা! তুমি কারণসহ পরিষ্কার মতামত দিয়েছ।" },
   },
   {
     id: "dream-job",
@@ -239,7 +239,7 @@ export const moreChatTopics = [
     level: "B1",
     bot: "Ms Rahman",
     roleBn: "ক্যারিয়ার কাউন্সেলর",
-    descBn: "নিজের লক্ষ্য, দক্ষতা আর পরিকল্পনা বলা — future আর conditional।",
+    descBn: "নিজের লক্ষ্য, দক্ষতা আর পরিকল্পনা বলা: future আর conditional।",
     steps: [
       {
         ask: "Hello, I'm Ms Rahman, a career counsellor. What is your dream job?",
@@ -273,6 +273,6 @@ export const moreChatTopics = [
         react: ["Having a plan B shows maturity."],
       },
     ],
-    closing: { en: "Keep working towards it — you sound well prepared! 🚀", bn: "লক্ষ্যের দিকে কাজ চালিয়ে যাও — তুমি বেশ প্রস্তুত মনে হচ্ছে!" },
+    closing: { en: "Keep working towards it. You sound well prepared!", bn: "লক্ষ্যের দিকে কাজ চালিয়ে যাও। তুমি বেশ প্রস্তুত মনে হচ্ছে!" },
   },
 ];

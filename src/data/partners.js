@@ -31,7 +31,7 @@ export const partners = [
     voice: "male",
     age: 32,
     titleBn: "আরিফ · ব্যাংক অফিসার",
-    bioBn: "রাজশাহীর ছেলে, ধানমন্ডিতে থাকে। ক্রিকেট, সকালে হাঁটা আর টং দোকানের চা — এগুলো নিয়ে গল্প জমে।",
+    bioBn: "রাজশাহীর ছেলে, ধানমন্ডিতে থাকে। ক্রিকেট, সকালে হাঁটা আর টং দোকানের চা: এগুলো নিয়ে গল্প জমে।",
     life: [
       "32 years old, works as an officer at a bank in Motijheel; busy at the end of every month",
       "from Rajshahi, famous for mangoes; goes home every Eid; his parents live there; he has one older sister, Rumi, who lives in Canada, and no brother",
@@ -52,7 +52,7 @@ export const partners = [
     voice: "female",
     age: 21,
     titleBn: "নাদিয়া · নার্সিং ছাত্রী",
-    bioBn: "চট্টগ্রামের মেয়ে, ঢাকায় নার্সিং পড়ে আর হোস্টেলে থাকে। সিনেমা, সমুদ্র আর পরীক্ষার টেনশন — সব নিয়ে কথা বলে।",
+    bioBn: "চট্টগ্রামের মেয়ে, ঢাকায় নার্সিং পড়ে আর হোস্টেলে থাকে। সিনেমা, সমুদ্র আর পরীক্ষার টেনশন: সব নিয়ে কথা বলে।",
     life: [
       "21 years old, a nursing student in Dhaka; lives in a hostel with three roommates",
       "from Chattogram; family: her parents and one older sister, Mitu, who is married and has a baby boy; no brother; misses the sea, her mother's cooking and mezban beef",

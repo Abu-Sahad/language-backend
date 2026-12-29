@@ -19,7 +19,7 @@ export const advancedGrammar = [
     level: "B2",
     summaryBn: "যা ঘটেনি তার কল্পনা: If I had known, I would have come. আর অতীতের কারণে বর্তমানের ফল: If I had studied, I would be a doctor now.",
     explainBn: [
-      "Third conditional: অতীতে যা হয়নি, সেটা হলে কী হতো। If + had + V3, would have + V3। If you had told me, I would have helped you. (তুমি বললে আমি সাহায্য করতাম — কিন্তু বলোনি।)",
+      "Third conditional: অতীতে যা হয়নি, সেটা হলে কী হতো। If + had + V3, would have + V3। If you had told me, I would have helped you. (তুমি বললে আমি সাহায্য করতাম, কিন্তু বলোনি।)",
       "এটা আফসোস বা সমালোচনা বোঝাতে খুব কাজে লাগে: If we had left earlier, we wouldn't have missed the train.",
       "Mixed conditional ১: অতীতের কাজের ফল এখন: If I had taken that job, I would be in Dhaka now.",
       "Mixed conditional ২: বর্তমানের সত্য, অতীতের ফল: If I were braver, I would have spoken at the meeting yesterday.",
@@ -53,7 +53,7 @@ export const advancedGrammar = [
       "অতীতে দুটো ঘটনা থাকলে, আগেরটার জন্য past perfect: When I reached the station, the train had left. (আমি পৌঁছানোর আগেই ট্রেন চলে গিয়েছিল।)",
       "অনেকক্ষণ ধরে চলছিল, তারপর অতীতের কোনো মুহূর্ত: had been + V-ing: She was tired because she had been working all night.",
       "গল্প বলার ৩টা কাল: পটভূমি (past continuous: It was raining), মূল ঘটনা (past simple: I opened the door), আরও আগের কথা (past perfect: Someone had broken the lock)।",
-      "before, after, by the time, already, never … before — এই শব্দগুলোর সাথে past perfect বেশি আসে।",
+      "before, after, by the time, already, never … before: এই শব্দগুলোর সাথে past perfect বেশি আসে।",
     ],
     rules: [
       ["had + V3", "By the time we arrived, the film had started."],
@@ -128,7 +128,7 @@ export const advancedGrammar = [
       ["You can't have read the whole book in one hour!", "এক ঘণ্টায় পুরো বই পড়ে ফেলা সম্ভবই না!"],
       ["We could have won if our captain hadn't been injured.", "অধিনায়ক আহত না হলে আমরা জিততে পারতাম।"],
     ],
-    tipBn: "কথায় have প্রায় শোনা যায় না: should've, must've, could've। কিন্তু লিখতে \"should of\" ভুল — সবসময় should have।",
+    tipBn: "কথায় have প্রায় শোনা যায় না: should've, must've, could've। কিন্তু লিখতে \"should of\" ভুল: সবসময় should have।",
     quiz: [
       { q: "The ground is wet. It ___ in the night.", options: ["must rain", "must have rained", "should have rained"], answer: 1, whyBn: "অতীত নিয়ে নিশ্চিত অনুমান: must have + V3।" },
       { q: "I'm so tired. I ___ to bed earlier.", options: ["should have gone", "must have gone", "can't have gone"], answer: 0, whyBn: "আফসোস: should have + V3।" },
@@ -221,7 +221,7 @@ export const advancedGrammar = [
       ["The meeting was cancelled, which was a relief.", "মিটিংটা বাতিল হলো, তাতে স্বস্তি পেলাম।"],
       ["Sylhet, where my grandparents live, is famous for tea.", "সিলেট, যেখানে আমার দাদা-দাদি থাকেন, চায়ের জন্য বিখ্যাত।"],
     ],
-    tipBn: "কথায় কমার জায়গায় একটু থামুন: \"My sister — who's a nurse — works at night.\" কমা বাদ দিলে অর্থ বদলে যায়।",
+    tipBn: "কথায় কমার জায়গায় একটু থামুন: \"My sister, who's a nurse, works at night.\" কমা বাদ দিলে অর্থ বদলে যায়।",
     quiz: [
       { q: "My laptop, ___ I bought last year, has stopped working.", options: ["that", "which", "who"], answer: 1, whyBn: "কমার মধ্যে (non-defining) that হয় না, which।" },
       { q: "He's the man ___ car was stolen.", options: ["who", "whose", "which"], answer: 1, whyBn: "মালিকানা: whose + noun।" },
@@ -252,7 +252,7 @@ export const advancedGrammar = [
       ["She is learning English in order to work abroad.", "বিদেশে কাজ করার জন্য সে ইংরেজি শিখছে।"],
       ["The flight was delayed due to bad weather. As a result, we missed the wedding.", "খারাপ আবহাওয়ার কারণে ফ্লাইট দেরি হলো। ফলে আমরা বিয়েটা ধরতে পারিনি।"],
     ],
-    tipBn: "\"Despite of\" ভুল — হয় despite, নয়তো in spite of। আর although-এর সাথে but বসে না: \"Although it rained, but …\" বাংলার মতো শোনালেও ভুল।",
+    tipBn: "\"Despite of\" ভুল, হয় despite, নয়তো in spite of। আর although-এর সাথে but বসে না: \"Although it rained, but …\" বাংলার মতো শোনালেও ভুল।",
     quiz: [
       { q: "___ the noise, I fell asleep.", options: ["Although", "Despite", "Despite of"], answer: 1, whyBn: "noun-এর আগে despite।" },
       { q: "I'm saving money ___ I can buy a house.", options: ["so that", "in order to", "despite"], answer: 0, whyBn: "subject + can-এর আগে so that।" },
@@ -285,7 +285,7 @@ export const advancedGrammar = [
       ["No sooner had the guests left than the power went out.", "অতিথিরা চলে যেতে না যেতেই বিদ্যুৎ চলে গেল।"],
       ["Should you have any questions, please contact our office.", "কোনো প্রশ্ন থাকলে আমাদের অফিসে যোগাযোগ করুন।"],
     ],
-    tipBn: "এটা বক্তৃতা, লেখা আর জোর দেওয়ার জন্য। রোজকার আলাপে বেশি ব্যবহার করলে কৃত্রিম শোনায় — ভালো জায়গায় একবার বসান।",
+    tipBn: "এটা বক্তৃতা, লেখা আর জোর দেওয়ার জন্য। রোজকার আলাপে বেশি ব্যবহার করলে কৃত্রিম শোনায়: ভালো জায়গায় একবার বসান।",
     quiz: [
       { q: "Never ___ such a delicious meal.", options: ["I have eaten", "have I eaten", "I ate"], answer: 1, whyBn: "Never শুরুতে: auxiliary + subject।" },
       { q: "Not only ___ late, but he also forgot the documents.", options: ["he was", "was he", "he were"], answer: 1, whyBn: "Not only দিয়ে শুরু হলে প্রশ্নের মতো ক্রম: was he late।" },
@@ -334,7 +334,7 @@ export const advancedGrammar = [
       "একই সময়ে বা কারণ: V-ing: Walking home, I met an old friend. (When I was walking…) Not knowing the way, we asked a policeman. (Because we didn't know…)",
       "আগে শেষ হয়েছে: Having + V3: Having finished the report, she left the office.",
       "passive অর্থ: V3: Written in simple English, the book is easy to read. (Because it is written…)",
-      "শর্ত: subject দুটো অংশে এক হতে হবে, নইলে ভুল অর্থ হয়: \"Walking to work, the rain started\" — বৃষ্টি হাঁটছিল না!",
+      "শর্ত: subject দুটো অংশে এক হতে হবে, নইলে ভুল অর্থ হয়: \"Walking to work, the rain started\", বৃষ্টি হাঁটছিল না!",
     ],
     rules: [
       ["V-ing …, main clause", "Hearing the news, he called his mother."],
@@ -502,7 +502,7 @@ export const advancedGrammar = [
       ["To be honest, I didn't enjoy the film much.", "সত্যি বলতে, সিনেমাটা আমার খুব একটা ভালো লাগেনি।"],
       ["Anyway, let's get back to the main point.", "যাক, মূল কথায় ফিরি।"],
     ],
-    tipBn: "\"Actually\" বাংলার \"আসলে\"-র মতো সব জায়গায় বসে না — এটা সাধারণত আগের ধারণা শোধরায়। প্রতিটা বাক্যে বললে ভুল বার্তা যায়।",
+    tipBn: "\"Actually\" বাংলার \"আসলে\"-র মতো সব জায়গায় বসে না। এটা সাধারণত আগের ধারণা শোধরায়। প্রতিটা বাক্যে বললে ভুল বার্তা যায়।",
     quiz: [
       { q: "To correct someone politely: \"___, it was Friday, not Thursday.\"", options: ["Actually", "Anyway", "Mind you"], answer: 0, whyBn: "সংশোধন: Actually।" },
       { q: "To return to the main topic:", options: ["Mind you", "Anyway", "Actually"], answer: 1, whyBn: "প্রসঙ্গে ফেরা: Anyway।" },

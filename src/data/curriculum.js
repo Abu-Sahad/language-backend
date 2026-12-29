@@ -209,7 +209,7 @@ export const days = [
     verbs: [1, 10],
     starter: "Pronouns",
     write: "নিজের নাম, জেলা, চাকরি নিয়ে ১০টা sentence লিখুন: \"My name is… I am from… I am a…\"",
-    speak: "১ মিনিট নিজের পরিচয় বলুন ও মোবাইলে রেকর্ড করে রেখে দিন — এটাই আপনার প্রথম রেকর্ডিং।",
+    speak: "১ মিনিট নিজের পরিচয় বলুন ও মোবাইলে রেকর্ড করে রেখে দিন। এটাই আপনার প্রথম রেকর্ডিং।",
   },
   {
     day: 2,
@@ -272,7 +272,7 @@ export const days = [
     words: w("today=আজ; tomorrow=আগামীকাল; yesterday=গতকাল; week=সপ্তাহ; month=মাস; year=বছর; hour=ঘণ্টা; minute=মিনিট; early=তাড়াতাড়ি; late=দেরি"),
     extraBn: "সপ্তাহের ৭ দিন: Saturday, Sunday, Monday, Tuesday, Wednesday, Thursday, Friday",
     verbs: [31, 40],
-    write: "\"I go to the office at 9. My brother goes to school.\" — এভাবে ১০টা sentence লিখুন।",
+    write: "\"I go to the office at 9. My brother goes to school.\" এভাবে ১০টা sentence লিখুন।",
     speak: "নিজের ও পরিবারের একজনের দৈনিক কাজ ১ মিনিট বলুন।",
   },
   {
@@ -313,7 +313,7 @@ export const days = [
     },
     words: w("always=সবসময়; usually=সাধারণত; often=প্রায়ই; sometimes=মাঝে মাঝে; rarely=কদাচিৎ; never=কখনো না; every day=প্রতিদিন; once=একবার; twice=দুইবার; weekend=সাপ্তাহিক ছুটি"),
     verbs: [51, 60],
-    write: "\"How often do you…?\" — ৫টা প্রশ্ন ও নিজের উত্তর লিখুন।",
+    write: "\"How often do you…?\" ৫টা প্রশ্ন ও নিজের উত্তর লিখুন।",
     speak: "সপ্তাহে কোন কাজ কতবার করেন, ১ মিনিট বলুন।",
   },
   review(7, 1, [1, 6], "\"My Daily Life\" ৮–১০ লাইন লিখে ২ মিনিট বলুন ও রেকর্ড করুন।"),
@@ -334,7 +334,7 @@ export const days = [
     },
     words: w("house=বাড়ি; room=রুম; kitchen=রান্নাঘর; bathroom=বাথরুম; bed=খাট; table=টেবিল; chair=চেয়ার; door=দরজা; window=জানালা; fan=ফ্যান"),
     verbs: [61, 70],
-    write: "নিজের বাসা বর্ণনা করুন — ১০ লাইন: \"There is… There are…\"",
+    write: "নিজের বাসা বর্ণনা করুন: ১০ লাইন: \"There is… There are…\"",
     speak: "চোখ বন্ধ করে নিজের রুমের বর্ণনা ১ মিনিট বলুন।",
   },
   {
@@ -373,7 +373,7 @@ export const days = [
     },
     words: w("boss=বস; colleague=সহকর্মী; manager=ম্যানেজার; team=টিম; meeting=মিটিং; salary=বেতন; task=কাজ; deadline=শেষ সময়; report=রিপোর্ট; customer=গ্রাহক"),
     verbs: [81, 90],
-    write: "অফিসে এখন কে কী করছে — ১০টা sentence লিখুন।",
+    write: "অফিসে এখন কে কী করছে: ১০টা sentence লিখুন।",
     speak: "অফিসে মনে মনে বলুন আপনি এখন কী করছেন।",
   },
   {
@@ -423,7 +423,7 @@ export const days = [
     grammar: {
       formula: "Go straight · Turn left/right · X is next to / near / in front of Y",
       explainBn:
-        "রাস্তা বলতে আদেশের রূপ (Go, Turn, Take) ব্যবহার করুন — subject লাগে না। জায়গা বোঝাতে next to, near, in front of।",
+        "রাস্তা বলতে আদেশের রূপ (Go, Turn, Take) ব্যবহার করুন: subject লাগে না। জায়গা বোঝাতে next to, near, in front of।",
       examples: ex(
         ["Go straight. Turn left.", "সোজা যান। বামে ঘুরুন।"],
         ["The bank is next to the market.", "ব্যাংকটা বাজারের পাশে।"],
@@ -455,7 +455,7 @@ export const days = [
     words: w("price=দাম; cheap=সস্তা; expensive=দামি; pay=টাকা দেওয়া; cash=নগদ; change=খুচরা; discount=ছাড়; size=মাপ; colour=রং; receipt=রসিদ"),
     verbs: null,
     write: "দোকানে কেনাকাটার কথোপকথন ১০ লাইনে লিখুন।",
-    speak: "বিক্রেতা ও ক্রেতা — দুই চরিত্রে জোরে বলুন।",
+    speak: "বিক্রেতা ও ক্রেতা: দুই চরিত্রে জোরে বলুন।",
   },
 
   // ---------------- Phase 2 ----------------
@@ -475,7 +475,7 @@ export const days = [
     },
     words: w("weather=আবহাওয়া; hot=গরম; cold=ঠান্ডা; rain=বৃষ্টি; sunny=রোদেলা; cloudy=মেঘলা; wind=বাতাস; winter=শীত; summer=গ্রীষ্ম; storm=ঝড়"),
     verbs: null,
-    write: "গতকাল কোথায় ছিলেন, আবহাওয়া কেমন ছিল — ১০টা sentence লিখুন।",
+    write: "গতকাল কোথায় ছিলেন, আবহাওয়া কেমন ছিল: ১০টা sentence লিখুন।",
     speak: "গতকালের আবহাওয়া ও আপনার দিন ১ মিনিট বলুন।",
   },
   {
@@ -494,7 +494,7 @@ export const days = [
     },
     words: w("bus=বাস; train=ট্রেন; rickshaw=রিকশা; ticket=টিকিট; traffic jam=যানজট; driver=চালক; fare=ভাড়া; seat=আসন; on time=সময়মতো; crowded=ভিড়"),
     verbs: null,
-    write: "আজ অফিসে কীভাবে গেলেন — ১০ লাইন past tense-এ লিখুন।",
+    write: "আজ অফিসে কীভাবে গেলেন: ১০ লাইন past tense-এ লিখুন।",
     speak: "আজকের যাতায়াত ১ মিনিট বলুন।",
   },
   {
@@ -555,7 +555,7 @@ export const days = [
     },
     words: w("first=প্রথমে; then=তারপর; after that=তারপরে; finally=অবশেষে; before=আগে; after=পরে; later=পরে; last night=গত রাতে; last week=গত সপ্তাহে; ago=আগে"),
     verbs: null,
-    write: "\"Yesterday\" — গতকালের পুরো দিন ধাপে ধাপে লিখুন।",
+    write: "\"Yesterday\": গতকালের পুরো দিন ধাপে ধাপে লিখুন।",
     speak: "গতকালের দিন ২ মিনিট বলুন ও রেকর্ড করুন।",
   },
   review(21, 3, [15, 20], "\"My Last Weekend\" ২ মিনিট বলুন ও রেকর্ড করুন।"),
@@ -574,7 +574,7 @@ export const days = [
     },
     words: w("plan=পরিকল্পনা; next week=আগামী সপ্তাহ; soon=শীঘ্রই; holiday=ছুটি; visit=বেড়াতে যাওয়া; village=গ্রাম; trip=ভ্রমণ; prepare=প্রস্তুতি নেওয়া; goal=লক্ষ্য; save=জমানো"),
     verbs: null,
-    write: "আগামী সপ্তাহের পরিকল্পনা — ১০টা sentence।",
+    write: "আগামী সপ্তাহের পরিকল্পনা: ১০টা sentence।",
     speak: "পরিকল্পনাগুলো ১ মিনিট বলুন।",
   },
   {
@@ -593,7 +593,7 @@ export const days = [
     },
     words: w("hope=আশা করা; decide=সিদ্ধান্ত নেওয়া; maybe=হয়তো; probably=সম্ভবত; definitely=অবশ্যই; promise=প্রতিজ্ঞা করা; future=ভবিষ্যৎ; dream=স্বপ্ন; achieve=অর্জন করা; career=ক্যারিয়ার"),
     verbs: null,
-    write: "\"In 5 years, I will…\" — ভবিষ্যৎ স্বপ্ন ১০ লাইনে।",
+    write: "\"In 5 years, I will…\": ভবিষ্যৎ স্বপ্ন ১০ লাইনে।",
     speak: "স্বপ্নের কথা ১ মিনিট বলুন।",
   },
   {
@@ -613,7 +613,7 @@ export const days = [
     words: w("hobby=শখ; movie=সিনেমা; music=গান; cricket=ক্রিকেট; football=ফুটবল; book=বই; free time=অবসর; interested in=আগ্রহী; fun=মজা; boring=বিরক্তিকর"),
     verbs: null,
     write: "নিজের শখ নিয়ে ১০ লাইন লিখুন।",
-    speak: "\"In my free time, I…\" — ১ মিনিট বলুন।",
+    speak: "\"In my free time, I…\": ১ মিনিট বলুন।",
   },
   {
     day: 25,
@@ -689,7 +689,7 @@ export const days = [
     },
     words: w("city=শহর; town=ছোট শহর/মফস্বল; quiet=নিরিবিলি; noisy=কোলাহলপূর্ণ; safe=নিরাপদ; pollution=দূষণ; similar=একই রকম; different=ভিন্ন; same=একই; prefer=বেশি পছন্দ করা"),
     verbs: null,
-    write: "গ্রাম বনাম শহর তুলনা — ১০ লাইন।",
+    write: "গ্রাম বনাম শহর তুলনা: ১০ লাইন।",
     speak: "তুলনাটা ১ মিনিট বলুন।",
   },
   {
@@ -721,7 +721,7 @@ export const days = [
     grammar: {
       formula: "Subject + have/has + V3 (past participle)",
       explainBn:
-        "জীবনে কখনো করেছেন কিনা (অভিজ্ঞতা), বা মাত্র/ইতিমধ্যে করা কাজ বলতে have/has + V3 — কখন করেছেন সেটা বলা হয় না। সাথে আসে ever (কখনো?), never (কখনো না), already (ইতিমধ্যে), just (মাত্র), yet (এখনো, প্রশ্ন ও না-বাচকে)।",
+        "জীবনে কখনো করেছেন কিনা (অভিজ্ঞতা), বা মাত্র/ইতিমধ্যে করা কাজ বলতে have/has + V3: কখন করেছেন সেটা বলা হয় না। সাথে আসে ever (কখনো?), never (কখনো না), already (ইতিমধ্যে), just (মাত্র), yet (এখনো, প্রশ্ন ও না-বাচকে)।",
       examples: ex(
         ["I have finished the report.", "আমি রিপোর্টটা শেষ করেছি।"],
         ["Have you ever been to Cox's Bazar?", "তুমি কি কখনো কক্সবাজার গিয়েছ?"],
@@ -761,7 +761,7 @@ export const days = [
     titleBn: "সমস্যা ও ঘটনা",
     grammar: {
       formula: "Subject + was/were + verb-ing + when + past simple",
-      explainBn: "অতীতে কোনো কাজ চলছিল, তখন আরেকটা ঘটনা ঘটল — এটা বলতে was/were + verb-ing।",
+      explainBn: "অতীতে কোনো কাজ চলছিল, তখন আরেকটা ঘটনা ঘটল। এটা বলতে was/were + verb-ing।",
       examples: ex(
         ["I was working when the power went out.", "আমি কাজ করছিলাম, তখন বিদ্যুৎ চলে গেল।"],
         ["We were watching TV when he called.", "আমরা টিভি দেখছিলাম যখন সে ফোন করল।"]
@@ -788,7 +788,7 @@ export const days = [
     },
     words: w("however=তবে; also=এছাড়াও; so=তাই; because=কারণ; although=যদিও; for example=যেমন; as a result=ফলে; in addition=তাছাড়া; instead=বরং; while=যখন"),
     verbs: null,
-    write: "\"How I go to work\" — connector দিয়ে ধাপে ধাপে ১০ লাইন।",
+    write: "\"How I go to work\": connector দিয়ে ধাপে ধাপে ১০ লাইন।",
     speak: "লেখাটা বই না দেখে বলুন।",
   },
   review(35, 5, [29, 34], "৫ মিনিটের একটা ইংরেজি YouTube ভিডিও দেখে মূল কথা বলুন।"),
@@ -808,7 +808,7 @@ export const days = [
     },
     words: w("risk=ঝুঁকি; unless=যদি না; in case=যদি… হয়; otherwise=নাহলে; possible=সম্ভব; chance=সুযোগ; result=ফলাফল; depend=নির্ভর করা; condition=শর্ত; as long as=যতক্ষণ"),
     verbs: null,
-    write: "\"If I learn English, I will…\" — ১০টা।",
+    write: "\"If I learn English, I will…\": ১০টা।",
     speak: "বাক্যগুলো জোরে বলুন।",
   },
   {
@@ -886,7 +886,7 @@ export const days = [
     words: w("could you repeat=আবার বলবেন; let me check=দেখে নিই; get back to you=পরে জানাচ্ছি; speaking=বলছি (ফোনে); agenda=আলোচ্যসূচি; update=হালনাগাদ খবর; point=বিষয়; next step=পরের ধাপ; on track=ঠিকঠাক চলছে; clear=পরিষ্কার"),
     verbs: null,
     write: "অফিসের একটা ফোনকল লিখুন (দুই চরিত্র)।",
-    speak: "ফোনকলটা role-play করুন — নিজে দুই চরিত্রে।",
+    speak: "ফোনকলটা role-play করুন, নিজে দুই চরিত্রে।",
   },
   {
     day: 41,
@@ -955,7 +955,7 @@ export const days = [
     reviewDays: [1, 44],
     words: [],
     verbs: null,
-    write: "\"My Life and My Goals\" — ৩ মিনিটের speech লিখুন।",
+    write: "\"My Life and My Goals\": ৩ মিনিটের speech লিখুন।",
     speak: "speechটা রেকর্ড করুন; পাঠ ১ ও পাঠ ৩০-এর রেকর্ডিংয়ের সাথে তুলনা করুন।",
   },
 ];
@@ -975,9 +975,9 @@ export const dailyChecklist = [
 
 export const resources = [
   { name: "Anki (flashcard app)", useBn: "প্রতিদিনের ১০টা শব্দ মুখস্থ ও রিভিশন", startDay: 1 },
-  { name: "VOA Learning English", useBn: "ধীর গতির খবর, transcript সহ — beginner listening", startDay: 1 },
+  { name: "VOA Learning English", useBn: "ধীর গতির খবর, transcript সহ: beginner listening", startDay: 1 },
   { name: "YouTube: \"English conversation for beginners\"", useBn: "দৈনন্দিন কথোপকথন shadowing", startDay: 8 },
-  { name: "BBC Learning English — 6 Minute English", useBn: "৬ মিনিটের আলোচনা, transcript সহ", startDay: 15 },
+  { name: "BBC Learning English: 6 Minute English", useBn: "৬ মিনিটের আলোচনা, transcript সহ", startDay: 15 },
   { name: "ইংরেজি কার্টুন/মুভি (প্রথমে বাংলা, পরে English subtitle)", useBn: "মজা করে কান অভ্যস্ত করা", startDay: 22 },
   { name: "HelloTalk / বন্ধু / সহকর্মী", useBn: "মানুষের সাথে আসল কথা বলা", startDay: 28 },
 ];

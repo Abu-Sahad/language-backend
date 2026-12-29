@@ -1,6 +1,8 @@
 // AI coaching that turns practice into learning:
 // - POST /journal/levelup: a diary entry corrected, then rewritten one level
 //   higher, with what changed and why, and new words to keep.
+// - POST /answer/check: one answer to a question, said or typed: right or not,
+//   how it should be, and a fuller way to say it.
 // - POST /words/harvest: after a class or a call, the words the learner was
 //   missing (said in Bangla, fixed in a correction, taught on the board),
 //   added to their revision deck.
@@ -100,6 +102,53 @@ coachRouter.post("/journal/levelup", async (req, res) => {
     newWords: upgraded ? cleanWords(out.newWords, 6).filter((w) => upgraded.toLowerCase().includes(w.en.toLowerCase())) : [],
     praise: str(out.praiseBn, 300),
   });
+});
+
+// ---------- One answer to one question ----------
+
+const ANSWER_SYSTEM = `You are a kind English teacher for adult Bangladeshi learners. The learner answered a question in English about their own life. It may be typed or spoken (speech-to-text), so never mind capital letters, punctuation and small slips of the machine.
+Return JSON:
+- "correct": true if the answer has no real grammar or word mistake and does answer the question;
+- "corrected": their whole answer with only the real mistakes fixed, in English, keeping their meaning, facts and simple style (the same as theirs if nothing to fix);
+- "tipBn": one or two short, warm sentences in everyday Bangla: if it is right, one specific thing they did well; if not, what to fix and why (name the rule). If they didn't answer the question, say so kindly;
+- "better": one natural way a friend would say the same thing in English, at most 5 words longer than theirs and only a little harder, with no new facts. Empty string if their own answer is already as good.`;
+
+coachRouter.post("/answer/check", async (req, res) => {
+  const learner = learnerFor(req.body?.userId);
+  if (!learner) throw new HttpError(400, "প্রোফাইল লাগবে");
+  const question = str(req.body?.question, 300);
+  const text = str(req.body?.text, 600).replace(/\s+/g, " ");
+  if (!question) throw new HttpError(400, "প্রশ্নটা নেই");
+  if ((text.match(/[A-Za-z']+/g) ?? []).length < 2) throw new HttpError(400, "অন্তত দুই শব্দে ইংরেজিতে উত্তর দিন");
+  if (!aiEnabled) throw new HttpError(503, "AI এখন চালু নেই।");
+  const level = Math.max(0, Math.min(LEVELS.length - 1, Number.isInteger(req.body?.level) ? req.body.level : 0));
+  let out;
+  try {
+    out = await askAI(
+      { system: ANSWER_SYSTEM, keys: `"correct", "corrected", "tipBn", "better"`, effort: "low", mustHave: "tipBn", maxTokens: 700 },
+      `The learner's level is about ${LEVELS[level]}.`,
+      [],
+      `Question: ${question}\nAnswer: ${text}`
+    );
+  } catch (err) {
+    console.warn("Answer check failed:", err?.message ?? err);
+    throw new HttpError(502, "AI এখন উত্তর দিতে পারছে না। একটু পরে আবার চেষ্টা করুন।");
+  }
+  const english = (v) => {
+    const s = str(v, 600);
+    return s && !BANGLA.test(s) ? s : "";
+  };
+  const corrected = english(out.corrected) || text;
+  const plain = (s) => s.toLowerCase().replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim();
+  // The model sometimes says "correct" and still changes words: a real change means it wasn't.
+  const changed = plain(corrected) !== plain(text);
+  const better = english(out.better);
+  try {
+    recordWritingEvidence(learner, text, corrected);
+  } catch (err) {
+    console.warn("answer evidence failed:", err?.message ?? err);
+  }
+  res.json({ correct: out.correct === true && !changed, corrected, tipBn: str(out.tipBn, 300), better: better && plain(better) !== plain(corrected) ? better : "" });
 });
 
 // ---------- Words a class or call showed were missing ----------

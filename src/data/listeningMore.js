@@ -22,8 +22,8 @@ export const moreListening = [
       ["A", "And forty taka change. Thank you!", "আর চল্লিশ টাকা ফেরত। ধন্যবাদ!"],
     ],
     questions: [
-      { q: "Where are they?", options: ["At a fruit shop", "At a restaurant", "At a bus stop"], answer: 0, whyBn: "কলা, আম, কমলার দাম জিজ্ঞেস করা হচ্ছে — ফলের দোকান।" },
-      { q: "Why can't Mitu buy mangoes?", options: ["They are too expensive", "It is not mango season", "The seller is closed"], answer: 1, whyBn: "“Mangoes come in summer.” — এখন আমের মৌসুম না।" },
+      { q: "Where are they?", options: ["At a fruit shop", "At a restaurant", "At a bus stop"], answer: 0, whyBn: "কলা, আম, কমলার দাম জিজ্ঞেস করা হচ্ছে: ফলের দোকান।" },
+      { q: "Why can't Mitu buy mangoes?", options: ["They are too expensive", "It is not mango season", "The seller is closed"], answer: 1, whyBn: "“Mangoes come in summer.” এখন আমের মৌসুম না।" },
       { q: "How much change does Mitu get?", options: ["Sixty taka", "Forty taka", "No change"], answer: 1, whyBn: "দাম ১৬০, দিয়েছে ২০০ → “forty taka change”।" },
     ],
   },
@@ -44,7 +44,7 @@ export const moreListening = [
       ["A", "We don't have a car, but we have two bicycles.", "আমাদের গাড়ি নেই, কিন্তু দুটো সাইকেল আছে।"],
     ],
     questions: [
-      { q: "What is Rupa talking about?", options: ["Her school", "Her house", "Her trip"], answer: 1, whyBn: "ঘর, রান্নাঘর, ছাদ — সে নিজের বাসার বর্ণনা দিচ্ছে।" },
+      { q: "What is Rupa talking about?", options: ["Her school", "Her house", "Her trip"], answer: 1, whyBn: "ঘর, রান্নাঘর, ছাদ: সে নিজের বাসার বর্ণনা দিচ্ছে।" },
       { q: "How many bedrooms are there?", options: ["One", "Two", "Three"], answer: 1, whyBn: "“There are two bedrooms…”" },
       { q: "What do they NOT have?", options: ["A car", "Bicycles", "A roof"], answer: 0, whyBn: "“We don't have a car, but we have two bicycles.”" },
     ],
@@ -92,7 +92,7 @@ export const moreListening = [
       ["A", "OK, ninety. Please go a bit fast, I'm late for a meeting.", "ঠিক আছে, নব্বই। একটু তাড়াতাড়ি চালান, মিটিংয়ে দেরি হয়ে যাচ্ছে।"],
     ],
     questions: [
-      { q: "What are they doing?", options: ["Agreeing on a fare", "Buying a rickshaw", "Looking for a meeting room"], answer: 0, whyBn: "ভাড়া নিয়ে দর-কষাকষি হচ্ছে — শেষে নব্বই টাকায় রাজি।" },
+      { q: "What are they doing?", options: ["Agreeing on a fare", "Buying a rickshaw", "Looking for a meeting room"], answer: 0, whyBn: "ভাড়া নিয়ে দর-কষাকষি হচ্ছে: শেষে নব্বই টাকায় রাজি।" },
       { q: "Why is the fare higher today?", options: ["It is raining", "A road is closed", "It is a holiday"], answer: 1, whyBn: "“The road near Science Lab is closed today, so we have to go the long way.”" },
       { q: "How much will the passenger pay?", options: ["70 taka", "80 taka", "90 taka"], answer: 2, whyBn: "শেষে “OK, ninety.”" },
     ],
@@ -164,7 +164,7 @@ export const moreListening = [
     questions: [
       { q: "What is the main problem?", options: ["A very high electricity bill", "No electricity for hours", "A broken phone line"], answer: 1, whyBn: "চারটা থেকে প্রায় পাঁচ ঘণ্টা বিদ্যুৎ নেই।" },
       { q: "What caused the problem?", options: ["A storm damaged a transformer", "Mr Hasan didn't pay his bill", "Road work in Mirpur"], answer: 0, whyBn: "“A transformer in your area was damaged in the storm.”" },
-      { q: "Why does the helpline mark the call as urgent?", options: ["Mr Hasan is angry", "His father needs a machine to breathe", "It is very late"], answer: 1, whyBn: "বাবার শ্বাস নেওয়ার মেশিন লাগে — তাই জরুরি।" },
+      { q: "Why does the helpline mark the call as urgent?", options: ["Mr Hasan is angry", "His father needs a machine to breathe", "It is very late"], answer: 1, whyBn: "বাবার শ্বাস নেওয়ার মেশিন লাগে, তাই জরুরি।" },
     ],
   },
   {
@@ -223,14 +223,14 @@ export const moreListening = [
     lines: [
       ["A", "Overall, Sadia, it's been a strong year. The client feedback on your projects has been excellent.", "সব মিলিয়ে, সাদিয়া, বছরটা খুব ভালো গেছে। তোমার প্রজেক্ট নিয়ে ক্লায়েন্টদের মতামত চমৎকার।"],
       ["B", "Thank you. I've really enjoyed working on the hospital account.", "ধন্যবাদ। হাসপাতালের অ্যাকাউন্টে কাজ করতে সত্যিই ভালো লেগেছে।"],
-      ["A", "The one area I'd like you to work on is delegation. You tend to take everything on yourself.", "একটা জায়গায় তোমাকে উন্নতি করতে বলব — কাজ ভাগ করে দেওয়া। তুমি সব কাজ নিজের ঘাড়ে নিয়ে নাও।"],
+      ["A", "The one area I'd like you to work on is delegation. You tend to take everything on yourself.", "একটা জায়গায় তোমাকে উন্নতি করতে বলব: কাজ ভাগ করে দেওয়া। তুমি সব কাজ নিজের ঘাড়ে নিয়ে নাও।"],
       ["B", "That's fair. I suppose I worry that things won't be done properly.", "কথাটা ঠিক। আমার মনে হয় ভয় পাই যে কাজগুলো ঠিকমতো হবে না।"],
       ["A", "I understand, but if you want to lead a team next year, you'll need to trust people with real responsibility.", "বুঝি, কিন্তু আগামী বছর টিম লিড করতে চাইলে মানুষকে সত্যিকারের দায়িত্ব দিয়ে ভরসা করতে হবে।"],
       ["B", "So a team lead role is a possibility?", "তাহলে টিম লিডের পদ সম্ভব?"],
       ["A", "It's very much on the table. Let's agree on two tasks you'll hand over to junior staff this quarter, and review it in three months.", "খুবই সম্ভব। চলো এই কোয়ার্টারে জুনিয়রদের দুটো কাজ দেওয়ার ব্যাপারে একমত হই, আর তিন মাস পরে আবার দেখি।"],
     ],
     questions: [
-      { q: "What is the overall tone of the review?", options: ["Mostly negative", "Positive, with one area to improve", "Neutral and very short"], answer: 1, whyBn: "“it's been a strong year” — তবে delegation-এ উন্নতি দরকার।" },
+      { q: "What is the overall tone of the review?", options: ["Mostly negative", "Positive, with one area to improve", "Neutral and very short"], answer: 1, whyBn: "“it's been a strong year”, তবে delegation-এ উন্নতি দরকার।" },
       { q: "Why does Sadia find delegation hard?", options: ["She has no junior staff", "She worries others won't do it properly", "She doesn't like her team"], answer: 1, whyBn: "“I worry that things won't be done properly.”" },
       { q: "\"It's very much on the table\" means…", options: ["It has been decided against", "It is a real possibility", "It is written in the contract"], answer: 1, whyBn: "on the table = বিবেচনায় আছে, বাস্তব সম্ভাবনা।" },
     ],
@@ -244,11 +244,11 @@ export const moreListening = [
     kind: "talk",
     speakers: { A: { name: "Reporter", pitch: 1.1 } },
     lines: [
-      ["A", "Microcredit — small loans for people without access to banks — was once hailed as a cure for poverty.", "ক্ষুদ্রঋণ — যাদের ব্যাংকে প্রবেশ নেই তাদের জন্য ছোট ঋণ — একসময় দারিদ্র্যের ওষুধ বলে প্রশংসিত হয়েছিল।"],
+      ["A", "Microcredit, or small loans for people without access to banks, was once hailed as a cure for poverty.", "ক্ষুদ্রঋণ, যাদের ব্যাংকে প্রবেশ নেই তাদের জন্য ছোট ঋণ, একসময় দারিদ্র্যের ওষুধ বলে প্রশংসিত হয়েছিল।"],
       ["A", "Large studies in several countries, however, found that the average effect on household income was modest.", "তবে কয়েকটা দেশে বড় গবেষণায় দেখা গেছে, পরিবারের আয়ের ওপর গড় প্রভাব ছিল সামান্য।"],
       ["A", "That doesn't mean the loans were useless. Many families used them to cope with emergencies or to smooth out irregular income.", "তার মানে ঋণগুলো অকেজো ছিল তা নয়। অনেক পরিবার জরুরি অবস্থা সামলাতে বা অনিয়মিত আয় সামাল দিতে এগুলো কাজে লাগিয়েছে।"],
       ["A", "And a minority of borrowers, often those who already ran a business, saw significant growth.", "আর অল্পসংখ্যক ঋণগ্রহীতা, প্রায়ই যারা আগে থেকেই ব্যবসা চালাতেন, উল্লেখযোগ্য উন্নতি দেখেছেন।"],
-      ["A", "So the lesson may be that microcredit is a useful tool, but not a magic solution on its own.", "তাই শিক্ষাটা হয়তো এই — ক্ষুদ্রঋণ একটা কাজের হাতিয়ার, কিন্তু একা কোনো জাদুকরী সমাধান নয়।"],
+      ["A", "So the lesson may be that microcredit is a useful tool, but not a magic solution on its own.", "তাই শিক্ষাটা হয়তো এই: ক্ষুদ্রঋণ একটা কাজের হাতিয়ার, কিন্তু একা কোনো জাদুকরী সমাধান নয়।"],
     ],
     questions: [
       { q: "What is the reporter's conclusion?", options: ["Microcredit ends poverty", "Microcredit is useful but not a complete solution", "Microcredit should be stopped"], answer: 1, whyBn: "“a useful tool, but not a magic solution on its own.”" },
@@ -269,12 +269,12 @@ export const moreListening = [
       ["B", "Sure. Is everything OK?", "অবশ্যই। সব ঠিক আছে তো?"],
       ["A", "It's about the kitchen. I've ended up doing the washing-up most nights, and it's starting to get to me.", "রান্নাঘর নিয়ে। বেশিরভাগ রাতে বাসন আমাকেই মাজতে হচ্ছে, আর এটা এখন বিরক্ত লাগছে।"],
       ["B", "Ah. To be honest, I hadn't noticed. I've been working late shifts, so I just crash when I get home.", "আহ। সত্যি বলতে খেয়ালই করিনি। দেরির শিফট করছি, তাই বাসায় এসেই ঘুমিয়ে পড়ি।"],
-      ["A", "I get that. I'm not trying to blame you — I just think we need some kind of system.", "বুঝি। তোমাকে দোষ দিতে চাইছি না — শুধু মনে হচ্ছে একটা নিয়ম দরকার।"],
+      ["A", "I get that. I'm not trying to blame you. I just think we need some kind of system.", "বুঝি। তোমাকে দোষ দিতে চাইছি না, শুধু মনে হচ্ছে একটা নিয়ম দরকার।"],
       ["B", "Fair enough. What if I do the weekends and a big clean every Friday, since I'm off then?", "ঠিক আছে। আমি যদি সপ্তাহান্তগুলো আর প্রতি শুক্রবার বড় করে পরিষ্কার করি? তখন তো আমার ছুটি।"],
       ["A", "That would really help. Thanks for taking it so well.", "তাহলে অনেক উপকার হয়। এত ভালোভাবে নেওয়ার জন্য ধন্যবাদ।"],
     ],
     questions: [
-      { q: "How does the conversation end?", options: ["They argue and stop talking", "They agree on a fair plan", "Fahim decides to move out"], answer: 1, whyBn: "ফাহিম সপ্তাহান্ত আর শুক্রবারের দায়িত্ব নেয় — দুজনেই খুশি।" },
+      { q: "How does the conversation end?", options: ["They argue and stop talking", "They agree on a fair plan", "Fahim decides to move out"], answer: 1, whyBn: "ফাহিম সপ্তাহান্ত আর শুক্রবারের দায়িত্ব নেয়: দুজনেই খুশি।" },
       { q: "Why hadn't Fahim noticed the problem?", options: ["He works late shifts", "He eats outside", "He was on holiday"], answer: 0, whyBn: "“I've been working late shifts, so I just crash when I get home.”" },
       { q: "\"It's starting to get to me\" means…", options: ["It is starting to annoy me", "It is coming towards me", "I am starting to understand it"], answer: 0, whyBn: "get to someone = বিরক্ত করা / মনে লাগা।" },
     ],
@@ -293,7 +293,7 @@ export const moreListening = [
       ["A", "It's often assumed that climate change will trigger mass migration across borders. The evidence paints a more nuanced picture.", "প্রায়ই ধরে নেওয়া হয় জলবায়ু পরিবর্তন সীমান্ত পেরিয়ে ব্যাপক অভিবাসন ঘটাবে। তথ্য-প্রমাণ আরও সূক্ষ্ম ছবি দেখায়।"],
       ["A", "Most climate-related movement is internal: people move from rural coastal areas to nearby towns and cities, frequently on a temporary or seasonal basis.", "জলবায়ু-সংক্রান্ত বেশিরভাগ স্থানান্তর দেশের ভেতরেই: মানুষ উপকূলের গ্রাম থেকে কাছের শহরে যায়, প্রায়ই সাময়িক বা মৌসুমিভাবে।"],
       ["A", "Paradoxically, the poorest households are frequently the least able to move, since migration itself requires money and contacts.", "বিপরীতভাবে, সবচেয়ে গরিব পরিবারগুলো প্রায়ই সরে যেতে সবচেয়ে কম সক্ষম, কারণ অভিবাসনেও টাকা আর পরিচিতি লাগে।"],
-      ["A", "Researchers call these people 'trapped populations' — exposed to risk, yet unable to escape it.", "গবেষকরা এদের বলেন 'আটকে পড়া জনগোষ্ঠী' — ঝুঁকির মুখে, অথচ তা থেকে পালাতে অক্ষম।"],
+      ["A", "Researchers call these people 'trapped populations': exposed to risk, yet unable to escape it.", "গবেষকরা এদের বলেন 'আটকে পড়া জনগোষ্ঠী': ঝুঁকির মুখে, অথচ তা থেকে পালাতে অক্ষম।"],
       ["A", "For policy, the implication is clear: planning for well-managed movement may protect people better than trying to prevent it altogether.", "নীতির ক্ষেত্রে তাৎপর্য স্পষ্ট: অভিবাসন পুরোপুরি ঠেকানোর চেয়ে সুপরিকল্পিত স্থানান্তরের পরিকল্পনা মানুষকে ভালোভাবে রক্ষা করতে পারে।"],
     ],
     questions: [
@@ -336,7 +336,7 @@ export const moreListening = [
     lines: [
       ["A", "Ms Akter, some schools have banned AI tools outright. Is that a sensible response?", "মিস আক্তার, কিছু স্কুল AI টুল পুরোপুরি নিষিদ্ধ করেছে। এটা কি যুক্তিসঙ্গত?"],
       ["B", "I understand the instinct, but bans are almost impossible to enforce, and they leave students unprepared for the world they'll actually work in.", "প্রবণতাটা বুঝি, কিন্তু নিষেধাজ্ঞা কার্যকর করা প্রায় অসম্ভব, আর এতে শিক্ষার্থীরা যে পৃথিবীতে কাজ করবে তার জন্য অপ্রস্তুত থাকে।"],
-      ["A", "But surely there's a risk that students stop thinking for themselves?", "কিন্তু শিক্ষার্থীরা নিজে ভাবা বন্ধ করে দেবে — এই ঝুঁকি তো আছে?"],
+      ["A", "But surely there's a risk that students stop thinking for themselves?", "কিন্তু শিক্ষার্থীরা নিজে ভাবা বন্ধ করে দেবে। এই ঝুঁকি তো আছে?"],
       ["B", "There is, which is why the design of assignments matters more than the rules. If a task can be completed entirely by a machine, perhaps it wasn't testing much in the first place.", "আছে, আর সেজন্যই নিয়মের চেয়ে অ্যাসাইনমেন্টের ধরন বেশি গুরুত্বপূর্ণ। কোনো কাজ যদি পুরোটা মেশিন করে ফেলতে পারে, তাহলে হয়তো সেটা শুরু থেকেই খুব বেশি কিছু যাচাই করছিল না।"],
       ["A", "So what would a better assignment look like?", "তাহলে ভালো অ্যাসাইনমেন্ট কেমন হবে?"],
       ["B", "One where students have to explain their reasoning aloud, critique an AI answer, or apply ideas to their own local context.", "যেখানে শিক্ষার্থীকে নিজের যুক্তি মুখে ব্যাখ্যা করতে হয়, AI-এর উত্তরের ভুল ধরতে হয়, বা ধারণাগুলো নিজের এলাকার প্রেক্ষাপটে প্রয়োগ করতে হয়।"],
@@ -344,7 +344,7 @@ export const moreListening = [
     questions: [
       { q: "What is Ms Akter's position?", options: ["AI should be banned in schools", "Assignments should be redesigned rather than banning AI", "AI should replace teachers"], answer: 1, whyBn: "নিষেধাজ্ঞার বদলে “the design of assignments matters more than the rules.”" },
       { q: "Why does she think bans are a poor solution?", options: ["They are expensive", "They are hard to enforce and leave students unprepared", "Parents don't like them"], answer: 1, whyBn: "“almost impossible to enforce, and they leave students unprepared…”" },
-      { q: "Which is an example of a better assignment?", options: ["Copying a textbook chapter", "Critiquing an AI answer", "A multiple-choice test at home"], answer: 1, whyBn: "“critique an AI answer” — AI-এর উত্তরের ভুল ধরা।" },
+      { q: "Which is an example of a better assignment?", options: ["Copying a textbook chapter", "Critiquing an AI answer", "A multiple-choice test at home"], answer: 1, whyBn: "“critique an AI answer”: AI-এর উত্তরের ভুল ধরা।" },
     ],
   },
 ];
