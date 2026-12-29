@@ -248,15 +248,9 @@ Return JSON:
 - "corrected": the sentence with mistakes fixed (same as theirs if nothing to fix);
 - "tipBn": one short, warm Bangla sentence: praise if good, otherwise what to fix and why.`;
 
-wordDaysRouter.post("/words/use", async (req, res) => {
-  const userId = typeof req.body?.userId === "string" && userExists(req.body.userId) ? req.body.userId : null;
-  if (!userId) throw new HttpError(400, "প্রোফাইল লাগবে");
-  const d = dayOr404(req.body?.day);
-  const en = typeof req.body?.en === "string" ? lower(req.body.en.trim()) : "";
-  const sentence = typeof req.body?.sentence === "string" ? req.body.sentence.replace(/\s+/g, " ").trim().slice(0, 300) : "";
-  const task = taskFor(userId, d);
-  const word = task.kind === "lesson" ? task.words.find((w) => lower(w.en) === en) : null;
-  if (!word) throw new HttpError(400, "এই শব্দটা এই পাঠে নেই");
+/** Is the word used rightly in the learner's own sentence? By the AI, or a simple look when it is off or busy. */
+export async function checkUse(word, text) {
+  const sentence = typeof text === "string" ? text.replace(/\s+/g, " ").trim().slice(0, 300) : "";
   if ((sentence.match(/[A-Za-z']+/g) ?? []).length < 3) throw new HttpError(400, "অন্তত ৩ শব্দের একটা বাক্য লিখুন");
 
   const has = containsWord(sentence, word.en);
@@ -293,6 +287,18 @@ wordDaysRouter.post("/words/use", async (req, res) => {
       console.warn("Word use check failed:", err?.message ?? err);
     }
   }
+  return result;
+}
+
+wordDaysRouter.post("/words/use", async (req, res) => {
+  const userId = typeof req.body?.userId === "string" && userExists(req.body.userId) ? req.body.userId : null;
+  if (!userId) throw new HttpError(400, "প্রোফাইল লাগবে");
+  const d = dayOr404(req.body?.day);
+  const en = typeof req.body?.en === "string" ? lower(req.body.en.trim()) : "";
+  const task = taskFor(userId, d);
+  const word = task.kind === "lesson" ? task.words.find((w) => lower(w.en) === en) : null;
+  if (!word) throw new HttpError(400, "এই শব্দটা এই পাঠে নেই");
+  const result = await checkUse(word, req.body?.sentence);
   // The word counts as used when its meaning is right; grammar slips are shown but don't block it.
   let xp = 0;
   if (result.usedRight) xp = raiseWordStage(userId, { en: word.en, bn: word.bn, day: word.day, source: word.source }, 4).xp;

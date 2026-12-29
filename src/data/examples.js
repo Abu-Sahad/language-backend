@@ -1,6 +1,7 @@
-// The example sentence of every word taught in a lesson or a word pack, and of
-// the 100 verbs, for the revision cards, the dictionary and the chat's word help.
+// The example sentence of every word taught in a lesson or a word pack, of the
+// word bank and of the 100 verbs, for the revision cards, the dictionary and the chat's word help.
 
+import { bankTopics } from "./bank/index.js";
 import { days } from "./curriculum.js";
 import { dayExtrasFor } from "./dayExtras.js";
 import { verbs } from "./starter.js";
@@ -10,6 +11,7 @@ import { wordPacks } from "./wordPacks.js";
 const keyOf = ({ en, bn }) => `${en.toLowerCase()}|${bn}`;
 
 const examples = new Map(verbs.map((v) => [keyOf({ en: v.present, bn: v.bn }), v.example]));
+for (const t of bankTopics) for (const w of t.words) examples.set(keyOf(w), w.example);
 for (const d of days) {
   if (d.type !== "lesson") continue;
   const written = dayExtrasFor(d, () => [])?.examples ?? {};

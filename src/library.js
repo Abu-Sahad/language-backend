@@ -3,6 +3,7 @@
 // writing journal.
 import express from "express";
 import * as basics from "./data/basics.js";
+import { bankTopics } from "./data/bank/index.js";
 import { conversations } from "./data/conversations.js";
 import { course, resolveStep, roadmap, summaryOf, wordsOfStep } from "./data/course.js";
 import { days } from "./data/curriculum.js";
@@ -19,7 +20,7 @@ import { sounds } from "./data/sounds.js";
 import { wordPacks } from "./data/wordPacks.js";
 import { levels, PASS_MARK } from "./data/levels.js";
 import { bookMap } from "./data/bookMap.js";
-import { chapterOf, chapters } from "./data/chapters.js";
+import { chapterLevelOf, chapterOf, chapterOfLesson, chapters } from "./data/chapters.js";
 import { chapterTests } from "./data/chapterTests.js";
 import { warmUps } from "./data/chapterWarmUps.js";
 import { referenceById, references } from "./data/references.js";
@@ -162,27 +163,54 @@ const starterBooks = Object.entries(bookMap).map(([id, { units, rows }]) => {
 });
 library.get("/books", (_req, res) => res.json(starterBooks));
 
-// Every word on the site in one searchable list.
+/** The levels words are sorted in; the roadmap's seven levels map onto them (B1− is B1). */
+export const WORD_LEVELS = ["Starter", "A1", "A2", "B1", "B2", "C1"];
+const ROADMAP_TO_WORD = [0, 1, 2, 3, 3, 4, 5];
+
+/**
+ * Every word on the site in one searchable list. `level` (an index in
+ * WORD_LEVELS) is the easiest place that teaches the word, `topic` that place.
+ */
+export const wordTopics = [];
 export const dictionary = (() => {
   const seen = new Map();
-  const add = (en, bn, tag, day = null) => {
+  const add = (en, bn, tag, topic, { day = null, pos = null } = {}) => {
     const key = en.toLowerCase();
-    if (!seen.has(key)) seen.set(key, { en, bn, tags: [tag], day });
-    else if (!seen.get(key).tags.includes(tag)) seen.get(key).tags.push(tag);
+    const has = seen.get(key);
+    if (!has) return seen.set(key, { en, bn, tags: [tag], day, level: topic.level, topic: topic.id, pos });
+    if (!has.tags.includes(tag)) has.tags.push(tag);
+    if (topic.level < has.level) Object.assign(has, { level: topic.level, topic: topic.id });
+  };
+  const topicOf = (id, icon, titleBn, level) => {
+    let topic = wordTopics.find((t) => t.id === id);
+    if (!topic) wordTopics.push((topic = { id, icon, titleBn, level }));
+    return topic;
   };
   for (const d of days) {
     if (d.type !== "lesson") continue;
-    for (const w of d.words) add(w.en, w.bn, `পাঠ ${d.day.toLocaleString("bn-BD")}`, d.day);
+    const level = ROADMAP_TO_WORD[chapters[chapterOfLesson(d.day) - 1].level];
+    const topic = topicOf(`lessons-${level}`, "📖", "পাঠের শব্দ", level);
+    for (const w of d.words) add(w.en, w.bn, `পাঠ ${d.day.toLocaleString("bn-BD")}`, topic, { day: d.day });
   }
-  for (const v of verbs) add(v.present, v.bn, "Verb");
-  for (const g of basics.groups) for (const [en, bn] of g.words) add(en, bn, g.title);
-  for (const p of wordPacks) for (const w of p.words) add(w.en, w.bn, `${p.level} · ${p.titleBn}`);
+  for (const v of verbs) add(v.present, v.bn, "Verb", topicOf("verbs", "⚡", "১০০টা জরুরি verb", 1), { pos: "v" });
+  for (const g of basics.groups) {
+    const topic = topicOf(`basics-${g.id}`, g.icon, g.title, ROADMAP_TO_WORD[chapterLevelOf("basics", g.id) ?? 0]);
+    for (const [en, bn] of g.words) add(en, bn, g.title, topic);
+  }
+  for (const p of wordPacks) {
+    const topic = topicOf(`pack-${p.id}`, p.icon, p.titleBn, WORD_LEVELS.indexOf(p.level));
+    for (const w of p.words) add(w.en, w.bn, `${p.level} · ${p.titleBn}`, topic);
+  }
+  for (const t of bankTopics) {
+    const topic = topicOf(`bank-${t.id}`, t.icon, t.titleBn, WORD_LEVELS.indexOf(t.level));
+    for (const w of t.words) add(w.en, w.bn, `${t.level} · ${t.titleBn}`, topic, { pos: w.pos });
+  }
   return [...seen.values()].sort((a, b) => a.en.localeCompare(b.en));
 })();
 export const verbPast = new Map(verbs.map((v) => [v.present.toLowerCase(), v.past]));
 
 library.get("/dictionary", (_req, res) => {
-  res.json(dictionary.map((w) => ({ ...w, past: verbPast.get(w.en.toLowerCase()) ?? null, example: exampleOf(w) })));
+  res.json(dictionary.map(({ en, bn, tags, day }) => ({ en, bn, tags, day })).map((w) => ({ ...w, past: verbPast.get(w.en.toLowerCase()) ?? null, example: exampleOf(w) })));
 });
 
 // ---------- Placement test ----------

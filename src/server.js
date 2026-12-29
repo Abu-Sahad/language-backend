@@ -28,10 +28,11 @@ import * as starter from "./data/starter.js";
 import { buildTest, wordsForDays } from "./quiz.js";
 import * as tips from "./data/tips.js";
 import { HttpError, requireUser } from "./http.js";
-import { library, libraryCounts } from "./library.js";
+import { dictionary, library, libraryCounts } from "./library.js";
 import { aiEnabled, aiProviders, chat } from "./chat.js";
 import { partnerRouter } from "./partner.js";
 import { search } from "./search.js";
+import { vocabulary } from "./vocabulary.js";
 import { mistakesRouter } from "./mistakes.js";
 import { teacherRouter } from "./teacher.js";
 import { speechRouter } from "./speech.js";
@@ -259,6 +260,7 @@ app.get("/api/overview", (_req, res) => {
     mistakes: tips.mistakes.length,
     phrases: tips.situations.reduce((n, s) => n + s.phrases.length, 0),
     ...libraryCounts,
+    vocabulary: dictionary.length,
   });
 });
 
@@ -410,6 +412,7 @@ app.use("/api", speechRouter);
 app.use("/api", remindersRouter);
 app.use("/api", coachRouter);
 app.use("/api", wordDaysRouter);
+app.use("/api", vocabulary);
 app.use("/api", tensesRouter);
 app.use("/api", speakingRouter);
 app.use("/api", levelTestRouter);

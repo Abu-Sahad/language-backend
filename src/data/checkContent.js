@@ -7,6 +7,7 @@
 import { chatTopics } from "./chatTopics.js";
 import { conversations } from "./conversations.js";
 import { LEVEL_RANK } from "./levelOrder.js";
+import { checkBank } from "./bank/index.js";
 import { bookMap } from "./bookMap.js";
 import { chapterOf, chapters } from "./chapters.js";
 import { chapterTests } from "./chapterTests.js";
@@ -53,6 +54,7 @@ function checkQuestions(name, questions) {
 }
 
 export function checkContent() {
+  checkBank(hasWord);
   const ids = {
     reading: unique("reading", stories, "slug"),
     conversation: unique("conversations", conversations, "slug"),

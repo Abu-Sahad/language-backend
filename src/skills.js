@@ -335,10 +335,9 @@ function evidenceFor(userId) {
 
 const STATUS_BN = { strong: "আয়ত্তে", learning: "শিখছেন", weak: "দুর্বল", new: "শুরু হয়নি" };
 
-function masteryOf(userId) {
+function masteryOf(userId, user = getUser(userId)) {
   ensureFitted();
   loadAiItems();
-  const user = getUser(userId);
   const L = learnerLevel(user);
   const studied = new Set(user.done.grammar);
   const startOf = (slug, state) => withAbility(startValue(L, SKILL.get(slug).level, studied.has(slug)), SKILL.get(slug).level, state);
@@ -625,10 +624,13 @@ skillsRouter.post("/users/:id/practice/answer", (req, res) => {
   const choice = req.body?.choice;
   if (!Number.isInteger(choice) || choice < 0 || choice >= item.options.length) throw new HttpError(400, "উত্তর ঠিক নেই");
   const source = req.body?.source === "quiz" ? "quiz" : "practice";
-  const before = masteryOf(id).skills.find((s) => s.slug === item.skill).mastery;
+  // An answer changes the skills, not the rest of the profile: read that once.
+  const user = getUser(id);
+  const mastery = () => masteryOf(id, user).skills.find((s) => s.slug === item.skill).mastery;
+  const before = mastery();
   const correct = choice === item.answer;
   addSkillEvent(id, { skill: item.skill, item: item.id, correct, source });
-  const after = masteryOf(id).skills.find((s) => s.slug === item.skill).mastery;
+  const after = mastery();
   // XP for Smart Practice (lesson quizzes give theirs when finished).
   const xp = source === "practice" ? addPracticeXp(id, correct ? "skillRight" : "skillTry") : 0;
   maybeRefit();

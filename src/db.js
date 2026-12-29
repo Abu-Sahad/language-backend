@@ -3,7 +3,7 @@
 // attempt, the spaced-repetition word schedule and a daily XP log.
 import { existsSync, mkdirSync, readFileSync, renameSync } from "node:fs";
 import { dirname, resolve } from "node:path";
-import { connect, isRemote } from "./dbDriver.js";
+import { connect, isRemote, transaction } from "./dbDriver.js";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -38,7 +38,7 @@ const XP = {
   libraryFirstTime: 10, // a grammar topic, story or dialogue, the first time it is finished
 };
 /** XP per practice activity; all of them together are capped per day. */
-export const PRACTICE_XP = { sentence: 3, dictation: 3, speech: 3, journal: 10, chat: 2, mistake: 4, skillRight: 2, skillTry: 1, listening: 3 };
+export const PRACTICE_XP = { sentence: 3, dictation: 3, speech: 3, journal: 10, chat: 2, mistake: 4, skillRight: 2, skillTry: 1, listening: 3, word: 1 };
 const PRACTICE_XP_PER_DAY = 100;
 const XP_PER_LEVEL = 150;
 
@@ -244,6 +244,29 @@ CREATE TABLE IF NOT EXISTS word_learn (
   PRIMARY KEY (user_id, en)
 );
 CREATE INDEX IF NOT EXISTS word_learn_day ON word_learn(user_id, day);
+CREATE TABLE IF NOT EXISTS word_marks (
+  user_id     TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  en          TEXT NOT NULL,              -- lower case
+  mark        TEXT NOT NULL,              -- read (goes to the revision) | known (knew it already)
+  at          TEXT NOT NULL,
+  PRIMARY KEY (user_id, en)
+);
+CREATE TABLE IF NOT EXISTS word_tries (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id     TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  en          TEXT NOT NULL,              -- lower case
+  ok          INTEGER NOT NULL,
+  kind        TEXT NOT NULL,              -- mean | listen | gap | recall | check
+  picked      TEXT,                       -- the wrong word chosen, if any
+  fresh       INTEGER NOT NULL,           -- 1 = not studied here before, so it shows what the learner knew
+  at          TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS word_tries_user ON word_tries(user_id, id);
+CREATE TABLE IF NOT EXISTS word_notes (
+  en          TEXT PRIMARY KEY,           -- the AI's explanation of a word, made once for everyone
+  note        TEXT NOT NULL,
+  at          TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS word_day_checks (
   user_id     TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   day         INTEGER NOT NULL,           -- a review day
@@ -358,20 +381,17 @@ function migrate() {
   }
 }
 
-function tx(fn) {
-  db.exec("BEGIN");
-  try {
-    const result = fn();
-    db.exec("COMMIT");
-    return result;
-  } catch (err) {
-    try {
-      db.exec("ROLLBACK");
-    } catch {
-      // Already ended (a failed COMMIT rolls back by itself): keep the real error.
-    }
-    throw err;
+const tx = (fn) => transaction(db, fn);
+
+/** Adds many rows with one statement per hundred: in the cloud every statement is a trip of its own. Returns how many were added. */
+function insertMany(into, rows, after = "") {
+  let added = 0;
+  for (let i = 0; i < rows.length; i += 100) {
+    const part = rows.slice(i, i + 100);
+    const values = part.map((r) => `(${r.map(() => "?").join(", ")})`).join(", ");
+    added += Number(db.prepare(`${into} VALUES ${values} ${after}`).run(...part.flat()).changes);
   }
+  return added;
 }
 
 /** One-time move of profiles from the old JSON file into SQLite. */
@@ -635,7 +655,7 @@ export function saveDayProgress(userId, day, { tasks, hours, note, status, updat
 // ---------- Tests ----------
 
 export function addTestAttempt(userId, testId, score, total) {
-  return tx(() => {
+  tx(() => {
     const takenAt = new Date().toISOString();
     // Score counts as XP for the first attempt of each test per day.
     const triedToday = db
@@ -649,8 +669,8 @@ export function addTestAttempt(userId, testId, score, total) {
       total,
       takenAt
     );
-    return getUser(userId).tests[testId];
   });
+  return getUser(userId).tests[testId];
 }
 
 // ---------- Spaced-repetition word review ----------
@@ -658,13 +678,11 @@ export function addTestAttempt(userId, testId, score, total) {
 /** Adds words to a learner's review deck (words already there are kept). Words just `learnt` come back tomorrow, others are due at once. */
 export function addWordsToDeck(userId, words, { learnt = false } = {}) {
   const have = new Set(db.prepare("SELECT lower(en) AS en FROM word_reviews WHERE user_id = ?").all(userId).map((r) => r.en));
-  const insert = db.prepare("INSERT OR IGNORE INTO word_reviews (user_id, en, bn, day, box, due_on) VALUES (?, ?, ?, ?, ?, ?)");
   const [box, dueOn] = learnt ? [1, addDays(today(), 1)] : [0, today()];
-  let added = 0;
-  tx(() => {
-    for (const w of words) if (!have.has(w.en.toLowerCase())) added += insert.run(userId, w.en, w.bn, w.day ?? 0, box, dueOn).changes;
-  });
-  return added;
+  return insertMany(
+    "INSERT OR IGNORE INTO word_reviews (user_id, en, bn, day, box, due_on)",
+    words.filter((w) => !have.has(w.en.toLowerCase())).map((w) => [userId, w.en, w.bn, w.day ?? 0, box, dueOn])
+  );
 }
 
 export function dueWords(userId, limit = 30) {
@@ -755,6 +773,65 @@ export function answerReview(userId, en, correct, intervalFor) {
     const xp = wasDue ? addXp(userId, correct ? XP.reviewRight : XP.reviewWrong) : 0;
     return { en, box, dueOn, days, xp };
   });
+}
+
+// ---------- The vocabulary page (vocabulary.js) ----------
+
+/** The learner's revision deck and marks, by lower-case word. */
+export function wordShelf(userId) {
+  const deck = db
+    .prepare("SELECT en, bn, box, due_on AS dueOn, right_count AS right, wrong_count AS wrong, last_seen AS lastSeen FROM word_reviews WHERE user_id = ?")
+    .all(userId);
+  const marks = db.prepare("SELECT en, mark FROM word_marks WHERE user_id = ?").all(userId);
+  return { today: today(), deck: new Map(deck.map((r) => [r.en.toLowerCase(), r])), marks: new Map(marks.map((r) => [r.en, r.mark])) };
+}
+
+/** Marks words read (they join the revision, back tomorrow) or known (no revision), or clears the mark (null). */
+export function markWords(userId, words, mark) {
+  const keys = words.map((w) => w.en.toLowerCase());
+  const list = keys.map(() => "?").join(", ");
+  tx(() => {
+    const at = new Date().toISOString();
+    if (mark === null) db.prepare(`DELETE FROM word_marks WHERE user_id = ? AND en IN (${list})`).run(userId, ...keys);
+    else
+      insertMany(
+        "INSERT INTO word_marks (user_id, en, mark, at)",
+        keys.map((k) => [userId, k, mark, at]),
+        "ON CONFLICT(user_id, en) DO UPDATE SET mark = excluded.mark, at = excluded.at"
+      );
+    // Out of the revision again, but a word with a history there stays.
+    if (mark !== "read") db.prepare(`DELETE FROM word_reviews WHERE user_id = ? AND last_seen IS NULL AND lower(en) IN (${list})`).run(userId, ...keys);
+  });
+  if (mark === "read") addWordsToDeck(userId, words, { learnt: true });
+}
+
+export function addWordTry(userId, { en, ok, kind, picked, fresh }) {
+  db.prepare("INSERT INTO word_tries (user_id, en, ok, kind, picked, fresh, at) VALUES (?, ?, ?, ?, ?, ?, ?)").run(
+    userId, en.toLowerCase(), ok ? 1 : 0, kind, picked ?? null, fresh ? 1 : 0, new Date().toISOString()
+  );
+}
+
+/** What learners knew before studying it here: first answers and "I know this" marks, newest first. One learner's, or everyone's. */
+export function knowledgeRows(userId = null, limit = 20000) {
+  const own = userId ? "AND user_id = ?" : "";
+  const args = userId ? [userId, limit] : [limit];
+  return [
+    ...db.prepare(`SELECT user_id AS userId, en, ok, kind FROM word_tries WHERE fresh = 1 ${own} ORDER BY id DESC LIMIT ?`).all(...args),
+    ...db.prepare(`SELECT user_id AS userId, en, 1 AS ok, 'mark' AS kind FROM word_marks m WHERE mark = 'known' ${own}
+       AND NOT EXISTS (SELECT 1 FROM word_tries t WHERE t.user_id = m.user_id AND t.en = m.en AND t.fresh = 1) ORDER BY at DESC LIMIT ?`).all(...args),
+  ];
+}
+export const wordTryCount = () => db.prepare("SELECT COUNT(*) AS n FROM word_tries").get().n;
+
+/** Which wrong word learners pick for a word, most often first. */
+export const wordMixUps = () =>
+  db.prepare("SELECT en, picked, COUNT(*) AS n FROM word_tries WHERE ok = 0 AND picked IS NOT NULL GROUP BY en, picked ORDER BY n DESC LIMIT 3000").all();
+
+export const wordNote = (en) => db.prepare("SELECT note FROM word_notes WHERE en = ?").get(en.toLowerCase())?.note ?? null;
+export function saveWordNote(en, note) {
+  db.prepare("INSERT INTO word_notes (en, note, at) VALUES (?, ?, ?) ON CONFLICT(en) DO UPDATE SET note = excluded.note, at = excluded.at").run(
+    en.toLowerCase(), note, new Date().toISOString()
+  );
 }
 
 /** Words the learner gets wrong most often. */
@@ -1169,8 +1246,7 @@ export function addLevelTest(userId, { theta, se, level, responses }) {
     const id = db
       .prepare("INSERT INTO level_tests (user_id, theta, se, level, items, correct, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)")
       .run(userId, theta, se, level, responses.length, correct, new Date().toISOString()).lastInsertRowid;
-    const ins = db.prepare("INSERT INTO test_responses (test_id, item_id, correct, theta) VALUES (?, ?, ?, ?)");
-    for (const r of responses) ins.run(id, r.id, r.correct ? 1 : 0, theta);
+    insertMany("INSERT INTO test_responses (test_id, item_id, correct, theta)", responses.map((r) => [id, r.id, r.correct ? 1 : 0, theta]));
     return Number(id);
   });
 }
@@ -1191,13 +1267,14 @@ export function itemParams() {
   return db.prepare("SELECT item_id AS id, b, n FROM item_params").all();
 }
 export function saveItemParams(rows) {
-  tx(() => {
-    const now = new Date().toISOString();
-    const up = db.prepare(
-      "INSERT INTO item_params (item_id, b, n, updated_at) VALUES (?, ?, ?, ?) ON CONFLICT(item_id) DO UPDATE SET b = excluded.b, n = excluded.n, updated_at = excluded.updated_at"
-    );
-    for (const r of rows) up.run(r.id, r.b, r.n, now);
-  });
+  const now = new Date().toISOString();
+  tx(() =>
+    insertMany(
+      "INSERT INTO item_params (item_id, b, n, updated_at)",
+      rows.map((r) => [r.id, r.b, r.n, now]),
+      "ON CONFLICT(item_id) DO UPDATE SET b = excluded.b, n = excluded.n, updated_at = excluded.updated_at"
+    )
+  );
 }
 
 // ---------- Skills (grammar mastery) ----------
@@ -1343,28 +1420,27 @@ const SOUND_WORDS = 8;
 export function recordSounds(userId, results) {
   if (!results.length) return;
   const now = new Date().toISOString();
-  const get = db.prepare("SELECT tries, misses, words FROM sound_stats WHERE user_id = ? AND sound = ?");
-  const put = db.prepare(
-    `INSERT INTO sound_stats (user_id, sound, tries, misses, words, updated_at) VALUES (?, ?, ?, ?, ?, ?)
-     ON CONFLICT(user_id, sound) DO UPDATE SET tries = excluded.tries, misses = excluded.misses, words = excluded.words, updated_at = excluded.updated_at`
-  );
-  const addEvent = db.prepare("INSERT INTO sound_events (user_id, sound, word, ok, at) VALUES (?, ?, ?, ?, ?)");
   tx(() => {
+    const stats = new Map(soundStats(userId).map((s) => [s.sound, s]));
+    const touched = new Map();
     for (const r of results) {
-      const prev = get.get(userId, r.sound) ?? { tries: 0, misses: 0, words: "[]" };
-      let words = [];
-      try {
-        words = JSON.parse(prev.words);
-      } catch {
-        words = [];
-      }
+      const s = stats.get(r.sound) ?? { tries: 0, misses: 0, words: [] };
       // A word said right drops off the list; a miss moves it to the front.
-      const key = r.word.toLowerCase();
-      words = words.filter((w) => w.toLowerCase() !== key);
+      const words = s.words.filter((w) => w.toLowerCase() !== r.word.toLowerCase());
       if (!r.ok) words.unshift(r.word);
-      put.run(userId, r.sound, prev.tries + 1, prev.misses + (r.ok ? 0 : 1), JSON.stringify(words.slice(0, SOUND_WORDS)), now);
-      addEvent.run(userId, r.sound, key.slice(0, 40), r.ok ? 1 : 0, now);
+      const next = { tries: s.tries + 1, misses: s.misses + (r.ok ? 0 : 1), words: words.slice(0, SOUND_WORDS) };
+      stats.set(r.sound, next);
+      touched.set(r.sound, next);
     }
+    insertMany(
+      "INSERT INTO sound_stats (user_id, sound, tries, misses, words, updated_at)",
+      [...touched].map(([sound, s]) => [userId, sound, s.tries, s.misses, JSON.stringify(s.words), now]),
+      "ON CONFLICT(user_id, sound) DO UPDATE SET tries = excluded.tries, misses = excluded.misses, words = excluded.words, updated_at = excluded.updated_at"
+    );
+    insertMany(
+      "INSERT INTO sound_events (user_id, sound, word, ok, at)",
+      results.map((r) => [userId, r.sound, r.word.toLowerCase().slice(0, 40), r.ok ? 1 : 0, now])
+    );
   });
 }
 
@@ -1447,13 +1523,11 @@ export function wordState(userId) {
 }
 
 export function assignExtraWords(userId, day, words) {
-  const insert = db.prepare(
-    "INSERT OR IGNORE INTO word_learn (user_id, en, bn, day, source, stage, updated_at) VALUES (?, ?, ?, ?, 'extra', 0, ?)"
-  );
   const at = new Date().toISOString();
-  tx(() => {
-    for (const w of words) insert.run(userId, w.en.toLowerCase(), w.bn, day, at);
-  });
+  insertMany(
+    "INSERT OR IGNORE INTO word_learn (user_id, en, bn, day, source, stage, updated_at)",
+    words.map((w) => [userId, w.en.toLowerCase(), w.bn, day, "extra", 0, at])
+  );
 }
 
 /**
@@ -1579,8 +1653,10 @@ export function addListeningAnswers(userId, item, answers, plays) {
   return tx(() => {
     const prev = db.prepare("SELECT MAX(attempt) AS n FROM listening_answers WHERE user_id = ? AND item = ?").get(userId, item).n ?? 0;
     const at = new Date().toISOString();
-    const put = db.prepare("INSERT INTO listening_answers (user_id, item, q, choice, correct, attempt, plays, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
-    for (const a of answers) put.run(userId, item, a.q, a.choice, a.correct ? 1 : 0, prev + 1, plays, at);
+    insertMany(
+      "INSERT INTO listening_answers (user_id, item, q, choice, correct, attempt, plays, at)",
+      answers.map((a) => [userId, item, a.q, a.choice, a.correct ? 1 : 0, prev + 1, plays, at])
+    );
     return prev + 1;
   });
 }
